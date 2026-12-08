@@ -73,6 +73,19 @@ main {
   padding: 4rem 1.25rem 6rem;
 }
 
+.blog nav { margin-bottom: 2rem; }
+.blog header { margin-bottom: 2rem; }
+.blog time { color: var(--fg-muted); font-size: 0.875rem; }
+.post-list { list-style: none; padding: 0; }
+.post-list li { border-bottom: 1px solid var(--rule); padding: 1rem 0; }
+.post-list time { display: block; }
+.post-body { overflow-wrap: anywhere; }
+.post-body h2 { color: var(--fg); font-size: 1.35rem; letter-spacing: normal; margin-top: 2.5rem; text-transform: none; }
+.post-body h3 { margin-top: 2rem; }
+.post-body figure { margin: 1.5rem 0; }
+.post-body figcaption { color: var(--fg-muted); font-size: 0.875rem; }
+.post-body blockquote { border-left: 3px solid var(--rule); margin: 1.5rem 0; padding-left: 1rem; }
+
 header {
   margin-bottom: 3.5rem;
 }
