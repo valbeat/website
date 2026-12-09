@@ -2,6 +2,23 @@
 # 新規公開された依存は 72 時間（4320 分）経過してからインストールする。
 minimumReleaseAge: 4320
 
+# PR #121 の cf 1.0.0 移行用。以下の固定バージョンにのみ適用する。
+# 2026-12-11 19:08 UTC 以降に、このコメントと minimumReleaseAgeExclude 全体を削除し、
+# pnpm install --frozen-lockfile で確認する。minimumReleaseAge: 4320 は維持する。
+minimumReleaseAgeExclude:
+  - '@cloudflare/build-output-utils@1.0.0'
+  - '@cloudflare/config@1.0.0'
+  - '@cloudflare/runtime-types@1.0.0'
+  - '@cloudflare/workerd-darwin-64@1.20261207.1'
+  - '@cloudflare/workerd-darwin-arm64@1.20261207.1'
+  - '@cloudflare/workerd-linux-64@1.20261207.1'
+  - '@cloudflare/workerd-linux-arm64@1.20261207.1'
+  - '@cloudflare/workerd-windows-64@1.20261207.1'
+  - '@cloudflare/workers-types@5.20261207.1'
+  - 'cf@1.0.0'
+  - 'miniflare@5.20261207.0'
+  - 'workerd@1.20261207.1'
+
 # ビルドスクリプトを持つ推移的依存は、
 # .npmrc の ignore-scripts=true の方針どおり実行を「拒否」する。
 # 明示しないと pnpm 11 はインストールを ERR_PNPM_IGNORED_BUILDS で失敗させる。
