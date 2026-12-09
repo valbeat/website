@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import posts from '../../data/note-posts.json';
+
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+---
+<BaseLayout lang="ja" title="ブログ | Takuma Kajikawa" description="梶川琢馬のブログ記事一覧。">
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kajitack.com/blog/" />
+    <meta property="og:title" content="ブログ | Takuma Kajikawa" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kajitack.com/blog/" />
+  </Fragment>
+  <main class="blog">
+    <nav aria-label="パンくずリスト"><a href="/">ホーム</a></nav>
+    <header><h1>ブログ</h1></header>
+    <ol class="post-list">
+      {sorted.map((post) => <li><time datetime={post.date}>{post.date.slice(0, 10)}</time><a href={`/blog/${post.key}/`}>{post.title}</a></li>)}
+    </ol>
+    <Footer lang="ja" />
+  </main>
+</BaseLayout>
