@@ -1,8 +1,7 @@
 name: Deploy
 
 # Deploys the site to Cloudflare Workers (static assets) on every push to
-# main. There is no build step: the repository files are uploaded as-is,
-# minus the exclusions listed in .assetsignore.
+# main. Astro builds the static files, and cf deploys only dist/.
 on:
   push:
     branches: [main]
@@ -22,6 +21,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      CF_SEND_TELEMETRY: "false"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,8 +45,11 @@ jobs:
       - name: Build site
         run: pnpm build
 
+      - name: Validate Cloudflare deployment
+        run: pnpm exec cf deploy ./dist --dry-run
+
       - name: Deploy to Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm exec wrangler deploy
+        run: pnpm exec cf deploy --prebuilt
