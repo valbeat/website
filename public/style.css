@@ -83,6 +83,8 @@ main {
 .post-body h2 { color: var(--fg); font-size: 1.35rem; letter-spacing: normal; margin-top: 2.5rem; text-transform: none; }
 .post-body h3 { margin-top: 2rem; }
 .post-body figure { margin: 1.5rem 0; }
+.post-body img { display: block; max-width: 100%; height: auto; }
+.image-credit { color: var(--fg-muted); font-size: 0.875rem; }
 .post-body figcaption { color: var(--fg-muted); font-size: 0.875rem; }
 .post-body blockquote { border-left: 3px solid var(--rule); margin: 1.5rem 0; padding-left: 1rem; }
 

@@ -20,7 +20,9 @@ const canonical = `https://kajitack.com/blog/${post.key}/`;
   <main class="blog">
     <nav aria-label="パンくずリスト"><a href="/">ホーム</a> / <a href="/blog/">ブログ</a></nav>
     <article>
-      <header><h1>{post.title}</h1><time datetime={post.date}>{post.date.slice(0, 10)}</time></header>
+      <header>
+        <h1>{post.title}</h1><time datetime={post.date}>{post.date.slice(0, 10)}</time>
+      </header>
       <div class="post-body" set:html={post.body} />
       <p><a href={post.url}>note の元記事</a></p>
     </article>
