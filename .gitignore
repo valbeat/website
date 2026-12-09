@@ -5,7 +5,7 @@ playwright-report/
 test-results/
 current-screenshots/
 .DS_Store
-.wrangler/
+.cloudflare/
 .dev.vars
 .env
 .env.*

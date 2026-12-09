@@ -22,10 +22,10 @@
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.65.1",
     "astro": "^7.4.13",
+    "cf": "1.0.0",
     "style-dictionary": "5.8.0",
     "stylelint": "18.1.0",
     "stylelint-declaration-strict-value": "1.13.0",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.169.1"
+    "typescript": "^6.0.3"
   }
 }
