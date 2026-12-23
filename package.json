@@ -22,7 +22,7 @@
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.66.0",
     "astro": "^7.5.1",
-    "cf": "1.1.0",
+    "cf": "1.2.0",
     "style-dictionary": "5.8.0",
     "stylelint": "18.2.0",
     "stylelint-declaration-strict-value": "1.13.0",
