@@ -33,18 +33,13 @@ const themeGroupLabel = lang === "ja" ? "テーマ" : "Theme";
 </footer>
 
 <script>
-  (function () {
-    var links = document.querySelectorAll<HTMLAnchorElement>(
-      ".lang-switcher a[data-lang]"
-    );
-    links.forEach(function (a) {
-      a.addEventListener("click", function () {
-        var lang = a.dataset.lang;
-        if (!lang) return;
-        try {
-          localStorage.setItem("lang", lang);
-        } catch (e) {}
-      });
-    });
-  })();
+  // ページを移っても効くように、document で受ける。
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const lang = event.target.closest<HTMLAnchorElement>(".lang-switcher a[data-lang]")?.dataset.lang;
+    if (!lang) return;
+    try {
+      localStorage.setItem("lang", lang);
+    } catch (e) {}
+  });
 </script>
