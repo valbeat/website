@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "**/*.astro",
+    "**/*.html",
+    "**/*.json",
+    "**/*.md",
+    "**/*.yaml",
+    "**/*.yml",
+    "dist",
+    "public",
+    "tokens"
+  ]
+}
