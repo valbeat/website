@@ -1,20 +1,26 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteMeta from "../components/SiteMeta.astro";
+import SiteLinks from "../components/SiteLinks.astro";
+import TimelineYear from "../components/TimelineYear.astro";
 import Footer from "../components/Footer.astro";
+import { years } from "../data/timeline";
+
+// 馬の光は章ごとに替わる。最初は面の光、今年の記録は橙の輪郭、それより前はアイコンと同じ光。
+const [latest, ...older] = years;
 ---
 
-<BaseLayout
+<SiteLayout
   lang="ja"
   title="Takuma Kajikawa"
   description="Takuma Kajikawa（梶川琢馬）の個人サイト。ソフトウェアエンジニア。株式会社 TechBowl の VP of Technology として TechTrain の開発を担当し、同サービスのメンターも務める。"
+  view="near"
 >
   <Fragment slot="head">
     <SiteMeta
       lang="ja"
       ogDescription="ソフトウェアエンジニア。TechBowl の VP of Technology として TechTrain の開発を担当し、メンターも務める。"
     />
-    <link rel="preload" as="image" href="/images/avatar.webp" type="image/webp" />
 
     <script is:inline>
       // 初回訪問の言語自動判定はルート（日本語）ページでのみ行う。
@@ -33,38 +39,26 @@ import Footer from "../components/Footer.astro";
     </script>
   </Fragment>
 
-  <main>
-    <header>
-      <picture>
-        <source srcset="/images/avatar.webp" type="image/webp" />
-        <img class="avatar" src="/images/avatar.png" alt="" width="120" height="120" />
-      </picture>
-      <h1>Takuma Kajikawa</h1>
-      <p class="name-ja">梶川 琢馬</p>
-      <p class="lede">ソフトウェアエンジニア / Tokyo, Japan</p>
-      <p class="role">VP of Technology @ TechBowl・TechTrain メンター</p>
-    </header>
+  <header class="kj-top" data-horse-view="near" data-horse-light="studio">
+    <div class="kj-panel">
+      <div class="kj-who">
+        <h1>梶川 琢馬</h1>
+        <p>TechBowl VP of Technology</p>
+      </div>
+      <SiteLinks about="link" />
+    </div>
+  </header>
 
-    <section>
-      <h2>About</h2>
-      {/* 日本語の本文は 1 段落 = 1 行で書く。ソース側で折り返すと、その改行が
-          ブラウザで半角スペースとして描画され、句読点の後に不自然なアキが出る。 */}
-      <p>石川高専出身。2016 年に株式会社コロプラへ入社し、ゲーム開発や基盤開発に携わる。その後、複数のスタートアップで SaaS や EC などの開発を経て、2023 年に株式会社 TechBowl へ入社。2025 年に VP of Technology に就任。</p>
-      <p>学生の IT スキル習得とキャリアづくりを支援するサービス「TechTrain」の開発を担当し、同サービスのメンターも務める。</p>
-      <p>コミュニティでは、ソフトウェア設計や Agentic Coding をテーマに、カンファレンスや勉強会で登壇している。</p>
-    </section>
+  <section class="kj-section" id="talks" aria-label="年ごとの記録" data-horse-view="whole" data-horse-light="orange">
+    <div class="kj-panel">
+      <TimelineYear {...latest} />
+    </div>
+  </section>
 
-    <section>
-      <h2>Find me</h2>
-      <ul class="link-list">
-        <li><a href="https://github.com/valbeat">GitHub</a></li>
-        <li><a href="https://twitter.com/kajitack">X</a></li>
-        <li><a href="https://www.facebook.com/kajitack">Facebook</a></li>
-        <li><a href="https://speakerdeck.com/kajitack">Speaker Deck</a></li>
-        <li><a href="https://zenn.dev/kajitack">Zenn</a></li>
-      </ul>
-    </section>
-
-    <Footer lang="ja" />
-  </main>
-</BaseLayout>
+  <section class="kj-section" aria-label={`${latest.year}年より前の記録`} data-horse-view="whole" data-horse-light="icon">
+    <div class="kj-panel">
+      {older.map((year) => <TimelineYear {...year} />)}
+      <Footer lang="ja" />
+    </div>
+  </section>
+</SiteLayout>

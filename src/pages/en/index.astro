@@ -1,68 +1,51 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
 import SiteMeta from "../../components/SiteMeta.astro";
+import SiteLinks from "../../components/SiteLinks.astro";
 import Footer from "../../components/Footer.astro";
 ---
 
-<BaseLayout
+<SiteLayout
   lang="en"
   title="Takuma Kajikawa"
   description="Personal site of Takuma Kajikawa, a software engineer based in Tokyo. VP of Technology at TechBowl, working on TechTrain and mentoring on the same service."
+  view="side"
 >
   <Fragment slot="head">
     <SiteMeta
       lang="en"
       ogDescription="Software engineer. VP of Technology at TechBowl, working on TechTrain and mentoring on the same service."
     />
-    <link rel="preload" as="image" href="/images/avatar.webp" type="image/webp" />
   </Fragment>
 
-  <main>
-    <header>
-      <picture>
-        <source srcset="/images/avatar.webp" type="image/webp" />
-        <img class="avatar" src="/images/avatar.png" alt="" width="120" height="120" />
-      </picture>
-      <h1>Takuma Kajikawa</h1>
-      <p class="name-ja">梶川 琢馬</p>
-      <p class="lede">
-        Software Engineer / Tokyo, Japan
-      </p>
-      <p class="role">
-        VP of Technology @ TechBowl · TechTrain Mentor
-      </p>
-    </header>
+  <article class="kj-section kj-only" data-horse-view="side" data-horse-light="rim">
+    <div class="kj-panel">
+      <div class="kj-who">
+        <h1>Takuma Kajikawa</h1>
+        <p>VP of Technology, TechBowl</p>
+      </div>
+      <SiteLinks />
 
-    <section>
-      <h2>About</h2>
-      <p>
-        I studied at National Institute of Technology, Ishikawa College
-        (KOSEN). In 2016 I joined COLOPL, where I worked on game development
-        and platform engineering, and later built SaaS and e-commerce products
-        at several startups. I joined TechBowl in 2023 and became VP of
-        Technology in 2025.
-      </p>
-      <p>
-        There I work on TechTrain, a service that helps students build IT
-        skills and their careers, where I also serve as a mentor.
-      </p>
-      <p>
-        I speak at conferences and meetups on software design and Agentic
-        Coding.
-      </p>
-    </section>
+      <div class="kj-intro">
+        <p>I'm a software engineer based in Tokyo.</p>
+        <p>
+          I studied at National Institute of Technology, Ishikawa College
+          (KOSEN). In 2016 I joined COLOPL, where I worked on game development
+          and platform engineering, and later built SaaS and e-commerce products
+          at several startups. I joined TechBowl in 2023 and became VP of
+          Technology in 2025.
+        </p>
+        <p>
+          There I work on TechTrain, a service that helps students build IT
+          skills and their careers, where I also serve as a mentor.
+        </p>
+        <p>
+          I speak at conferences and meetups on software design and Agentic
+          Coding.
+        </p>
+      </div>
 
-    <section>
-      <h2>Find me</h2>
-      <ul class="link-list">
-        <li><a href="https://github.com/valbeat">GitHub</a></li>
-        <li><a href="https://twitter.com/kajitack">X</a></li>
-        <li><a href="https://www.facebook.com/kajitack">Facebook</a></li>
-        <li><a href="https://speakerdeck.com/kajitack">Speaker Deck</a></li>
-        <li><a href="https://zenn.dev/kajitack">Zenn</a></li>
-      </ul>
-    </section>
-
-    <Footer lang="en" />
-  </main>
-</BaseLayout>
+      <Footer lang="en" />
+    </div>
+  </article>
+</SiteLayout>
