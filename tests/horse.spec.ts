@@ -143,7 +143,7 @@ test("theme and language choices survive moving between pages", async ({ page })
 test("links to other sites open in a new tab", async ({ page }) => {
   for (const path of ["/", "/about/", "/en/"]) {
     await page.goto(path);
-    const links = await page.locator("a[href]").evaluateAll((elements) =>
+    const links = await page.locator("a[href]").evaluateAll((elements: HTMLAnchorElement[]) =>
       elements.map((element) => ({
         external: element.origin !== location.origin,
         target: element.target,
