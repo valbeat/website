@@ -1,6 +1,6 @@
 name: Check
 
-# 型・テンプレート検査 (astro check)。PR ごとに走らせ、.astro の props や
+# 型・テンプレート検査 (tsc)、JavaScript の検査 (oxlint)、CSS の検査。PR ごとに走らせ、.astro の props や
 # インラインスクリプトの型不整合をビルド前に検出する。
 on:
   pull_request:
@@ -34,5 +34,5 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Astro check
+      - name: Check
         run: pnpm check

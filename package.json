@@ -10,7 +10,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check && pnpm lint:style",
+    "check": "pnpm check:types && pnpm lint:js && pnpm lint:style",
+    "check:types": "astro sync && tsc --noEmit --runExternalCode",
+    "lint:js": "oxlint",
     "lint:style": "stylelint --allow-empty-input \"{src,tokens}/**/*.css\"",
     "og:generate": "node tools/og/generate.mjs",
     "tokens:build": "style-dictionary build --config tokens/config.mjs",
@@ -19,13 +21,14 @@
     "test:visual:update": "playwright test --update-snapshots"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@playwright/test": "^1.66.1",
     "astro": "^7.5.2",
     "cf": "1.2.0",
+    "oxlint": "1.99.0",
     "style-dictionary": "5.8.1",
     "stylelint": "18.2.0",
     "stylelint-declaration-strict-value": "1.13.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }
