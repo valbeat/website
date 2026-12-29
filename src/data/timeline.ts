@@ -62,21 +62,5 @@ function byYear(list: TimelineEntry[]) {
 
 export const years = byYear(entries);
 
-/** これからの登壇。終わったら外し、スライドを timeline.json に足す */
-export const upcomingTalks: TimelineEntry[] = [
-  {
-    date: "2027-01-09",
-    title: "代数的データ型って何が嬉しいの？",
-    url: "https://fortee.jp/burikaigi-2027/proposal/d26e7a8c-25df-4ac7-86ff-881947aa613d",
-    place: "BuriKaigi 2027",
-  },
-  {
-    date: "2027-01-16",
-    title: "設計の良し悪しを結合バランスで考えてみる",
-    url: "https://fortee.jp/phpcon-kansai2026/proposal/84217ca1-3de3-4ecf-ad30-684dc01fdcc7",
-    place: "PHPカンファレンス関西 2026",
-  },
-];
-
 /** 登壇だけの一覧。Speaker Deck に置いたスライドを登壇として数える */
 export const talkYears = byYear(entries.filter(({ place }) => place === "Speaker Deck"));
