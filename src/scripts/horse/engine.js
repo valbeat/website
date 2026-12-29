@@ -351,6 +351,16 @@ class Mesh {
   }
 }
 const DPR_CAPS = [2, 1.5, 1];
+
+/**
+ * GPU が使えず CPU で描く環境か。1枚に時間がかかり、ページの操作まで止まるので静止画のままにする。
+ * failIfMajorPerformanceCaveat だけでは見分けられない環境があるため、描画装置の名前も見る
+ */
+function isSoftware(gl) {
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
 class Horse {
   constructor(cv, opt) {
     this.cv = cv;
@@ -362,13 +372,16 @@ class Horse {
       opt,
     );
     const gl = (this.gl = cv.getContext("webgl2", {
-      // GPU が使えず CPU で描く環境では、1枚に時間がかかりページの操作まで止まる。静止画のままにする
       failIfMajorPerformanceCaveat: true,
       antialias: true,
       alpha: false,
       powerPreference: "low-power",
     }));
     if (!gl) throw Error("webgl2");
+    if (isSoftware(gl)) {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      throw Error("software rendering");
+    }
     this.P = PR(gl, VS, FS);
     if (this.o.dof) this.Q = PR(gl, QV, QF);
     this.empty = gl.createVertexArray();

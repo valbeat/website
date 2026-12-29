@@ -13,9 +13,14 @@ test.use({
 /** サイトは GPU の無い環境では静止画のままにする。動く馬を確かめるテストだけ、その条件を外す */
 const allowSoftwareRendering = (page) =>
   page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext;
+    const { getContext } = HTMLCanvasElement.prototype;
     HTMLCanvasElement.prototype.getContext = function (type, options) {
-      return original.call(this, type, { ...options, failIfMajorPerformanceCaveat: false });
+      return getContext.call(this, type, { ...options, failIfMajorPerformanceCaveat: false });
+    };
+    const { getParameter } = WebGL2RenderingContext.prototype;
+    const UNMASKED_RENDERER_WEBGL = 0x9246;
+    WebGL2RenderingContext.prototype.getParameter = function (name) {
+      return name === UNMASKED_RENDERER_WEBGL ? "GPU" : getParameter.call(this, name);
     };
   });
 
