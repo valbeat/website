@@ -71,7 +71,7 @@ test("the horse stays while moving between top and about", async ({ page }, test
     element.dataset.probe = "same";
   });
 
-  await page.getByRole("link", { name: "About", exact: true }).click();
+  await page.getByRole("link", { name: "Profile", exact: true }).click();
   await patient(page).toHaveURL(/\/about\/$/);
   await patient(page.getByRole("heading", { name: "受賞歴" })).toBeVisible();
   await page.waitForTimeout(400);
@@ -117,7 +117,7 @@ test("the still image stays when only software rendering is available", async ({
 test("theme and language choices survive moving between pages", async ({ page }) => {
   await page.goto("/");
   await page.click('.theme-switcher [data-theme-value="light"]');
-  await page.getByRole("link", { name: "About", exact: true }).click();
+  await page.getByRole("link", { name: "Profile", exact: true }).click();
   await expect(page).toHaveURL(/\/about\/$/);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator('.theme-switcher [data-theme-value="light"]')).toHaveAttribute(
@@ -138,6 +138,19 @@ test("theme and language choices survive moving between pages", async ({ page })
   await expect(page).toHaveURL(/:\d+\/$/);
   expect(await page.evaluate(() => localStorage.getItem("lang"))).toBe("ja");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("the menu marks the current page and leaves the blog unlinked", async ({ page }) => {
+  for (const [path, current] of [
+    ["/", "Home"],
+    ["/about/", "Profile"],
+  ]) {
+    await page.goto(path);
+    const menu = page.getByRole("navigation", { name: "メニュー" });
+    await expect(menu.getByRole("listitem")).toHaveText(["Home", "Profile", "Blog (準備中)"]);
+    await expect(menu.locator('[aria-current="page"]')).toHaveText(current);
+    await expect(menu.getByRole("link")).toHaveCount(1);
+  }
 });
 
 test("links to other sites open in a new tab", async ({ page }) => {
@@ -168,7 +181,7 @@ test.describe("reduced motion", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await expect(canvas(page)).toHaveCount(0);
-    await page.getByRole("link", { name: "About", exact: true }).click();
+    await page.getByRole("link", { name: "Profile", exact: true }).click();
     await expect(page).toHaveURL(/\/about\/$/);
     await expect(
       page.locator('[data-horse-stage] picture[data-view="side"].kj-on-dark img'),
