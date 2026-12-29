@@ -1,15 +1,11 @@
 ---
-// フッター: コピーライト + テーマスイッチャー。
+// フッター: コピーライト。明るさの切り替えは名前の行に置くので、ここには無い（ブログだけ slot で足す）。
 // 英語ページだけ、日本語トップへ戻るリンクを出す（日本語ページから英語ページへはつながない）。
-import ThemeSwitcher from "./ThemeSwitcher.astro";
-
 interface Props {
   lang: "ja" | "en";
 }
 
 const { lang } = Astro.props;
-
-const themeGroupLabel = lang === "ja" ? "テーマ" : "Theme";
 ---
 
 <footer>
@@ -21,7 +17,7 @@ const themeGroupLabel = lang === "ja" ? "テーマ" : "Theme";
       </p>
     )
   }
-  <ThemeSwitcher label={themeGroupLabel} />
+  <slot />
 </footer>
 
 <script>

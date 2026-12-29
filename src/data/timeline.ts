@@ -11,7 +11,6 @@ export interface TimelineEntry {
 const places: Record<string, string> = {
   "speakerdeck.com": "Speaker Deck",
   "zenn.dev": "Zenn",
-  "github.com": "GitHub",
   "note.com": "note",
 };
 
