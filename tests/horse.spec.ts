@@ -144,17 +144,18 @@ test("the menu marks the current page and leaves the blog unlinked", async ({ pa
   for (const [path, current] of [
     ["/", "Home"],
     ["/about/", "Profile"],
+    ["/talks/", "Talks"],
   ]) {
     await page.goto(path);
     const menu = page.getByRole("navigation", { name: "メニュー" });
-    await expect(menu.getByRole("listitem")).toHaveText(["Home", "Profile", "Blog (準備中)"]);
+    await expect(menu.getByRole("listitem")).toHaveText(["Home", "Profile", "Talks", "Blog (準備中)"]);
     await expect(menu.locator('[aria-current="page"]')).toHaveText(current);
-    await expect(menu.getByRole("link")).toHaveCount(1);
+    await expect(menu.getByRole("link")).toHaveCount(2);
   }
 });
 
 test("links to other sites open in a new tab", async ({ page }) => {
-  for (const path of ["/", "/about/", "/en/"]) {
+  for (const path of ["/", "/about/", "/talks/", "/en/"]) {
     await page.goto(path);
     const links = await page.locator("a[href]").evaluateAll((elements: HTMLAnchorElement[]) =>
       elements.map((element) => ({
@@ -211,7 +212,7 @@ test.describe("screen sizes", () => {
     test(`${width}x${height}`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== "desktop", "大きさは自分で決めるので1回でよい");
       await page.setViewportSize({ width, height });
-      for (const path of ["/", "/about/", "/en/"]) {
+      for (const path of ["/", "/about/", "/talks/", "/en/"]) {
         await page.goto(path);
         await page.waitForLoadState("networkidle");
         await page.evaluate(() => document.fonts.ready);

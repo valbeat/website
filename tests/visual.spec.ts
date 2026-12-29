@@ -54,6 +54,22 @@ for (const theme of themes) {
       });
     });
 
+    test("talks page", async ({ page }, testInfo) => {
+      await page.goto("/talks/");
+      await page.waitForLoadState("networkidle");
+      await page.evaluate(() => document.fonts.ready);
+
+      const baseName = `talks-${theme.name}`;
+      await page.screenshot({
+        path: `current-screenshots/${baseName}-${testInfo.project.name}.png`,
+        fullPage: true,
+      });
+
+      await expect(page).toHaveScreenshot(`${baseName}.png`, {
+        fullPage: true,
+      });
+    });
+
     test("404 page", async ({ page }, testInfo) => {
       await page.goto("/404.html");
       await page.waitForLoadState("networkidle");
