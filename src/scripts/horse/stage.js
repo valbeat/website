@@ -1,6 +1,6 @@
 // 馬の舞台。先に出ている静止画の上に、動かせる環境でだけ canvas を重ねる。
 // - 普段は描き直さない。触れた時、スクロールした時、ページを移る時だけ動く
-// - 動きを減らす設定、WebGL2 が無い環境では何もしない（静止画のまま）
+// - 動きを減らす設定、WebGL2 か GPU が無い環境では何もしない（静止画のまま）
 // - 馬のデータと描画は大きいので、必要になってから読み込む
 import CAMERAS from "./cameras.json";
 
@@ -142,7 +142,7 @@ async function start() {
     update();
     await loadIcon();
   } catch {
-    // WebGL2 が無い時など。静止画のままにする
+    // WebGL2 や GPU が無い時など。静止画のままにする
     canvas.remove();
     horse = null;
   } finally {

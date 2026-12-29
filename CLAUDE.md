@@ -70,6 +70,7 @@ pnpm build && pnpm exec cf deploy ./dist --dry-run
 - トップ、about、英語ページ、404 の CSS は `src/styles/site.css`。`tokens/build/tokens.css` の色の名前だけを使い、`SiteLayout` から読む。クラス名の `kj-` は `valbeat/website-studio` の `design-system/` に合わせている
 - ブログの CSS は `public/style.css`（URL を `/style.css` で安定させるため Astro のバンドルには通さず、`BaseLayout` から `<link>` で読む）
 - **日本語の本文は 1 段落 = 1 行で書く**（`.astro` ソース側で折り返さない）。HTML の改行はブラウザで半角スペースとして描画されるため、ソースを折り返すと「携わる。 その後、」のように句読点の後へ不自然なアキが入る。行が長くなるのは許容する（Prettier は導入していないので勝手に折り返されない）。英語ページは単語間が元々スペースなので折り返してよい
+- 馬の静止画は `public/images/horse/`。角度ごとに横長、4:3（`-tablet`）、縦長（`-phone`）の3つがあり、出し分ける条件は `HorseStage.astro` の `shapes` と `site.css` の両方に書いてある。片方だけ変えると馬の端が切れて見える
 - 書体は `public/fonts/kj-sans-*.woff2`。IBM Plex Sans JP から今のページに出る文字だけを抜き、保護された名前「Plex」を外して KJ Sans にした物（使用条件は `OFL-IBMPlexSansJP.txt`）。足りない文字は端末の書体で出るので、記録や文章に新しい漢字を足したら作り直す
 - 年ごとの記録は `src/data/timeline.ts`。登壇、Zenn、GitHub は `timeline.json` に手で足し、note は `note-posts.json` から作る。サイト内のブログ（`/blog/`）は完成するまで載せない
 - 全角の中黒「・」の前後に半角スペースを入れない（英語ページの `·` は半角なので前後にスペースが必要）

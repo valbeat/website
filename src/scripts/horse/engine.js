@@ -362,6 +362,8 @@ class Horse {
       opt,
     );
     const gl = (this.gl = cv.getContext("webgl2", {
+      // GPU が使えず CPU で描く環境では、1枚に時間がかかりページの操作まで止まる。静止画のままにする
+      failIfMajorPerformanceCaveat: true,
       antialias: true,
       alpha: false,
       powerPreference: "low-power",

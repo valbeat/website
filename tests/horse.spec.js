@@ -6,9 +6,18 @@ const { test, expect } = require("@playwright/test");
 test.use({
   locale: "ja-JP",
   colorScheme: "dark",
-  // CI には GPU が無いので、WebGL2 をソフトウェアで動かす
+  // CI には GPU が無いので、WebGL2 をソフトウェアで動かす（動く馬を確かめるテストだけで使う）
   launchOptions: { args: ["--enable-unsafe-swiftshader"] },
 });
+
+/** サイトは GPU の無い環境では静止画のままにする。動く馬を確かめるテストだけ、その条件を外す */
+const allowSoftwareRendering = (page) =>
+  page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, options) {
+      return original.call(this, type, { ...options, failIfMajorPerformanceCaveat: false });
+    };
+  });
 
 /** 画面の例外と console.error を集める */
 function collectErrors(page) {
@@ -24,6 +33,7 @@ const canvas = (page) => page.locator("[data-horse-stage] canvas");
 
 test("canvas is drawn over the still image without errors", async ({ page }, testInfo) => {
   const errors = collectErrors(page);
+  await allowSoftwareRendering(page);
   await page.goto("/");
   await expect(canvas(page)).toHaveClass(/on/, { timeout: 20_000 });
   await page.screenshot({ path: `current-screenshots/live-top-${testInfo.project.name}.png` });
@@ -38,6 +48,7 @@ test("canvas is drawn over the still image without errors", async ({ page }, tes
 test("the horse stays while moving between top and about", async ({ page }, testInfo) => {
   test.setTimeout(60_000);
   const errors = collectErrors(page);
+  await allowSoftwareRendering(page);
   await page.goto("/");
   await expect(canvas(page)).toHaveClass(/on/, { timeout: 20_000 });
   await canvas(page).evaluate((element) => {
@@ -58,6 +69,17 @@ test("the horse stays while moving between top and about", async ({ page }, test
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("heading", { name: "2026年" })).toBeVisible();
   await expect(canvas(page)).toHaveAttribute("data-probe", "same");
+  expect(errors).toEqual([]);
+});
+
+test("the still image stays when only software rendering is available", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await expect(canvas(page)).toHaveCount(0);
+  await expect(
+    page.locator('[data-horse-stage] picture[data-view="near"].kj-on-dark img'),
+  ).toBeVisible();
   expect(errors).toEqual([]);
 });
 
