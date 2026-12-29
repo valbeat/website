@@ -5,9 +5,7 @@ const { parseNoteRss } = require("../src/data/note-rss.ts");
 const item = (/** @type {string} */ inner) =>
   `<rss version="2.0"><channel><title>kajitack</title><link>https://note.com/kajitack</link>${inner}</channel></rss>`;
 
-test.beforeEach(({}, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "画面を使わないので1回でよい");
-});
+test.skip(({ isMobile }) => isMobile, "画面を使わないので1回でよい");
 
 test("reads title, url and the Japanese date of each article", () => {
   const xml = item(`<item><title>A &amp; B</title><description><![CDATA[<title>本文</title><link>https://example.com/</link>]]></description><pubDate>Tue, 15 Dec 2026 16:20:58 +0000</pubDate><link>https://note.com/kajitack/n/n1</link></item><item><title><![CDATA[C < D]]></title><pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate><link>https://note.com/kajitack/n/n2</link></item>`);

@@ -2,9 +2,7 @@
 const { test, expect } = require("@playwright/test");
 const { imageType, pickIconUrl } = require("../src/data/icon-link.ts");
 
-test.beforeEach(({}, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "画面を使わないので1回でよい");
-});
+test.skip(({ isMobile }) => isMobile, "画面を使わないので1回でよい");
 
 const page = "https://example.com/";
 
