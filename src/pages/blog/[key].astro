@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Footer from '../../components/Footer.astro';
 import ThemeSwitcher from '../../components/ThemeSwitcher.astro';
-import posts from '../../data/note-posts.json';
+import { posts } from '../../data/blog';
 
 export function getStaticPaths() {
   return posts.map((post) => ({ params: { key: post.key }, props: { post } }));

@@ -22,8 +22,7 @@ function placeOf(url: string): string {
 }
 
 /**
- * 年ごとの記録。timeline.json にある、公開済みの物だけを載せる。
- * note-posts.json には note で公開していない記事も入っているので、ここでは読まない。
+ * 年ごとの記録。timeline.json には、公開済みの物だけを入れる。
  */
 const entries: TimelineEntry[] = records
   .toSorted((a, b) => b.date.localeCompare(a.date))
