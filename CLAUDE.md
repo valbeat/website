@@ -142,6 +142,7 @@ gh workflow run "Update Visual Snapshots" --ref <pr-branch>
 ### 新規テスト追加 / 削除
 
 - 見た目の比較（VRT）は動きを減らす設定で撮り、馬は静止画になる。動く馬、ページの移動、画面の大きさごとの確認は `tests/horse.spec.js`。CI には GPU が無いので、動く馬のテストだけ `allowSoftwareRendering` で判定を外す
+- 読みやすさと使いやすさの検査（axe）は `tests/a11y.spec.js`。トップ、about、英語ページ、404 を明るい画面と暗い画面で見る
 - テストは `tests/visual.spec.js`。viewport / テーマの組み合わせをループで展開している
 - テスト名から決まるベースラインファイル名を変えると古い PNG が孤立するので、`tests/visual.spec.js-snapshots/` の不要ファイルは合わせて削除する
 
