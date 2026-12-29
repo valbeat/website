@@ -8,7 +8,10 @@ Takuma Kajikawa の個人ポートフォリオ / ブログサイト。**Astro** 
 
 ## Tech Stack Constraints
 
-- **Astro（静的出力）+ 素の CSS**。配信物はゼロ JS の静的 HTML（テーマ切替・言語判定の最小限のインライン JS のみ）。React 等の UI フレームワークや client-side ランタイムは載せない
+- **Astro（静的出力）+ 素の CSS**。JavaScript が無くても全部読める静的 HTML を配る。React 等の UI フレームワークは載せない。使う JavaScript は次の3つだけ
+  - テーマ切替・言語判定の最小限のインライン JS
+  - 馬の描画（`src/scripts/horse/`、ライブラリなしの WebGL2）。静止画を先に出し、動かせる環境でだけ後から読み込む。GPU が無く CPU で描く環境ではページの操作まで止まるので、静止画のままにする（`engine.js` の `isSoftware`）
+  - ページを移る時に馬を残すための `<ClientRouter />`（Astro 標準）。`SiteLayout` のページだけ。ブログには入れない
 - ソースは `src/`（`layouts/` `components/` `pages/`）、静的アセットは `public/`（ビルド時に `dist/` 直下へコピー）、ビルド出力は `dist/`（gitignore、Workers 配信対象）
 - 依存追加は最小限に。UI フレームワーク・重い Astro インテグレーションの導入は事前に相談する
 - パッケージマネージャは **pnpm**（`package.json` の `packageManager` フィールドでバージョン固定）
@@ -64,8 +67,12 @@ pnpm build && pnpm exec cf deploy ./dist --dry-run
 - ディレクトリは小文字（`src/layouts/`, `src/components/`, `src/pages/`）
 - アセット参照は **root-absolute パス**（`/style.css`, `/images/...`, `/favicon.ico`）。apex カスタムドメイン配信なのでサブパス考慮は不要
 - 静的アセットは `public/` に置く（`public/images/`, `public/favicon.ico` 等）。ビルド時に `dist/` 直下へそのままコピーされる
-- グローバル CSS は `public/style.css`（URL を `/style.css` で安定させるため Astro のバンドルには通さず、`BaseLayout` から `<link>` で読む）
+- トップ、about、英語ページ、404 の CSS は `src/styles/site.css`。`tokens/build/tokens.css` の色の名前だけを使い、`SiteLayout` から読む。クラス名の `kj-` は `valbeat/website-studio` の `design-system/` に合わせている
+- ブログの CSS は `public/style.css`（URL を `/style.css` で安定させるため Astro のバンドルには通さず、`BaseLayout` から `<link>` で読む）
 - **日本語の本文は 1 段落 = 1 行で書く**（`.astro` ソース側で折り返さない）。HTML の改行はブラウザで半角スペースとして描画されるため、ソースを折り返すと「携わる。 その後、」のように句読点の後へ不自然なアキが入る。行が長くなるのは許容する（Prettier は導入していないので勝手に折り返されない）。英語ページは単語間が元々スペースなので折り返してよい
+- 馬の静止画は `public/images/horse/`。角度ごとに横長、4:3（`-tablet`）、縦長（`-phone`）の3つがあり、出し分ける条件は `HorseStage.astro` の `shapes` と `site.css` の両方に書いてある。片方だけ変えると馬の端が切れて見える
+- 書体は `public/fonts/kj-sans-*.woff2`。IBM Plex Sans JP から今のページに出る文字だけを抜き、保護された名前「Plex」を外して KJ Sans にした物（使用条件は `OFL-IBMPlexSansJP.txt`）。足りない文字は端末の書体で出るので、記録や文章に新しい漢字を足したら作り直す
+- 年ごとの記録は `src/data/timeline.ts`。登壇、Zenn、GitHub は `timeline.json` に手で足し、note は `note-posts.json` から作る。サイト内のブログ（`/blog/`）は完成するまで載せない
 - 全角の中黒「・」の前後に半角スペースを入れない（英語ページの `·` は半角なので前後にスペースが必要）
 
 ## Internationalization (i18n)
@@ -79,6 +86,7 @@ pnpm build && pnpm exec cf deploy ./dist --dry-run
 - テーマの FOUC 防止スクリプトと言語判定スクリプトは **`is:inline` 必須**（Astro のバンドル/defer を抑止し、本文描画前の同期実行を保つ）。テーマ/言語スイッチャーの挙動スクリプトは defer で問題ないので通常の `<script>`
 - **`404.astro` は日英併記**。Workers の `not_found_handling: "404-page"` は最寄りの `404.html` を探すため、将来 `/en/404.astro` を置いて言語別 404 に分けることも可能
 - `public/sitemap.xml` は手書きで全言語 URL を列挙し、各 `<url>` に `xhtml:link rel="alternate" hreflang` を付ける（ページ数が増えたら `@astrojs/sitemap` の導入を検討）
+- `/about/` は日本語だけ。英語ページは `/en/` の1枚で、年ごとの記録と受賞歴は載せていない
 - 新しい言語別ページを追加したら、`tests/visual.spec.js` に対応する VRT を足す（ベースラインは CI で生成）
 
 ## OGP Image
@@ -130,6 +138,7 @@ gh workflow run "Update Visual Snapshots" --ref <pr-branch>
 
 ### 新規テスト追加 / 削除
 
+- 見た目の比較（VRT）は動きを減らす設定で撮り、馬は静止画になる。動く馬、ページの移動、画面の大きさごとの確認は `tests/horse.spec.js`。CI には GPU が無いので、動く馬のテストだけ `allowSoftwareRendering` で判定を外す
 - テストは `tests/visual.spec.js`。viewport / テーマの組み合わせをループで展開している
 - テスト名から決まるベースラインファイル名を変えると古い PNG が孤立するので、`tests/visual.spec.js-snapshots/` の不要ファイルは合わせて削除する
 

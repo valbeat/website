@@ -1,0 +1,63 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import SiteMeta from "../components/SiteMeta.astro";
+import SiteLinks from "../components/SiteLinks.astro";
+import FactList from "../components/FactList.astro";
+import Footer from "../components/Footer.astro";
+
+const awards = [
+  { year: "2015年", name: "DMM HACKATHON 最優秀賞", note: "DMM アウトドア" },
+  { year: "2015年", name: "Hack U KOSEN 2014 技術賞", note: "T-chan" },
+  { year: "2014年", name: "全国高専3Dプリンタアイデアコンテスト 優秀賞" },
+  { year: "2014年", name: "MashupAward 10 最優秀賞", note: "Requestone" },
+  { year: "2013年", name: "KANAZAWA スマホアプリコンテスト 入賞" },
+  { year: "2013年", name: "高専’s じゆうこうさくこんてすと 入賞" },
+];
+const education = [
+  { year: "2016年3月", name: "石川工業高等専門学校 専攻科 修了", note: "電子機械工学専攻" },
+  { year: "2009〜2014年", name: "石川工業高等専門学校", note: "電子情報工学科" },
+];
+const writing = [
+  { year: "2016年", name: "ラズパイマガジン 2016年春号" },
+  { year: "2015年", name: "日経Linux 2015年10月号" },
+];
+---
+
+<SiteLayout
+  lang="ja"
+  title="About - Takuma Kajikawa"
+  description="梶川琢馬のプロフィール、受賞歴、学歴、寄稿。"
+  view="side"
+>
+  <SiteMeta
+    slot="head"
+    lang="ja"
+    path="/about/"
+    ogTitle="About - Takuma Kajikawa"
+    ogDescription="梶川琢馬のプロフィール、受賞歴、学歴、寄稿。"
+  />
+
+  <article class="kj-section kj-only" data-horse-view="side" data-horse-light="rim">
+    <div class="kj-panel">
+      <div class="kj-who">
+        <h1><a href="/">梶川 琢馬</a></h1>
+        <p>Takuma Kajikawa</p>
+      </div>
+      <SiteLinks about="current" />
+
+      {/* 日本語の本文は 1 段落 = 1 行で書く。ソース側で折り返すと、その改行が
+          ブラウザで半角スペースとして描画され、句読点の後に不自然なアキが出る。 */}
+      <div class="kj-intro">
+        <p>東京でソフトウェアエンジニアをしています。</p>
+        <p>石川高専の出身です。2016 年にコロプラへ入社し、ゲーム開発や基盤開発に携わりました。その後、複数のスタートアップで SaaS や EC などの開発を経て、2023 年に <a href="https://techbowl.co.jp/">TechBowl</a> へ入社し、2025 年に VP of Technology になりました。</p>
+        <p>学生の IT スキル習得とキャリアづくりを支援する <a href="https://techtrain.dev/">TechTrain</a> の開発を担当し、メンターも務めています。</p>
+        <p>ソフトウェア設計や Agentic Coding をテーマに、カンファレンスや勉強会で<a href="/#talks">登壇</a>しています。</p>
+      </div>
+
+      <FactList heading="受賞歴" items={awards} />
+      <FactList heading="学歴" items={education} />
+      <FactList heading="寄稿" items={writing} />
+      <Footer lang="ja" />
+    </div>
+  </article>
+</SiteLayout>
