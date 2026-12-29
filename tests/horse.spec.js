@@ -1,0 +1,195 @@
+// @ts-check
+// 動く馬の確認。描画の見た目は環境で少し変わるので、画像の比較はせず、
+// 動き方だけを確かめて、画面は PR コメント用に current-screenshots/ へ残す。
+const { test, expect } = require("@playwright/test");
+
+test.use({
+  locale: "ja-JP",
+  colorScheme: "dark",
+  // CI には GPU が無いので、WebGL2 をソフトウェアで動かす（動く馬を確かめるテストだけで使う）
+  // GPU のある手元でも同じ条件になるよう、描画装置を決めておく
+  launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
+});
+
+/** サイトは GPU の無い環境では静止画のままにする。動く馬を確かめるテストだけ、その条件を外す */
+const allowSoftwareRendering = (page) =>
+  page.addInitScript(() => {
+    const { getContext } = HTMLCanvasElement.prototype;
+    HTMLCanvasElement.prototype.getContext = function (type, options) {
+      return getContext.call(this, type, { ...options, failIfMajorPerformanceCaveat: false });
+    };
+    const { getParameter } = WebGL2RenderingContext.prototype;
+    const UNMASKED_RENDERER_WEBGL = 0x9246;
+    WebGL2RenderingContext.prototype.getParameter = function (name) {
+      return name === UNMASKED_RENDERER_WEBGL ? "GPU" : getParameter.call(this, name);
+    };
+  });
+
+/**
+ * CPU で描くと1枚に1秒近くかかることがあり、その間はページの操作も待たされる。
+ * 動く馬のテストは速さではなく動き方を見るので、長めに待つ
+ */
+const patient = expect.configure({ timeout: 30_000 });
+
+/** 画面の例外と console.error を集める */
+function collectErrors(page) {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  return errors;
+}
+
+const canvas = (page) => page.locator("[data-horse-stage] canvas");
+
+test("canvas is drawn over the still image without errors", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
+  const errors = collectErrors(page);
+  await allowSoftwareRendering(page);
+  await page.goto("/");
+  await patient(canvas(page)).toHaveClass(/on/);
+  await page.screenshot({ path: `current-screenshots/live-top-${testInfo.project.name}.png` });
+
+  await page.locator("#talks").scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 900);
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `current-screenshots/live-scroll-${testInfo.project.name}.png` });
+  expect(errors).toEqual([]);
+});
+
+test("the horse stays while moving between top and about", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
+  const errors = collectErrors(page);
+  await allowSoftwareRendering(page);
+  await page.goto("/");
+  await patient(canvas(page)).toHaveClass(/on/);
+  await canvas(page).evaluate((element) => {
+    element.dataset.probe = "same";
+  });
+
+  await page.getByRole("link", { name: "About", exact: true }).click();
+  await patient(page).toHaveURL(/\/about\/$/);
+  await patient(page.getByRole("heading", { name: "受賞歴" })).toBeVisible();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `current-screenshots/live-moving-${testInfo.project.name}.png` });
+  await patient(canvas(page)).toHaveCount(1);
+  await patient(canvas(page)).toHaveAttribute("data-probe", "same");
+  await page.waitForTimeout(2500);
+  await page.screenshot({ path: `current-screenshots/live-about-${testInfo.project.name}.png` });
+
+  await page.goBack();
+  await patient(page).toHaveURL(/\/$/);
+  await patient(page.getByRole("heading", { name: "2026年" })).toBeVisible();
+  await patient(canvas(page)).toHaveAttribute("data-probe", "same");
+  expect(errors).toEqual([]);
+});
+
+test("the canvas follows changes of the reduced motion setting", async ({ page }) => {
+  test.setTimeout(120_000);
+  // 見た目は確かめないので、描く面積を小さくして軽くする
+  await page.setViewportSize({ width: 480, height: 480 });
+  const errors = collectErrors(page);
+  await allowSoftwareRendering(page);
+  await page.goto("/");
+  await patient(canvas(page)).toHaveCount(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await patient(canvas(page)).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await patient(canvas(page)).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test("the still image stays when only software rendering is available", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await expect(canvas(page)).toHaveCount(0);
+  await expect(
+    page.locator('[data-horse-stage] picture[data-view="near"].kj-on-dark img'),
+  ).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("theme and language choices survive moving between pages", async ({ page }) => {
+  await page.goto("/");
+  await page.click('.theme-switcher [data-theme-value="light"]');
+  await page.getByRole("link", { name: "About", exact: true }).click();
+  await expect(page).toHaveURL(/\/about\/$/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator('.theme-switcher [data-theme-value="light"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
+    "rgb(242, 240, 234)",
+  );
+
+  await page.click('.theme-switcher [data-theme-value="dark"]');
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  await page.click('.lang-switcher a[data-lang="en"]');
+  await expect(page).toHaveURL(/\/en\/$/);
+  expect(await page.evaluate(() => localStorage.getItem("lang"))).toBe("en");
+  await page.click('.lang-switcher a[data-lang="ja"]');
+  await expect(page).toHaveURL(/:\d+\/$/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test.describe("reduced motion", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+  test("only the still image is shown", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await expect(canvas(page)).toHaveCount(0);
+    await page.getByRole("link", { name: "About", exact: true }).click();
+    await expect(page).toHaveURL(/\/about\/$/);
+    await expect(
+      page.locator('[data-horse-stage] picture[data-view="side"].kj-on-dark img'),
+    ).toBeVisible();
+    await expect(
+      page.locator('[data-horse-stage] picture[data-view="near"].kj-on-dark img'),
+    ).toBeHidden();
+  });
+});
+
+// 決めた大きさで、横にはみ出さず、名前とリンクがスクロールなしで見えること
+const sizes = [
+  [360, 740],
+  [390, 800],
+  [768, 1024],
+  [1024, 1366],
+  [844, 390],
+  [1024, 768],
+  [1440, 900],
+  [1920, 1080],
+];
+
+test.describe("screen sizes", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+  for (const [width, height] of sizes) {
+    test(`${width}x${height}`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== "desktop", "大きさは自分で決めるので1回でよい");
+      await page.setViewportSize({ width, height });
+      for (const path of ["/", "/about/", "/en/"]) {
+        await page.goto(path);
+        await page.waitForLoadState("networkidle");
+        await page.evaluate(() => document.fonts.ready);
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          `${path} が横にはみ出している`,
+        ).toBe(true);
+        await expect(page.locator("h1")).toBeInViewport({ ratio: 1 });
+        await expect(page.getByRole("link", { name: "note", exact: true })).toBeInViewport({
+          ratio: 1,
+        });
+        const name = path === "/" ? "top" : path.replaceAll("/", "");
+        await page.screenshot({
+          path: `current-screenshots/size-${name}-${width}x${height}.png`,
+        });
+      }
+    });
+  }
+});

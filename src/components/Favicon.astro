@@ -1,0 +1,22 @@
+---
+// 外のサイトへのリンクに添える、行き先の印。サイト側に置いた画像だけを使う。
+// github と zenn は公式の配布物。x / facebook / speakerdeck / note は Simple Icons（CC0）から作った
+// 仮の印で、本物の favicon に置き換える。印の無いサイトでは何も出さない。
+interface Props {
+  href: string;
+}
+
+const files: Record<string, { dark: string; light?: string }> = {
+  "github.com": { dark: "github.svg", light: "github-light.svg" },
+  "twitter.com": { dark: "x.svg", light: "x-light.svg" },
+  "www.facebook.com": { dark: "facebook.svg" },
+  "speakerdeck.com": { dark: "speakerdeck.svg" },
+  "zenn.dev": { dark: "zenn.png" },
+  "note.com": { dark: "note.svg", light: "note-light.svg" },
+};
+
+const file = files[new URL(Astro.props.href).hostname];
+const dir = "/images/favicons";
+---
+
+{file && !file.light && <img class="kj-fav" src={`${dir}/${file.dark}`} alt="" width="16" height="16" />}{file?.light && <img class="kj-fav kj-on-dark" src={`${dir}/${file.dark}`} alt="" width="16" height="16" /><img class="kj-fav kj-on-light" src={`${dir}/${file.light}`} alt="" width="16" height="16" />}
