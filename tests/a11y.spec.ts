@@ -8,7 +8,7 @@ for (const colorScheme of ["light", "dark"] as const) {
   test.describe(`theme=${colorScheme}`, () => {
     test.use({ colorScheme, locale: "ja-JP", contextOptions: { reducedMotion: "reduce" } });
 
-    for (const path of ["/", "/about/", "/en/", "/404.html"]) {
+    for (const path of ["/", "/about/", "/talks/", "/en/", "/404.html"]) {
       test(`axe: ${path}`, async ({ page }) => {
         await page.goto(path);
         await page.waitForLoadState("networkidle");

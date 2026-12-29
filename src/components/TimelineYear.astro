@@ -1,19 +1,21 @@
 ---
-// 年ごとの記録の1年分。1行は日付、題名、置き場所だけ。
+// 年ごとの記録の1年分。見出しは heading で替えられる。1行は日付、題名、置き場所だけ。
 import Favicon from "./Favicon.astro";
 import { newTab } from "../data/new-tab";
 import type { TimelineEntry } from "../data/timeline";
 
 interface Props {
-  year: string;
+  /** heading を渡さない時の見出しになる */
+  year?: string;
+  heading?: string;
   entries: TimelineEntry[];
 }
 
-const { year, entries } = Astro.props;
+const { year, heading = `${year}年`, entries } = Astro.props;
 ---
 
 <section class="kj-log">
-  <h2>{year}年</h2>
+  <h2>{heading}</h2>
   <ol>
     {
       entries.map(({ date, title, url, place }) => (

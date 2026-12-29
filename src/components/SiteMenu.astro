@@ -4,7 +4,7 @@
 import { posts } from "../data/blog";
 
 interface Props {
-  current: "/" | "/about/";
+  current: "/" | "/about/" | "/talks/";
 }
 
 const { current } = Astro.props;
@@ -12,6 +12,7 @@ const { current } = Astro.props;
 const pages = [
   { name: "Home", href: "/" },
   { name: "Profile", href: "/about/" },
+  { name: "Talks", href: "/talks/" },
 ];
 ---
 

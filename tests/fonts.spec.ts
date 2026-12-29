@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 
 test.use({ locale: "ja-JP", contextOptions: { reducedMotion: "reduce" } });
 
-for (const path of ["/", "/about/", "/en/", "/404.html"]) {
+for (const path of ["/", "/about/", "/talks/", "/en/", "/404.html"]) {
   test(`headings use only KJ Sans: ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);

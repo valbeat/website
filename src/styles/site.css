@@ -335,6 +335,7 @@ button:focus-visible {
 
 /* ---- 一覧 ---- */
 
+.kj-links + .kj-log,
 .kj-log + .kj-log,
 .kj-facts { margin-top: var(--space-4); }
 
