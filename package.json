@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "pnpm check:types && pnpm lint:js && pnpm lint:style",
+    "check": "pnpm check:types && pnpm lint:js && pnpm lint:style && pnpm tokens:check",
     "check:types": "astro sync && tsc --noEmit --runExternalCode",
     "lint:js": "oxlint",
     "lint:style": "stylelint --allow-empty-input \"{src,tokens}/**/*.css\"",
