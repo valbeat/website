@@ -166,7 +166,7 @@ new MutationObserver(onTheme).observe(document.documentElement, {
 lightScheme.addEventListener("change", onTheme);
 reducedMotion.addEventListener("change", () => {
   if (reducedMotion.matches && horse) {
-    horse.cv.remove();
+    horse.dispose();
     horse = null;
     turning = null;
   } else start();

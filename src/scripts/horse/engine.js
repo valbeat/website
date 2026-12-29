@@ -393,31 +393,48 @@ class Horse {
     this.cam = this.o.cam;
     const l0 = LIGHTS[this.o.light] ?? this.o.light ?? 0;
     this.lt = [l0, l0, 0];
-    new ResizeObserver(() => this.kick()).observe(cv);
+    this.off = new AbortController();
+    const { signal } = this.off;
+    this.watch = [
+      new ResizeObserver(() => this.kick()),
+      new IntersectionObserver((e) => {
+        this.seen = e[0].isIntersecting;
+        this.kick();
+      }),
+    ];
     this.seen = true;
-    new IntersectionObserver((e) => {
-      this.seen = e[0].isIntersecting;
-      this.kick();
-    }).observe(cv);
-    cv.addEventListener("webglcontextlost", (e) => {
-      e.preventDefault();
-      cv.style.visibility = "hidden";
-    });
+    for (const observer of this.watch) observer.observe(cv);
+    cv.addEventListener(
+      "webglcontextlost",
+      (e) => {
+        e.preventDefault();
+        cv.style.visibility = "hidden";
+      },
+      { signal },
+    );
     const T = this.o.hit || cv;
     let down = null;
-    T.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "mouse") this.touch(e);
-    });
-    T.addEventListener("pointerleave", (e) => {
-      if (e.pointerType === "mouse") this.heal();
-    });
+    T.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "mouse") this.touch(e);
+      },
+      { signal },
+    );
+    T.addEventListener(
+      "pointerleave",
+      (e) => {
+        if (e.pointerType === "mouse") this.heal();
+      },
+      { signal },
+    );
     /* 指: 軽く触れたら壊れ、すぐ戻る。スクロールは止めない */
     T.addEventListener(
       "pointerdown",
       (e) => {
         if (e.pointerType !== "mouse") down = [e.clientX, e.clientY];
       },
-      { passive: true },
+      { passive: true, signal },
     );
     T.addEventListener(
       "pointerup",
@@ -428,9 +445,20 @@ class Horse {
         }
         down = null;
       },
-      { passive: true },
+      { passive: true, signal },
     );
     this.kick();
+  }
+  /* 片付ける。触れた時の反応は canvas の外に付けているので、canvas を消すだけでは残る */
+  dispose() {
+    this.off.abort();
+    for (const observer of this.watch) observer.disconnect();
+    clearTimeout(this.tm);
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    this.seen = false;
+    this.gl.getExtension("WEBGL_lose_context")?.loseContext();
+    this.cv.remove();
   }
   mesh(i) {
     return (this.M[i] ||= new Mesh(this.gl, HORSE.levels[i], HORSE.eye));

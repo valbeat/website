@@ -77,6 +77,18 @@ test("the horse stays while moving between top and about", async ({ page }, test
   expect(errors).toEqual([]);
 });
 
+test("the canvas follows changes of the reduced motion setting", async ({ page }) => {
+  const errors = collectErrors(page);
+  await allowSoftwareRendering(page);
+  await page.goto("/");
+  await expect(canvas(page)).toHaveCount(1, { timeout: 20_000 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(canvas(page)).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(canvas(page)).toHaveCount(1, { timeout: 20_000 });
+  expect(errors).toEqual([]);
+});
+
 test("the still image stays when only software rendering is available", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/");
