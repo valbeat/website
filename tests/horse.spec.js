@@ -128,11 +128,12 @@ test("theme and language choices survive moving between pages", async ({ page })
   await page.click('.theme-switcher [data-theme-value="dark"]');
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
-  await page.click('.lang-switcher a[data-lang="en"]');
-  await expect(page).toHaveURL(/\/en\/$/);
-  expect(await page.evaluate(() => localStorage.getItem("lang"))).toBe("en");
+  // 日本語ページから英語ページへのリンクは置かない。英語ページから日本語へは戻れる
+  await expect(page.locator('footer a[href="/en/"]')).toHaveCount(0);
+  await page.goto("/en/");
   await page.click('.lang-switcher a[data-lang="ja"]');
   await expect(page).toHaveURL(/:\d+\/$/);
+  expect(await page.evaluate(() => localStorage.getItem("lang"))).toBe("ja");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
