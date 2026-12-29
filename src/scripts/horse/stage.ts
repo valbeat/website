@@ -2,11 +2,9 @@
 // - 普段は描き直さない。触れた時、スクロールした時、ページを移る時だけ動く
 // - 動きを減らす設定、WebGL2 か GPU が無い環境では何もしない（静止画のまま）
 // - 馬のデータと描画は大きいので、必要になってから読み込む
-import cameras from "./cameras.json";
+import { CAMERAS } from "./cameras.ts";
 import type { Camera, Horse, LightName } from "./engine.ts";
 import type { Vec3 } from "./mesh.ts";
-
-const CAMERAS = cameras as Record<string, Camera>;
 
 /** 光が広がり始める、目のブロックの位置 */
 const EYE: Vec3 = [0, -1.21, 2.28];
