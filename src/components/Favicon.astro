@@ -1,7 +1,9 @@
 ---
-// 外のサイトへのリンクに添える、行き先の印。サイト側に置いた画像だけを使う。
-// github と zenn は公式の配布物。x / facebook / speakerdeck / note は Simple Icons（CC0）から作った
-// 仮の印で、本物の favicon に置き換える。印の無いサイトでは何も出さない。
+// 外のサイトへのリンクに添える、行き先の印。画像は全部このサイトから配る。
+// x / facebook / speakerdeck / note はビルドの時に各サイトから取った favicon を使い、取れない時だけ
+// Simple Icons（CC0）から作った印を出す。github と zenn は公式の配布物。印の無いサイトでは何も出さない。
+import { favicons } from "../data/favicons";
+
 interface Props {
   href: string;
 }
@@ -15,8 +17,10 @@ const files: Record<string, { dark: string; light?: string }> = {
   "note.com": { dark: "note.svg", light: "note-light.svg" },
 };
 
-const file = files[new URL(Astro.props.href).hostname];
+const host = new URL(Astro.props.href).hostname;
+const fetched = favicons.find((icon) => icon.host === host);
+const file = fetched ? undefined : files[host];
 const dir = "/images/favicons";
 ---
 
-{file && !file.light && <img class="kj-fav" src={`${dir}/${file.dark}`} alt="" width="16" height="16" />}{file?.light && <img class="kj-fav kj-on-dark" src={`${dir}/${file.dark}`} alt="" width="16" height="16" /><img class="kj-fav kj-on-light" src={`${dir}/${file.light}`} alt="" width="16" height="16" />}
+{fetched && <img class="kj-fav" src={`/favicons/${fetched.file}`} alt="" width="16" height="16" />}{file && !file.light && <img class="kj-fav" src={`${dir}/${file.dark}`} alt="" width="16" height="16" />}{file?.light && <img class="kj-fav kj-on-dark" src={`${dir}/${file.dark}`} alt="" width="16" height="16" /><img class="kj-fav kj-on-light" src={`${dir}/${file.light}`} alt="" width="16" height="16" />}
