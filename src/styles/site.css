@@ -214,6 +214,8 @@ button:focus-visible {
   margin-top: var(--space-3);
   font-size: var(--text-size);
   line-height: 1.9;
+  /* 続く文章は、文節で折り返すと行の右側が不ぞろいに空くので、行の端まで詰める */
+  word-break: normal;
 }
 
 .kj-intro > * + * { margin-top: 1.35em; }
@@ -325,7 +327,7 @@ button:focus-visible {
 .kj-log a:hover .kj-fav,
 .kj-log a:focus-visible .kj-fav { opacity: 1; }
 
-/* ---- ページの一番下。明るさと言語の切り替え ---- */
+/* ---- ページの一番下。明るさの切り替えと、英語ページの日本語へのリンク ---- */
 
 footer {
   margin-top: var(--space-5);
@@ -342,12 +344,10 @@ footer {
 }
 
 /* 見出しと中黒は、並びで分かるので出さない（どれも aria-hidden） */
-.theme-switcher > [aria-hidden],
-.lang-switcher > [aria-hidden] { display: none; }
+.theme-switcher > [aria-hidden] { display: none; }
 
 .theme-switcher button,
-.lang-switcher a,
-.lang-switcher strong {
+.lang-switcher a {
   display: inline-flex;
   align-items: center;
   min-width: 44px;
@@ -361,13 +361,10 @@ footer {
   cursor: pointer;
 }
 
-.lang-switcher strong { cursor: default; }
-
 .theme-switcher button:hover,
 .lang-switcher a:hover { color: var(--paper); }
 
-.theme-switcher button[aria-pressed="true"],
-.lang-switcher strong {
+.theme-switcher button[aria-pressed="true"] {
   color: var(--paper);
   text-decoration: underline 1px;
   text-underline-offset: 0.25em;
