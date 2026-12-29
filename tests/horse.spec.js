@@ -25,6 +25,12 @@ const allowSoftwareRendering = (page) =>
     };
   });
 
+/**
+ * CPU で描くと1枚に1秒近くかかることがあり、その間はページの操作も待たされる。
+ * 動く馬のテストは速さではなく動き方を見るので、長めに待つ
+ */
+const patient = expect.configure({ timeout: 30_000 });
+
 /** 画面の例外と console.error を集める */
 function collectErrors(page) {
   const errors = [];
@@ -38,10 +44,11 @@ function collectErrors(page) {
 const canvas = (page) => page.locator("[data-horse-stage] canvas");
 
 test("canvas is drawn over the still image without errors", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
   const errors = collectErrors(page);
   await allowSoftwareRendering(page);
   await page.goto("/");
-  await expect(canvas(page)).toHaveClass(/on/, { timeout: 20_000 });
+  await patient(canvas(page)).toHaveClass(/on/);
   await page.screenshot({ path: `current-screenshots/live-top-${testInfo.project.name}.png` });
 
   await page.locator("#talks").scrollIntoViewIfNeeded();
@@ -52,41 +59,44 @@ test("canvas is drawn over the still image without errors", async ({ page }, tes
 });
 
 test("the horse stays while moving between top and about", async ({ page }, testInfo) => {
-  test.setTimeout(60_000);
+  test.setTimeout(120_000);
   const errors = collectErrors(page);
   await allowSoftwareRendering(page);
   await page.goto("/");
-  await expect(canvas(page)).toHaveClass(/on/, { timeout: 20_000 });
+  await patient(canvas(page)).toHaveClass(/on/);
   await canvas(page).evaluate((element) => {
     element.dataset.probe = "same";
   });
 
   await page.getByRole("link", { name: "About", exact: true }).click();
-  await expect(page).toHaveURL(/\/about\/$/);
-  await expect(page.getByRole("heading", { name: "受賞歴" })).toBeVisible();
+  await patient(page).toHaveURL(/\/about\/$/);
+  await patient(page.getByRole("heading", { name: "受賞歴" })).toBeVisible();
   await page.waitForTimeout(400);
   await page.screenshot({ path: `current-screenshots/live-moving-${testInfo.project.name}.png` });
-  await expect(canvas(page)).toHaveCount(1);
-  await expect(canvas(page)).toHaveAttribute("data-probe", "same");
+  await patient(canvas(page)).toHaveCount(1);
+  await patient(canvas(page)).toHaveAttribute("data-probe", "same");
   await page.waitForTimeout(2500);
   await page.screenshot({ path: `current-screenshots/live-about-${testInfo.project.name}.png` });
 
   await page.goBack();
-  await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { name: "2026年" })).toBeVisible();
-  await expect(canvas(page)).toHaveAttribute("data-probe", "same");
+  await patient(page).toHaveURL(/\/$/);
+  await patient(page.getByRole("heading", { name: "2026年" })).toBeVisible();
+  await patient(canvas(page)).toHaveAttribute("data-probe", "same");
   expect(errors).toEqual([]);
 });
 
 test("the canvas follows changes of the reduced motion setting", async ({ page }) => {
+  test.setTimeout(120_000);
+  // 見た目は確かめないので、描く面積を小さくして軽くする
+  await page.setViewportSize({ width: 480, height: 480 });
   const errors = collectErrors(page);
   await allowSoftwareRendering(page);
   await page.goto("/");
-  await expect(canvas(page)).toHaveCount(1, { timeout: 20_000 });
+  await patient(canvas(page)).toHaveCount(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(canvas(page)).toHaveCount(0);
+  await patient(canvas(page)).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(canvas(page)).toHaveCount(1, { timeout: 20_000 });
+  await patient(canvas(page)).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
