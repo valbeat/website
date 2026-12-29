@@ -8,42 +8,56 @@ interface Props {
   description: string;
   /** 404 など検索対象外にするページで true */
   noindex?: boolean;
+  /** 新しい見た目のページで true。/style.css を読まず、地の色を tokens の --ink に合わせる */
+  redesigned?: boolean;
+  /** 静止画の馬の角度。CSS がこの値を見て1枚だけ出す */
+  horseView?: string;
 }
 
-const { lang, title, description, noindex = false } = Astro.props;
+const { lang, title, description, noindex = false, redesigned = false, horseView } = Astro.props;
+
+// ブラウザの枠の色。スクリプトは meta の data-light / data-dark を見る
+const chrome = redesigned
+  ? { light: "#f2f0ea", dark: "#0a0a0b" }
+  : { light: "#fdfdfd", dark: "#141414" };
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-horse-view={horseView}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={chrome.light} media="(prefers-color-scheme: light)" data-light={chrome.light} data-dark={chrome.dark} />
+    <meta name="theme-color" content={chrome.dark} media="(prefers-color-scheme: dark)" data-light={chrome.light} data-dark={chrome.dark} />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/style.css" />
+    {!redesigned && <link rel="stylesheet" href="/style.css" />}
 
     <slot name="head" />
 
     <script is:inline>
       // FOUC 防止: localStorage のテーマを本文描画前に反映する。
       // is:inline でバンドル/defer を抑止し、現行と同じ即時実行を保つ。
+      // ClientRouter でページを移ると <html> の属性が次のページの物に替わるので、
+      // 入れ替えの直後（描画の前）にもう一度付ける。
       (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          if (stored && stored !== "system") {
-            document.documentElement.setAttribute("data-theme", stored);
-            var isDark = stored === "dark";
-            document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
-              m.setAttribute("content", isDark ? "#141414" : "#fdfdfd");
-            });
-          }
-        } catch (e) {}
+        function apply() {
+          try {
+            var stored = localStorage.getItem("theme");
+            if (stored && stored !== "system") {
+              document.documentElement.setAttribute("data-theme", stored);
+              document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+                m.setAttribute("content", m.getAttribute("data-" + stored) || "");
+              });
+            }
+          } catch (e) {}
+        }
+        apply();
+        document.addEventListener("astro:after-swap", apply);
       })();
     </script>
   </head>

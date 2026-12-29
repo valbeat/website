@@ -20,6 +20,8 @@ const ratio = (fg, bg) => {
   return (l1 + 0.05) / (l2 + 0.05);
 };
 
+const cssName = (path) => `--${path.replace(/^color\./, '').replaceAll('.', '-')}`;
+
 // [前景, 背景, 要求比, 用途]
 const PAIRS = [
   ['color.paper', 'color.ink', 4.5, '本文テキスト'],
@@ -34,6 +36,14 @@ const PAIRS = [
   ['color.signature', 'color.carbon', 4.5, 'signature テキスト（カード上）'],
   ['color.ink', 'color.signature', 4.5, 'AccentCTA（橙地に黒文字）'],
   ['color.signature', 'color.ink', 3.0, 'signature を UI 部品・フォーカスリングで使う場合'],
+  ['light.paper', 'light.ink', 4.5, '明るい画面: 本文テキスト'],
+  ['light.paper', 'light.carbon', 4.5, '明るい画面: 本文テキスト（カード上）'],
+  ['light.paper', 'light.panel', 4.5, '明るい画面: 本文テキスト（部品タイル上）'],
+  ['light.muted', 'light.ink', 4.5, '明るい画面: 二次テキスト'],
+  ['light.muted', 'light.carbon', 4.5, '明るい画面: 二次テキスト（カード上）'],
+  ['light.muted', 'light.panel', 4.5, '明るい画面: 二次テキスト（部品タイル上）'],
+  ['light.faint', 'light.ink', 4.5, '明るい画面: システムラベル。テキストは --light-ink 地専用'],
+  ['light.signature', 'light.ink', 3.0, '明るい画面: フォーカスリング'],
   ...Array.from({ length: 7 }, (_, i) => [
     `color.spectral.${i + 1}`, 'color.ink', 3.0, `SpectralBar 帯 ${i + 1}（グラフィック 1.4.11）`,
   ]),
@@ -45,7 +55,7 @@ for (const [fg, bg, need, usage] of PAIRS) {
   const ok = r >= need;
   if (!ok) failed++;
   console.log(
-    `${ok ? '✓' : '✗'} ${r.toFixed(2).padStart(6)} (要求 ${need}) ${fg.replace('color.', '--')} on ${bg.replace('color.', '--')} — ${usage}`,
+    `${ok ? '✓' : '✗'} ${r.toFixed(2).padStart(6)} (要求 ${need}) ${cssName(fg)} on ${cssName(bg)} — ${usage}`,
   );
 }
 
