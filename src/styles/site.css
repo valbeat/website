@@ -420,12 +420,13 @@ footer {
   .kj-panel > * { max-width: 40rem; }
 }
 
-/* 馬の枠も縦長になる細い画面では、スマホ用の静止画を枠いっぱいに置く */
+/* 枠の縦横比に合わせた静止画がある画面では、枠いっぱいに置く（HorseStage.astro の shapes と同じ条件） */
+@media (max-aspect-ratio: 4/5), (min-aspect-ratio: 5/4) and (max-aspect-ratio: 17/12) {
+  .kj-horse img { object-fit: cover; }
+}
+
 @media (max-aspect-ratio: 8/13) {
-  .kj-horse img {
-    object-fit: cover;
-    object-position: 50% 50%;
-  }
+  .kj-horse img { object-position: 50% 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

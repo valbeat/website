@@ -29,10 +29,11 @@ function placeOf(url: string): string {
  */
 const entries: TimelineEntry[] = [
   ...records,
-  ...posts.map(({ date, title, url }) => ({ date: date.slice(0, 10), title, url })),
+  // note は公開の時刻まであるので、同じ日の中も新しい順にできる
+  ...posts,
 ]
-  .map((entry) => ({ ...entry, place: placeOf(entry.url) }))
-  .sort((a, b) => b.date.localeCompare(a.date));
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map(({ date, title, url }) => ({ date: date.slice(0, 10), title, url, place: placeOf(url) }));
 
 export const years = [...new Set(entries.map(({ date }) => date.slice(0, 4)))].map((year) => ({
   year,

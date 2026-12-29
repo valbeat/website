@@ -11,14 +11,20 @@ interface Props {
 const { live = true } = Astro.props;
 
 const dir = "/images/horse";
+// 角度ごとの静止画の名前。light は明るい画面用
 const views = live
   ? [
-      { view: "near", dark: "near", darkPhone: "near-phone", light: "near-light", lightPhone: "near-phone-light" },
-      { view: "side", dark: "side-rim", darkPhone: "side-phone-rim", light: "side-light", lightPhone: "side-phone-light" },
+      { view: "near", dark: "", light: "-light" },
+      { view: "side", dark: "-rim", light: "-light" },
     ]
-  : [
-      { view: "broken", dark: "broken", darkPhone: "broken-phone", light: "broken-light", lightPhone: "broken-phone-light" },
-    ];
+  : [{ view: "broken", dark: "", light: "-light" }];
+
+// 馬の枠の縦横比に近い画像を選ぶ。細い画面は縦長、タブレットは4:3、それ以外は横長
+const shapes = [
+  { shape: "-phone", media: "(max-aspect-ratio: 8/13)" },
+  { shape: "-tablet", media: "(max-aspect-ratio: 4/5)" },
+  { shape: "-tablet", media: "(min-aspect-ratio: 5/4) and (max-aspect-ratio: 17/12)" },
+];
 ---
 
 <div
@@ -27,14 +33,16 @@ const views = live
   transition:persist="horse"
 >
   {
-    views.flatMap(({ view, dark, darkPhone, light, lightPhone }) =>
+    views.flatMap(({ view, dark, light }) =>
       [
-        { theme: "dark", wide: dark, phone: darkPhone },
-        { theme: "light", wide: light, phone: lightPhone },
-      ].map(({ theme, wide, phone }) => (
+        { theme: "dark", suffix: dark },
+        { theme: "light", suffix: light },
+      ].map(({ theme, suffix }) => (
         <picture class={`kj-on-${theme}`} data-view={view}>
-          <source media="(max-aspect-ratio: 8/13)" srcset={`${dir}/${phone}.webp`} />
-          <img src={`${dir}/${wide}.webp`} alt="" loading="lazy" decoding="async" />
+          {shapes.map(({ shape, media }) => (
+            <source media={media} srcset={`${dir}/${view}${shape}${suffix}.webp`} />
+          ))}
+          <img src={`${dir}/${view}${suffix}.webp`} alt="" loading="lazy" decoding="async" />
         </picture>
       ))
     )
