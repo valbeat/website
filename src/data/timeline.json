@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-15",
+    "title": "招待制コミュニティ",
+    "url": "https://note.com/kajitack/n/ne63ad75257ed"
+  },
+  {
     "date": "2026-11-14",
     "title": "疎結合とは何か？ソフトウェア設計における結合バランスについて考える",
     "url": "https://speakerdeck.com/kajitack/phpconniigata2026-coupling-balance"
@@ -135,11 +140,6 @@
     "url": "https://speakerdeck.com/kajitack/result-type-in-php"
   },
   {
-    "date": "2025-06-27",
-    "title": "php-result を公開",
-    "url": "https://github.com/valbeat/php-result"
-  },
-  {
     "date": "2025-06-18",
     "title": "エラーって何種類あるの？",
     "url": "https://speakerdeck.com/kajitack/types-of-errors"
@@ -203,10 +203,5 @@
     "date": "2024-03-08",
     "title": "コードの責務を例外で表現しよう PHPerKaigi2024",
     "url": "https://speakerdeck.com/kajitack/li-wai-deze-wu-wobiao-xian-siyou-phperkaigi2024"
-  },
-  {
-    "date": "2022-07-28",
-    "title": "whatday を公開",
-    "url": "https://github.com/valbeat/whatday"
   }
 ]

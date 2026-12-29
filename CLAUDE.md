@@ -15,7 +15,7 @@ Takuma Kajikawa の個人ポートフォリオ / ブログサイト。**Astro** 
 - ソースは `src/`（`layouts/` `components/` `pages/`）、静的アセットは `public/`（ビルド時に `dist/` 直下へコピー）、ビルド出力は `dist/`（gitignore、Workers 配信対象）
 - 依存追加は最小限に。UI フレームワーク・重い Astro インテグレーションの導入は事前に相談する
 - パッケージマネージャは **pnpm**（`package.json` の `packageManager` フィールドでバージョン固定）
-- Node.js のバージョンは `package.json` の `volta.node` フィールド（Volta は `.nvmrc` / `.node-version` を読まないため exact 指定）。CI は `actions/setup-node` の `node-version-file: package.json` で同フィールドを読む
+- Node.js のバージョンは `.node-version` だけに書く。mise と、CI の `actions/setup-node`（`node-version-file: .node-version`）が同じファイルを読む
 - サプライチェーン対策
   - `.npmrc` の `ignore-scripts=true` — postinstall 等のライフサイクルスクリプトを全 dep で禁止。Playwright のブラウザ DL は明示の `playwright install` 経由なので影響なし
   - `pnpm-workspace.yaml` の `minimumReleaseAge: 4320`（72 時間）— 公開直後の新版を install させない。乗っ取り公開直後のマルウェアをコミュニティが取り下げる猶予を稼ぐ
@@ -33,6 +33,7 @@ Takuma Kajikawa の個人ポートフォリオ / ブログサイト。**Astro** 
 - workers.dev サブドメインは登録せず（`workersDev: false` / `previewUrls: false`）、入口は kajitack.com のみ
 - レスポンスヘッダは `public/_headers`（ビルドで `dist/_headers` にコピー）。Workers の静的アセット配信が解釈し、ファイル自体は配信しない。Worker スクリプトは置かない（置いた応答には `_headers` が付かない）
   - 全パス (`/*`): `X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`Strict-Transport-Security: max-age=300`
+  - `/_astro/*`: `Cache-Control: public, max-age=31536000, immutable`
   - HSTS は短期（5 分）。`includeSubDomains` と `preload` は付けない。`max-age` を伸ばす、サブドメインへ広げる、preload へ出す、は別対応
   - ロールバックは `public/_headers` を削除して再デプロイする。HSTS を受け取ったブラウザは最大 5 分でそのポリシーが切れる。DNS と Cloudflare ダッシュボードはこの変更の対象外
   - `www` の apex への 301 は Cloudflare が返すため、このファイルのヘッダは付かない
@@ -71,8 +72,10 @@ pnpm build && pnpm exec cf deploy ./dist --dry-run
 - ブログの CSS は `public/style.css`（URL を `/style.css` で安定させるため Astro のバンドルには通さず、`BaseLayout` から `<link>` で読む）
 - **日本語の本文は 1 段落 = 1 行で書く**（`.astro` ソース側で折り返さない）。HTML の改行はブラウザで半角スペースとして描画されるため、ソースを折り返すと「携わる。 その後、」のように句読点の後へ不自然なアキが入る。行が長くなるのは許容する（Prettier は導入していないので勝手に折り返されない）。英語ページは単語間が元々スペースなので折り返してよい
 - 馬の静止画は `public/images/horse/`。角度ごとに横長、4:3（`-tablet`）、縦長（`-phone`）の3つがあり、出し分ける条件は `HorseStage.astro` の `shapes` と `site.css` の両方に書いてある。片方だけ変えると馬の端が切れて見える
+- 明るさの切り替え（`ThemeSwitcher.astro`）は名前の行の右端に絵で置く。名前は読み上げ用に残してある。ブログだけは文字で、`Footer` の中に置く
 - 書体は `public/fonts/kj-sans-*.woff2`。IBM Plex Sans JP から今のページに出る文字だけを抜き、保護された名前「Plex」を外して KJ Sans にした物（使用条件は `OFL-IBMPlexSansJP.txt`）。足りない文字は端末の書体で出るので、記録や文章に新しい漢字を足したら作り直す
-- 年ごとの記録は `src/data/timeline.ts`。登壇、Zenn、GitHub は `timeline.json` に手で足し、note は `note-posts.json` から作る。サイト内のブログ（`/blog/`）は完成するまで載せない
+- 年ごとの記録は `src/data/timeline.ts`。登壇と Zenn は `timeline.json` に手で足す。note はビルドの時に RSS（公開中の記事だけが載る）から取り、取れない時だけ `timeline.json` の控えを使う。note に記事を出したあとは、次の公開（`Deploy` を手で動かしてもよい）で反映される。サイト内のブログは完成するまで載せない
+- サイト内のブログ（`/blog/`）の記事は `src/data/blog-posts.json`。このリポジトリは公開なので、下書きは入れない。1件も無い間は `/blog/` のページを作らない。記事を足したら `public/sitemap.xml` にも足す
 - 全角の中黒「・」の前後に半角スペースを入れない（英語ページの `·` は半角なので前後にスペースが必要）
 
 ## Internationalization (i18n)
@@ -82,7 +85,7 @@ pnpm build && pnpm exec cf deploy ./dist --dry-run
 - 言語ごとに独立したページ: `src/pages/index.astro`（日本語・正準 / x-default → `/`）と `src/pages/en/index.astro`（英語 → `/en/`）
 - 共通の `<head>` は `src/layouts/BaseLayout.astro`、OGP / hreflang / canonical / JSON-LD は `src/components/SiteMeta.astro`（`lang` prop から URL・ロケールを導出）に集約。hreflang（`ja` / `en` / `x-default`）と `og:locale` を相互に張り、各ページの `canonical` は自分自身
 - アセット参照は root-absolute（`/style.css`, `/images/...`）なので ja / en で分岐しない
-- 初回訪問の自動言語判定は `index.astro` の `<script is:inline>` でのみ行う（`localStorage.lang` 未設定 かつ `navigator.language` が英語なら `/en/` へ `location.replace`）。`/en/` 側では判定しない（リダイレクトループ防止）。言語スイッチャー（`Footer.astro`）のクリックで `localStorage.lang` を保存し、以降の自動判定を抑止する
+- 初回訪問の自動言語判定は `index.astro` の `<script is:inline>` でのみ行う（`localStorage.lang` 未設定 かつ `navigator.language` が英語なら `/en/` へ `location.replace`）。`/en/` 側では判定しない（リダイレクトループ防止）。日本語ページから英語ページへのリンクは置かない。英語ページの「日本語」（`Footer.astro`）のクリックで `localStorage.lang` を保存し、以降の自動判定を抑止する
 - テーマの FOUC 防止スクリプトと言語判定スクリプトは **`is:inline` 必須**（Astro のバンドル/defer を抑止し、本文描画前の同期実行を保つ）。テーマ/言語スイッチャーの挙動スクリプトは defer で問題ないので通常の `<script>`
 - **`404.astro` は日英併記**。Workers の `not_found_handling: "404-page"` は最寄りの `404.html` を探すため、将来 `/en/404.astro` を置いて言語別 404 に分けることも可能
 - `public/sitemap.xml` は手書きで全言語 URL を列挙し、各 `<url>` に `xhtml:link rel="alternate" hreflang` を付ける（ページ数が増えたら `@astrojs/sitemap` の導入を検討）

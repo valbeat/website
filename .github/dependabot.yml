@@ -18,9 +18,8 @@ updates:
           - minor
           - patch
 
-  # pnpm (handled by Dependabot's npm ecosystem). One direct dep today
-  # (@playwright/test); keep the config simple and let each update arrive as
-  # its own PR.
+  # pnpm (handled by Dependabot's npm ecosystem). Minor and patch bumps arrive
+  # as one PR; majors come individually.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -28,3 +27,10 @@ updates:
       timezone: Asia/Tokyo
     commit-message:
       prefix: chore
+    groups:
+      npm:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
