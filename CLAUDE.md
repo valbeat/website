@@ -15,7 +15,7 @@ Takuma Kajikawa の個人ポートフォリオ / ブログサイト。**Astro** 
 - ソースは `src/`（`layouts/` `components/` `pages/`）、静的アセットは `public/`（ビルド時に `dist/` 直下へコピー）、ビルド出力は `dist/`（gitignore、Workers 配信対象）
 - 依存追加は最小限に。UI フレームワーク・重い Astro インテグレーションの導入は事前に相談する
 - パッケージマネージャは **pnpm**（`package.json` の `packageManager` フィールドでバージョン固定）
-- Node.js のバージョンは `package.json` の `volta.node` フィールド（Volta は `.nvmrc` / `.node-version` を読まないため exact 指定）。CI は `actions/setup-node` の `node-version-file: package.json` で同フィールドを読む
+- Node.js のバージョンは `.node-version` だけに書く。mise と、CI の `actions/setup-node`（`node-version-file: .node-version`）が同じファイルを読む
 - サプライチェーン対策
   - `.npmrc` の `ignore-scripts=true` — postinstall 等のライフサイクルスクリプトを全 dep で禁止。Playwright のブラウザ DL は明示の `playwright install` 経由なので影響なし
   - `pnpm-workspace.yaml` の `minimumReleaseAge: 4320`（72 時間）— 公開直後の新版を install させない。乗っ取り公開直後のマルウェアをコミュニティが取り下げる猶予を稼ぐ
