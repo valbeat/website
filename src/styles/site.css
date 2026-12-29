@@ -5,6 +5,8 @@
  */
 @import "../../tokens/build/tokens.css";
 
+/* 書体に名前を付ける所なので、ここだけは変数を使えない */
+/* stylelint-disable scale-unlimited/declaration-strict-value */
 @font-face {
   font-family: "KJ Sans";
   src: url("/fonts/kj-sans-400.woff2") format("woff2");
@@ -18,6 +20,7 @@
   font-weight: 500;
   font-display: swap;
 }
+/* stylelint-enable scale-unlimited/declaration-strict-value */
 
 :root {
   --font-sans: "KJ Sans", "Hiragino Sans", "Noto Sans JP", sans-serif;
@@ -228,8 +231,7 @@ button:focus-visible {
 /* 広い画面では、リンクの列だけ文章の幅から少しはみ出してよい。1つだけ次の行に落ちるのを防ぐ */
 @media (min-width: 1200px) and (min-aspect-ratio: 5/4) {
   .kj-links {
-    width: max-content;
-    max-width: calc(100% + 5rem);
+    width: calc(100% + 5rem);
   }
 }
 
