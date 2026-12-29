@@ -1,6 +1,7 @@
 ---
 // 行き先のリンクの列。about は今いるページならリンクにしない。
 import Favicon from "./Favicon.astro";
+import { newTab } from "../data/new-tab";
 import { profiles } from "../data/profiles";
 
 interface Props {
@@ -14,5 +15,5 @@ const { about } = Astro.props;
 <ul class="kj-links">
   {about === "link" && <li><a href="/about/">About</a></li>}
   {about === "current" && <li><span aria-current="page">About</span></li>}
-  {profiles.map(({ name, url }) => <li><a href={url}><Favicon href={url} />{name}</a></li>)}
+  {profiles.map(({ name, url }) => <li><a href={url} {...newTab}><Favicon href={url} />{name}</a></li>)}
 </ul>
