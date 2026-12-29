@@ -54,7 +54,7 @@ test("canvas is drawn over the still image without errors", async ({ page }, tes
   await patient(canvas(page)).toHaveClass(/on/);
   await page.screenshot({ path: `current-screenshots/live-top-${testInfo.project.name}.png` });
 
-  await page.locator("#talks").scrollIntoViewIfNeeded();
+  await page.getByRole("region", { name: "年ごとの記録", exact: true }).scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 900);
   await page.waitForTimeout(500);
   await page.screenshot({ path: `current-screenshots/live-scroll-${testInfo.project.name}.png` });
