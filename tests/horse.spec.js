@@ -7,7 +7,8 @@ test.use({
   locale: "ja-JP",
   colorScheme: "dark",
   // CI には GPU が無いので、WebGL2 をソフトウェアで動かす（動く馬を確かめるテストだけで使う）
-  launchOptions: { args: ["--enable-unsafe-swiftshader"] },
+  // GPU のある手元でも同じ条件になるよう、描画装置を決めておく
+  launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
 });
 
 /** サイトは GPU の無い環境では静止画のままにする。動く馬を確かめるテストだけ、その条件を外す */

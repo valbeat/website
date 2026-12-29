@@ -122,6 +122,8 @@ async function start() {
   canvas.setAttribute("aria-hidden", "true");
   try {
     const engine = await import("./engine.js");
+    // 読み込みを待つ間に、動きを減らす設定へ変わることがある
+    if (reducedMotion.matches) return;
     mix = engine.mix;
     stage.append(canvas);
     const first = scenes()[0];

@@ -590,6 +590,7 @@ class Horse {
   frame(t) {
     this.raf = 0;
     const dt = Math.min(0.05, (t - (this.t0 || t)) / 1000 || 0.016);
+    const running = this.t0 > 0;
     this.t0 = t;
     let on = false;
     const v = (this.busy ? 4.2 : this.o.speed) * dt;
@@ -614,20 +615,21 @@ class Horse {
         this.lg = 0;
       }
     }
-    this.pace(t - this.last);
+    this.pace(t - this.last, running);
     this.last = t;
     this.draw();
     if (on) this.kick();
     else this.t0 = 0;
   }
   /* 描く細かさの上限。続けて描いたコマの間隔を30個ためて、中央値が20msを超えたら1段下げる。
-     止まっていた後の1コマ目（100ms以上あいた時）は数えない。
+     スクロールなどで間があいた後のコマ（100ms超）は数えない。続けて動いている途中なら、遅くても数える。
      切り替わりが目につかないよう、自動では上げない */
-  pace(ms) {
-    if (ms > 100) return;
+  pace(ms, running) {
+    if (ms > 100 && !running) return;
     this.times.push(ms);
     if (this.times.length < 30) return;
-    const median = this.times.sort((a, b) => a - b)[15];
+    const sorted = this.times.sort((a, b) => a - b);
+    const median = (sorted[14] + sorted[15]) / 2;
     this.times = [];
     if (median > 20) this.dprCap = DPR_CAPS.find((cap) => cap < this.dprCap) ?? this.dprCap;
   }
