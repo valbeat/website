@@ -1,4 +1,3 @@
-// @ts-check
 import { defineConfig } from "astro/config";
 
 // 素の HTML/CSS からの移行。JavaScript が無くても全部読める静的 HTML を配る。

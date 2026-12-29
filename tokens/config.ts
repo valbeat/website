@@ -1,7 +1,9 @@
-// Style Dictionary v4 設定。tokens.json（DTCG）から CSS custom properties を生成する。
+// Style Dictionary の設定。tokens.json（DTCG）から CSS custom properties を生成する。
 // リポジトリルートから `pnpm tokens:build` で実行する前提のパス。
 // 変数名は docs/design-system.md §03 に合わせ、color グループのみプレフィックスを外す（--ink, --signature, --spectral-1）。
-export default {
+import type { Config } from "style-dictionary/types";
+
+const config: Config = {
   source: ['tokens/tokens.json'],
   hooks: {
     transforms: {
@@ -31,3 +33,5 @@ export default {
     },
   },
 };
+
+export default config;

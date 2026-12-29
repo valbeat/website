@@ -156,11 +156,11 @@ hero と3D表現の質感語彙。
 
 ## 12. Accessibility
 
-宣言ではなく検証。コントラストは `tokens/check-contrast.mjs` が全ペアを機械検証し、1件でも落ちればエラーにする。
+宣言ではなく検証。コントラストは `tokens/check-contrast.ts` が全ペアを機械検証し、1件でも落ちればエラーにする。
 
 ### コントラスト（WCAG 1.4.3 / 1.4.6 / 1.4.11・実測値）
 
-検証済みの背景は **ink / carbon / panel** の3種（＋AccentCTA の signature 地）。ここに挙げていない前景×背景の組み合わせは未検証であり、使う前に `check-contrast.mjs` のペア表に追加して検証する。
+検証済みの背景は **ink / carbon / panel** の3種（＋AccentCTA の signature 地）。ここに挙げていない前景×背景の組み合わせは未検証であり、使う前に `check-contrast.ts` のペア表に追加して検証する。
 
 - **本文**: `--paper` は検証済み3背景すべてで 15:1 以上
 - **二次テキスト**: `--muted` は検証済み3背景すべてで 5.2:1 以上
