@@ -25,16 +25,16 @@ test.describe("theme-color meta tracking", () => {
     await page.waitForLoadState("networkidle");
 
     expect(await readMetas(page)).toEqual([
-      { media: "(prefers-color-scheme: light)", content: "#fdfdfd" },
-      { media: "(prefers-color-scheme: dark)", content: "#141414" },
+      { media: "(prefers-color-scheme: light)", content: "#f2f0ea" },
+      { media: "(prefers-color-scheme: dark)", content: "#0a0a0b" },
     ]);
 
     // The OS flips to dark. The browser will switch to the dark-media meta;
     // its content must already be the dark color.
     await page.emulateMedia({ colorScheme: "dark" });
     expect(await readMetas(page)).toEqual([
-      { media: "(prefers-color-scheme: light)", content: "#fdfdfd" },
-      { media: "(prefers-color-scheme: dark)", content: "#141414" },
+      { media: "(prefers-color-scheme: light)", content: "#f2f0ea" },
+      { media: "(prefers-color-scheme: dark)", content: "#0a0a0b" },
     ]);
   });
 
@@ -47,7 +47,7 @@ test.describe("theme-color meta tracking", () => {
 
     expect(
       (await readMetas(page)).map((m) => m.content),
-    ).toEqual(["#fdfdfd", "#fdfdfd"]);
+    ).toEqual(["#f2f0ea", "#f2f0ea"]);
   });
 
   test("Forced Dark in light OS forces both meta tags to the dark color", async ({ page }) => {
@@ -59,7 +59,7 @@ test.describe("theme-color meta tracking", () => {
 
     expect(
       (await readMetas(page)).map((m) => m.content),
-    ).toEqual(["#141414", "#141414"]);
+    ).toEqual(["#0a0a0b", "#0a0a0b"]);
   });
 
   test("Auto after Dark restores the media-gated defaults", async ({ page }) => {
@@ -71,8 +71,8 @@ test.describe("theme-color meta tracking", () => {
     await page.click('.theme-switcher [data-theme-value="system"]');
 
     expect(await readMetas(page)).toEqual([
-      { media: "(prefers-color-scheme: light)", content: "#fdfdfd" },
-      { media: "(prefers-color-scheme: dark)", content: "#141414" },
+      { media: "(prefers-color-scheme: light)", content: "#f2f0ea" },
+      { media: "(prefers-color-scheme: dark)", content: "#0a0a0b" },
     ]);
   });
 
@@ -86,12 +86,12 @@ test.describe("theme-color meta tracking", () => {
 
     expect(
       (await readMetas(page)).map((m) => m.content),
-    ).toEqual(["#141414", "#141414"]);
+    ).toEqual(["#0a0a0b", "#0a0a0b"]);
     expect(
       await page.evaluate(() =>
         getComputedStyle(document.body).backgroundColor
       ),
-    ).toBe("rgb(20, 20, 20)");
+    ).toBe("rgb(10, 10, 11)");
   });
 
   test("Auto → Dark → Auto, then OS flips, page and metas stay in sync", async ({ page }) => {
@@ -104,14 +104,14 @@ test.describe("theme-color meta tracking", () => {
     await page.emulateMedia({ colorScheme: "dark" });
 
     expect(await readMetas(page)).toEqual([
-      { media: "(prefers-color-scheme: light)", content: "#fdfdfd" },
-      { media: "(prefers-color-scheme: dark)", content: "#141414" },
+      { media: "(prefers-color-scheme: light)", content: "#f2f0ea" },
+      { media: "(prefers-color-scheme: dark)", content: "#0a0a0b" },
     ]);
     expect(
       await page.evaluate(() =>
         getComputedStyle(document.body).backgroundColor
       ),
-    ).toBe("rgb(20, 20, 20)");
+    ).toBe("rgb(10, 10, 11)");
   });
 
   test("Persists Dark across reload via the FOUC head script", async ({ page }) => {
@@ -132,10 +132,10 @@ test.describe("theme-color meta tracking", () => {
     ).toEqual({
       dataTheme: "dark",
       ls: "dark",
-      bodyBg: "rgb(20, 20, 20)",
+      bodyBg: "rgb(10, 10, 11)",
     });
     expect(
       (await readMetas(page)).map((m) => m.content),
-    ).toEqual(["#141414", "#141414"]);
+    ).toEqual(["#0a0a0b", "#0a0a0b"]);
   });
 });

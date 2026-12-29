@@ -18,5 +18,13 @@
   --spectral-5: #2ecbe8;
   --spectral-6: #6a5cff;
   --spectral-7: #c44dff;
+  --light-ink: #f2f0ea; /** ページ地。温かい白 */
+  --light-carbon: #e8e5dd; /** サーフェス・カード */
+  --light-panel: #ece9e2; /** 部品タイルの地 */
+  --light-line: #d3cfc5; /** ヘアライン・境界 */
+  --light-paper: #0a0a0b; /** 主要テキスト */
+  --light-muted: #5f5f68; /** 二次テキスト */
+  --light-faint: #6a6a72; /** システムラベル・三次情報。テキストとしては --light-ink 地専用 */
+  --light-signature: #b84a00; /** フォーカスの枠。白い地で読めるように濃くした橙 */
   --font-family-mono: 'JetBrains Mono', monospace; /** System / Telemetry。機械の声＝等幅（確定）。Display / Body は未定 */
 }

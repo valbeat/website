@@ -1,0 +1,50 @@
+---
+// 主役の馬。静止画を先に出し、動かせる環境では canvas を重ねる（src/scripts/horse/stage.js）。
+// ページを移っても作り直さないよう transition:persist で残す。残した枠の中身は前のページの物なので、
+// 使う静止画を全部置き、<html data-horse-view> に合わせて CSS で1枚だけ見せる。
+// 隠れている画像は loading="lazy" なので読み込まれない。
+interface Props {
+  /** false にすると静止画だけになる（404） */
+  live?: boolean;
+}
+
+const { live = true } = Astro.props;
+
+const dir = "/images/horse";
+const views = live
+  ? [
+      { view: "near", dark: "near", darkPhone: "near-phone", light: "near-light", lightPhone: "near-phone-light" },
+      { view: "side", dark: "side-rim", darkPhone: "side-phone-rim", light: "side-light", lightPhone: "side-phone-light" },
+    ]
+  : [
+      { view: "broken", dark: "broken", darkPhone: "broken-phone", light: "broken-light", lightPhone: "broken-phone-light" },
+    ];
+---
+
+<div
+  class="kj-horse"
+  data-horse-stage={live ? "" : undefined}
+  transition:persist="horse"
+>
+  {
+    views.flatMap(({ view, dark, darkPhone, light, lightPhone }) =>
+      [
+        { theme: "dark", wide: dark, phone: darkPhone },
+        { theme: "light", wide: light, phone: lightPhone },
+      ].map(({ theme, wide, phone }) => (
+        <picture class={`kj-on-${theme}`} data-view={view}>
+          <source media="(max-aspect-ratio: 8/13)" srcset={`${dir}/${phone}.webp`} />
+          <img src={`${dir}/${wide}.webp`} alt="" loading="lazy" decoding="async" />
+        </picture>
+      ))
+    )
+  }
+</div>
+
+{
+  live && (
+    <script>
+      import "../scripts/horse/stage.js";
+    </script>
+  )
+}

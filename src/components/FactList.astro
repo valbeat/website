@@ -1,0 +1,26 @@
+---
+// 受賞歴、学歴、寄稿の一覧。左に年、右に名前。
+interface Props {
+  heading: string;
+  items: { year: string; name: string; note?: string }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="kj-facts">
+  <h2>{heading}</h2>
+  <ol>
+    {
+      items.map(({ year, name, note }) => (
+        <li>
+          <span class="kj-when">{year}</span>
+          <div>
+            {name}
+            {note && <small>{note}</small>}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
