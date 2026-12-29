@@ -1,0 +1,36 @@
+name: Compare generators
+# 一時的な確認。TypeScript にする前と後で、2つのコマンドの出力が同じかを見る。終わったらブランチごと消す。
+on:
+  push:
+    branches: [tmp/compare-generators]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - name: Prepare both versions
+        run: |
+          git worktree add ../before origin/main
+          pnpm install --frozen-lockfile
+          (cd ../before && pnpm install --frozen-lockfile)
+          pnpm exec playwright install --with-deps chromium
+      - name: Generate
+        run: |
+          pnpm tokens:build && pnpm og:generate
+          cd ../before && pnpm tokens:build && pnpm og:generate
+      - name: Compare
+        run: |
+          sha256sum tokens/build/tokens.css ../before/tokens/build/tokens.css public/images/og.png ../before/public/images/og.png
+          cmp tokens/build/tokens.css ../before/tokens/build/tokens.css && echo "RESULT tokens same"
+          cmp public/images/og.png ../before/public/images/og.png && echo "RESULT og same"
+          git diff --stat
