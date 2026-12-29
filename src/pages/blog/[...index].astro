@@ -1,7 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Footer from '../../components/Footer.astro';
-import posts from '../../data/note-posts.json';
+import { posts } from '../../data/blog';
+
+// 公開する記事が1件も無い間は、一覧のページも作らない（/blog/ は 404 になる）
+export function getStaticPaths() {
+  return posts.length > 0 ? [{ params: { index: undefined } }] : [];
+}
 
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 ---

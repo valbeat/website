@@ -72,7 +72,8 @@ pnpm build && pnpm exec cf deploy ./dist --dry-run
 - **日本語の本文は 1 段落 = 1 行で書く**（`.astro` ソース側で折り返さない）。HTML の改行はブラウザで半角スペースとして描画されるため、ソースを折り返すと「携わる。 その後、」のように句読点の後へ不自然なアキが入る。行が長くなるのは許容する（Prettier は導入していないので勝手に折り返されない）。英語ページは単語間が元々スペースなので折り返してよい
 - 馬の静止画は `public/images/horse/`。角度ごとに横長、4:3（`-tablet`）、縦長（`-phone`）の3つがあり、出し分ける条件は `HorseStage.astro` の `shapes` と `site.css` の両方に書いてある。片方だけ変えると馬の端が切れて見える
 - 書体は `public/fonts/kj-sans-*.woff2`。IBM Plex Sans JP から今のページに出る文字だけを抜き、保護された名前「Plex」を外して KJ Sans にした物（使用条件は `OFL-IBMPlexSansJP.txt`）。足りない文字は端末の書体で出るので、記録や文章に新しい漢字を足したら作り直す
-- 年ごとの記録は `src/data/timeline.ts`。登壇、Zenn、GitHub、note を `timeline.json` に手で足す。公開済みの物だけを載せる。`note-posts.json` には note で公開していない記事も入っているので、ここでは使わない。サイト内のブログ（`/blog/`）は完成するまで載せない
+- 年ごとの記録は `src/data/timeline.ts`。登壇、Zenn、GitHub、note を `timeline.json` に手で足す。公開済みの物だけを載せる。サイト内のブログは完成するまで載せない
+- サイト内のブログ（`/blog/`）の記事は `src/data/blog-posts.json`。このリポジトリは公開なので、下書きは入れない。1件も無い間は `/blog/` のページを作らない。記事を足したら `public/sitemap.xml` にも足す
 - 全角の中黒「・」の前後に半角スペースを入れない（英語ページの `·` は半角なので前後にスペースが必要）
 
 ## Internationalization (i18n)
