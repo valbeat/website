@@ -140,6 +140,27 @@ test("theme and language choices survive moving between pages", async ({ page })
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
+test("links to other sites open in a new tab", async ({ page }) => {
+  for (const path of ["/", "/about/", "/en/"]) {
+    await page.goto(path);
+    const links = await page.locator("a[href]").evaluateAll((elements) =>
+      elements.map((element) => ({
+        external: element.origin !== location.origin,
+        target: element.target,
+        described: Boolean(document.getElementById(element.getAttribute("aria-describedby") ?? "")),
+      })),
+    );
+    expect(links.some(({ external }) => external), path).toBe(true);
+    for (const { external, target, described } of links) {
+      expect({ path, target, described }).toEqual({
+        path,
+        target: external ? "_blank" : "",
+        described: external,
+      });
+    }
+  }
+});
+
 test.describe("reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
