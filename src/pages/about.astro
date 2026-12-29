@@ -4,6 +4,7 @@ import SiteMeta from "../components/SiteMeta.astro";
 import SiteLinks from "../components/SiteLinks.astro";
 import FactList from "../components/FactList.astro";
 import Footer from "../components/Footer.astro";
+import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 
 const awards = [
   { year: "2015年", name: "DMM HACKATHON 最優秀賞", note: "DMM アウトドア" },
@@ -26,7 +27,7 @@ const writing = [
 <SiteLayout
   lang="ja"
   title="About - Takuma Kajikawa"
-  description="梶川琢馬のプロフィール、受賞歴、学歴、寄稿。"
+  description="梶川琢馬のプロフィール、学歴、寄稿、受賞歴。"
   view="side"
 >
   <SiteMeta
@@ -34,7 +35,7 @@ const writing = [
     lang="ja"
     path="/about/"
     ogTitle="About - Takuma Kajikawa"
-    ogDescription="梶川琢馬のプロフィール、受賞歴、学歴、寄稿。"
+    ogDescription="梶川琢馬のプロフィール、学歴、寄稿、受賞歴。"
   />
 
   <article class="kj-section kj-only" data-horse-view="side" data-horse-light="rim">
@@ -42,6 +43,7 @@ const writing = [
       <div class="kj-who">
         <h1><a href="/">梶川 琢馬</a></h1>
         <p>Takuma Kajikawa</p>
+        <ThemeSwitcher label="テーマ" />
       </div>
       <SiteLinks about="current" />
 
@@ -54,9 +56,9 @@ const writing = [
         <p>ソフトウェア設計や Agentic Coding をテーマに、カンファレンスや勉強会で<a href="/#talks">登壇</a>しています。</p>
       </div>
 
-      <FactList heading="受賞歴" items={awards} />
       <FactList heading="学歴" items={education} />
       <FactList heading="寄稿" items={writing} />
+      <FactList heading="受賞歴" items={awards} />
       <Footer lang="ja" />
     </div>
   </article>

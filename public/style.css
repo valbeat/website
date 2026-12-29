@@ -199,6 +199,8 @@ footer p {
   align-items: baseline;
 }
 
+.theme-switcher svg { display: none; }
+
 .theme-switcher button {
   background: none;
   border: none;
