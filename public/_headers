@@ -11,3 +11,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=300
+
+# ファイル名に中身のハッシュが入る物（Astro の出力）
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

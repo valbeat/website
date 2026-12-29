@@ -33,6 +33,7 @@ Takuma Kajikawa の個人ポートフォリオ / ブログサイト。**Astro** 
 - workers.dev サブドメインは登録せず（`workersDev: false` / `previewUrls: false`）、入口は kajitack.com のみ
 - レスポンスヘッダは `public/_headers`（ビルドで `dist/_headers` にコピー）。Workers の静的アセット配信が解釈し、ファイル自体は配信しない。Worker スクリプトは置かない（置いた応答には `_headers` が付かない）
   - 全パス (`/*`): `X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`Strict-Transport-Security: max-age=300`
+  - `/_astro/*`: `Cache-Control: public, max-age=31536000, immutable`
   - HSTS は短期（5 分）。`includeSubDomains` と `preload` は付けない。`max-age` を伸ばす、サブドメインへ広げる、preload へ出す、は別対応
   - ロールバックは `public/_headers` を削除して再デプロイする。HSTS を受け取ったブラウザは最大 5 分でそのポリシーが切れる。DNS と Cloudflare ダッシュボードはこの変更の対象外
   - `www` の apex への 301 は Cloudflare が返すため、このファイルのヘッダは付かない
