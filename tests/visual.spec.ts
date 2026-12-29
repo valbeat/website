@@ -1,11 +1,9 @@
-// @ts-check
-const { test, expect } = require("@playwright/test");
+import { expect, test } from "@playwright/test";
 
-/** @type {{ name: 'light' | 'dark', colorScheme: 'light' | 'dark' }[]} */
 const themes = [
   { name: "light", colorScheme: "light" },
   { name: "dark", colorScheme: "dark" },
-];
+] as const;
 
 for (const theme of themes) {
   test.describe(`theme=${theme.name}`, () => {
@@ -14,7 +12,7 @@ for (const theme of themes) {
     // 英語ページを撮ってしまう（top-* と top-en-* が同じ絵になる）。
     // "/en/" と "/404.html" は判定スクリプトを持たないのでこの指定の影響を受けない。
     // 動きを減らす設定にして、馬は静止画を撮る。canvas の描画は環境で少し変わるため、
-    // 動く馬は tests/horse.spec.js で確かめる。
+    // 動く馬は tests/horse.spec.ts で確かめる。
     test.use({
       colorScheme: theme.colorScheme,
       locale: "ja-JP",

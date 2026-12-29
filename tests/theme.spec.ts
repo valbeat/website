@@ -1,13 +1,12 @@
-// @ts-check
 // Functional tests for the theme switcher's interaction with the two
 // <meta name="theme-color"> tags. The site renders correctly via CSS in all
 // modes, but the meta tags drive the browser chrome (address bar, status
 // bar) color. We need the meta values to stay consistent with what the user
 // will actually see — even when the OS theme changes mid-session while the
 // switcher is on "Auto".
-const { test, expect } = require("@playwright/test");
+import { expect, test, type Page } from "@playwright/test";
 
-function readMetas(page) {
+function readMetas(page: Page) {
   return page.evaluate(() =>
     Array.from(document.querySelectorAll('meta[name="theme-color"]')).map(
       (m) => ({
