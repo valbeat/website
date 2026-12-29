@@ -2,6 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteMeta from "../components/SiteMeta.astro";
 import SiteLinks from "../components/SiteLinks.astro";
+import SiteMenu from "../components/SiteMenu.astro";
 import FactList from "../components/FactList.astro";
 import Footer from "../components/Footer.astro";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
@@ -27,7 +28,7 @@ const writing = [
 
 <SiteLayout
   lang="ja"
-  title="About - Takuma Kajikawa"
+  title="Profile - Takuma Kajikawa"
   description="梶川琢馬のプロフィール、学歴、寄稿、受賞歴。"
   view="side"
 >
@@ -35,7 +36,7 @@ const writing = [
     slot="head"
     lang="ja"
     path="/about/"
-    ogTitle="About - Takuma Kajikawa"
+    ogTitle="Profile - Takuma Kajikawa"
     ogDescription="梶川琢馬のプロフィール、学歴、寄稿、受賞歴。"
   />
 
@@ -46,7 +47,8 @@ const writing = [
         <p>Takuma Kajikawa</p>
         <ThemeSwitcher label="テーマ" />
       </div>
-      <SiteLinks about="current" />
+      <SiteMenu current="/about/" />
+      <SiteLinks />
 
       {/* 日本語の本文は 1 段落 = 1 行で書く。ソース側で折り返すと、その改行が
           ブラウザで半角スペースとして描画され、句読点の後に不自然なアキが出る。 */}

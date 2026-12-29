@@ -2,6 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteMeta from "../components/SiteMeta.astro";
 import SiteLinks from "../components/SiteLinks.astro";
+import SiteMenu from "../components/SiteMenu.astro";
 import TimelineYear from "../components/TimelineYear.astro";
 import Footer from "../components/Footer.astro";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
@@ -47,7 +48,8 @@ const [latest, ...older] = years;
         <p>TechBowl VP of Technology</p>
         <ThemeSwitcher label="テーマ" />
       </div>
-      <SiteLinks about="link" />
+      <SiteMenu current="/" />
+      <SiteLinks />
     </div>
   </header>
 

@@ -290,13 +290,19 @@ button:focus-visible {
 .kj-intro > * + * { margin-top: 1.35em; }
 .kj-intro a { padding-block: 6px; }
 
+.kj-menu,
+.kj-links { margin-top: var(--space-2); }
+
+.kj-menu + .kj-links { margin-top: 0; }
+
+.kj-menu ul,
 .kj-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-3);
-  margin-top: var(--space-2);
 }
 
+.kj-menu li,
 .kj-links li { display: flex; }
 
 /* 広い画面では、リンクの列だけ文章の幅から少しはみ出してよい。1つだけ次の行に落ちるのを防ぐ */
@@ -306,15 +312,16 @@ button:focus-visible {
   }
 }
 
-.kj-links a,
-.kj-links span {
+.kj-menu a,
+.kj-menu span,
+.kj-links a {
   display: inline-flex;
   align-items: center;
   min-width: 44px;
   min-height: 44px;
 }
 
-.kj-links span { color: var(--muted); }
+.kj-menu span:not([aria-current]) { color: var(--muted); }
 
 .kj-fav {
   width: 16px;

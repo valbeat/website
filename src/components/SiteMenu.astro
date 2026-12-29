@@ -1,0 +1,23 @@
+---
+// サイト内のページの行き来。今いるページはリンクにしない。
+// ブログは記事が1つも無い間、押せない「準備中」にする。
+import { posts } from "../data/blog";
+
+interface Props {
+  current: "/" | "/about/";
+}
+
+const { current } = Astro.props;
+
+const pages = [
+  { name: "Home", href: "/" },
+  { name: "Profile", href: "/about/" },
+];
+---
+
+<nav class="kj-menu" aria-label="メニュー">
+  <ul>
+    {pages.map(({ name, href }) => <li>{href === current ? <span aria-current="page">{name}</span> : <a href={href}>{name}</a>}</li>)}
+    <li>{posts.length > 0 ? <a href="/blog/">Blog</a> : <span>Blog (準備中)</span>}</li>
+  </ul>
+</nav>
