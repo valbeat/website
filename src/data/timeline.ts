@@ -1,4 +1,3 @@
-import posts from "./note-posts.json";
 import records from "./timeline.json";
 
 export interface TimelineEntry {
@@ -12,7 +11,6 @@ export interface TimelineEntry {
 const places: Record<string, string> = {
   "speakerdeck.com": "Speaker Deck",
   "zenn.dev": "Zenn",
-  "github.com": "GitHub",
   "note.com": "note",
 };
 
@@ -24,16 +22,11 @@ function placeOf(url: string): string {
 }
 
 /**
- * 年ごとの記録。登壇、Zenn、GitHub は timeline.json、note は記事データから作る。
- * サイト内のブログ（/blog/）は完成するまで載せず、note の記事は note のページへつなぐ。
+ * 年ごとの記録。timeline.json には、公開済みの物だけを入れる。
  */
-const entries: TimelineEntry[] = [
-  ...records,
-  // note は公開の時刻まであるので、同じ日の中も新しい順にできる
-  ...posts,
-]
-  .sort((a, b) => b.date.localeCompare(a.date))
-  .map(({ date, title, url }) => ({ date: date.slice(0, 10), title, url, place: placeOf(url) }));
+const entries: TimelineEntry[] = records
+  .toSorted((a, b) => b.date.localeCompare(a.date))
+  .map((record) => ({ ...record, place: placeOf(record.url) }));
 
 export const years = [...new Set(entries.map(({ date }) => date.slice(0, 4)))].map((year) => ({
   year,

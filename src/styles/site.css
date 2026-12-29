@@ -191,11 +191,76 @@ button:focus-visible {
 
 /* ---- 文字 ---- */
 
+/* 名前の行の右端に、明るさの切り替えを置く。馬に重ならないので、どちらの明るさでも読める */
+.kj-who {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.kj-who > :not(.theme-switcher) { grid-column: 1 / -1; }
+
 .kj-who h1 {
+  grid-row: 1;
   font: 500 var(--text-size)/1.9 var(--font-sans);
 }
 
 .kj-who p { color: var(--muted); }
+
+.theme-switcher {
+  display: flex;
+  grid-row: 1;
+  grid-column: 2;
+  align-self: center;
+  /* 押せる広さは 44px のまま、行の高さは名前に合わせ、右端は絵の端でそろえる */
+  margin: -12px -13px -12px 0;
+}
+
+.theme-switcher > [aria-hidden] { display: none; }
+
+.theme-switcher button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-switcher svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 名前は読み上げだけに使う */
+.theme-switcher button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-switcher button:hover,
+.theme-switcher button[aria-pressed="true"] { color: var(--paper); }
+
+.theme-switcher button[aria-pressed="true"]::after {
+  position: absolute;
+  bottom: 6px;
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
 
 .kj-who a {
   padding-block: 10px;
@@ -214,6 +279,8 @@ button:focus-visible {
   margin-top: var(--space-3);
   font-size: var(--text-size);
   line-height: 1.9;
+  /* 続く文章は、文節で折り返すと行の右側が不ぞろいに空くので、行の端まで詰める */
+  word-break: normal;
 }
 
 .kj-intro > * + * { margin-top: 1.35em; }
@@ -325,7 +392,7 @@ button:focus-visible {
 .kj-log a:hover .kj-fav,
 .kj-log a:focus-visible .kj-fav { opacity: 1; }
 
-/* ---- ページの一番下。明るさと言語の切り替え ---- */
+/* ---- ページの一番下。英語ページだけ、日本語へのリンクが付く ---- */
 
 footer {
   margin-top: var(--space-5);
@@ -333,45 +400,16 @@ footer {
   font-size: 14px;
 }
 
-.theme-switcher,
-.lang-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-3);
-  align-items: center;
-}
-
-/* 見出しと中黒は、並びで分かるので出さない（どれも aria-hidden） */
-.theme-switcher > [aria-hidden],
-.lang-switcher > [aria-hidden] { display: none; }
-
-.theme-switcher button,
-.lang-switcher a,
-.lang-switcher strong {
+.lang-switcher a {
   display: inline-flex;
   align-items: center;
   min-width: 44px;
   min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
   color: var(--muted);
-  font: inherit;
   text-decoration: none;
-  cursor: pointer;
 }
 
-.lang-switcher strong { cursor: default; }
-
-.theme-switcher button:hover,
 .lang-switcher a:hover { color: var(--paper); }
-
-.theme-switcher button[aria-pressed="true"],
-.lang-switcher strong {
-  color: var(--paper);
-  text-decoration: underline 1px;
-  text-underline-offset: 0.25em;
-}
 
 /* ---- 細い画面 ---- */
 
