@@ -1,6 +1,58 @@
 /* 馬を素の WebGL2 で描く。ライブラリなし。
    普段は止まっていて、触れた所から面が割れて線になり、橙の電流が辺を伝う。離すと元に戻る。 */
-import { HORSE } from "./mesh.js";
+import { HORSE, type EyeBlocks, type IconMaps, type Level, type Vec3 } from "./mesh.ts";
+
+/** カメラ。位置と向き、画面のどこに馬を置くか、ぼかし方 */
+export interface Camera {
+  eye: Vec3;
+  tgt: Vec3;
+  /** 画角（度） */
+  fov: number;
+  /** 画面の横のどこに馬を置くか（0が左端、1が右端）と、そこからのずれ */
+  a: number;
+  s: number;
+  sy?: number;
+  /** 枠がこの縦横比より縦長なら、馬を小さくして収める */
+  fit?: number;
+  /** 光の向き */
+  rot: number;
+  org?: number;
+  /** ピントの合う距離、ぼけの強さ、ぼけ始めるまでの幅 */
+  focus?: number;
+  ap?: number;
+  dz?: number;
+}
+
+export type LightName = keyof typeof LIGHTS;
+type Light = LightName | number;
+type Rgb = [number, number, number];
+
+export interface HorseOptions {
+  cam: Camera;
+  light?: Light;
+  /** 地の色（0〜255） */
+  bg?: Rgb;
+  /** 触れた事を受け取る要素。省くと canvas */
+  hit?: HTMLElement;
+  /** 馬の細かさの段階（HORSE.levels の番号） */
+  level?: number;
+  top?: number;
+  dof?: boolean;
+  /** 壊れる範囲、境目の幅、浮き上がる高さ、広がる速さ */
+  radius?: number;
+  soft?: number;
+  lift?: number;
+  speed?: number;
+  /** 触れた点がこれだけ動いたら、壊れ始める点を移す */
+  step?: number;
+  /** 光が広がり始める点。省くと全身が同時に替わる */
+  spread?: Vec3;
+}
+
+interface Program {
+  p: WebGLProgram;
+  u: Record<string, WebGLUniformLocation | null>;
+}
 
 const VS = `#version 300 es
 precision highp float;
@@ -102,42 +154,67 @@ void main(){vec2 uv=gl_FragCoord.xy/s.xy;vec4 c=texture(t,uv);vec3 a=c.rgb;float
   float k=bg?q.a:min(q.a,c.a);float m=smoothstep(r-.08,r+.08,k);a+=q.rgb*m;w+=m;}
  o=vec4(a/w,1);}`;
 const LIGHTS = { studio: 0, rim: 2, orange: 5, icon: 6 };
-const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
-  dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
-  cross = (a, b) => [
+const lightNumber = (light: Light) => (typeof light === "number" ? light : LIGHTS[light]);
+/** 3つの成分を、番号から作る */
+const xyz = (f: (i: number) => number): Vec3 => [f(0), f(1), f(2)];
+const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross = (a: Vec3, b: Vec3): Vec3 => [
     a[1] * b[2] - a[2] * b[1],
     a[2] * b[0] - a[0] * b[2],
     a[0] * b[1] - a[1] * b[0],
   ],
-  len = (a) => Math.hypot(...a),
-  norm = (a) => {
+  len = (a: Vec3) => Math.hypot(...a),
+  norm = (a: Vec3): Vec3 => {
     const l = len(a) || 1;
     return [a[0] / l, a[1] / l, a[2] / l];
-  },
-  lerp = (a, b, t) => (Array.isArray(a) ? a.map((x, i) => x + (b[i] - x) * t) : a + (b - a) * t);
+  };
 const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
-const SH = (gl, t, s) => {
+const SH = (gl: WebGL2RenderingContext, t: GLenum, s: string) => {
   const x = gl.createShader(t);
+  if (!x) throw Error("shader");
   gl.shaderSource(x, s);
   gl.compileShader(x);
-  if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x));
+  if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x) ?? "shader");
   return x;
 };
-const PR = (gl, v, f) => {
+const PR = (gl: WebGL2RenderingContext, v: string, f: string): Program => {
   const p = gl.createProgram();
   gl.attachShader(p, SH(gl, gl.VERTEX_SHADER, v));
   gl.attachShader(p, SH(gl, gl.FRAGMENT_SHADER, f));
   gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
-  const u = {};
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p) ?? "program");
+  const u: Program["u"] = {};
   for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) {
-    const n = gl.getActiveUniform(p, i).name.replace("[0]", "");
+    const n = gl.getActiveUniform(p, i)?.name.replace("[0]", "");
+    if (!n) continue;
     u[n] = gl.getUniformLocation(p, n);
   }
   return { p, u };
 };
+/** 面の3つの頂点の位置 */
+const xyzOf = (f: Vec3, V: Vec3[]): [Vec3, Vec3, Vec3] => [V[f[0]], V[f[1]], V[f[2]]];
 class Mesh {
-  constructor(gl, L, eye) {
+  gl: WebGL2RenderingContext;
+  /** 頂点、面、面の向き、層の区切り */
+  V: Vec3[];
+  F: Vec3[];
+  fn: Vec3[];
+  y: Level["y"];
+  /** 描く頂点の数 */
+  n: number;
+  /** 頂点ごとの、つながる頂点とそこまでの長さ */
+  adj: [number, number][][];
+  vao: WebGLVertexArrayObject;
+  gb: WebGLBuffer;
+  g: Float32Array<ArrayBuffer>;
+  /** 触れた点から一番遠い頂点までの距離 */
+  max: number;
+  /** 光が広がり始める点から、一番遠い頂点までの距離 */
+  far?: number;
+  im = false;
+
+  constructor(gl: WebGL2RenderingContext, L: Level, eye: EyeBlocks) {
     this.gl = gl;
     const V = [...L.v],
       F = [...L.f],
@@ -147,8 +224,8 @@ class Mesh {
       V.push(v);
       A.push(1);
     });
-    eye.f.forEach((f) => F.push(f.map((i) => i + nv)));
-    const vn = V.map(() => [0, 0, 0]);
+    eye.f.forEach((f) => F.push(xyz((k) => f[k] + nv)));
+    const vn = V.map((): Vec3 => [0, 0, 0]);
     this.V = V;
     this.F = F;
     this.y = L.y;
@@ -226,27 +303,27 @@ class Mesh {
     this.max = 3;
   }
   /* icon の光で使う、凹凸の画像の位置と接線。元の縦横比で求める */
-  mat(I) {
+  mat(I: IconMaps) {
     if (this.im) return;
-    this.im = 1;
+    this.im = true;
     const gl = this.gl,
       b = atob(I.t),
       t = new Uint16Array(new Uint8Array([...b].map((c) => c.charCodeAt(0))).buffer),
       n = t.length / 2,
-      Q = this.V.map((v) => [v[0], v[1], v[2] / 1.5]),
+      Q = this.V.map((v): Vec3 => [v[0], v[1], v[2] / 1.5]),
       d = new Float32Array(this.n * 9),
-      N = Q.map(() => [0, 0, 0]),
-      T = new Map(),
-      C = [];
-    const add = (o, v, w) => {
+      N = Q.map((): Vec3 => [0, 0, 0]),
+      T = new Map<string, Vec3>(),
+      C: ({ u: [number, number][]; s: number; w: Vec3; t: Vec3 } | null)[] = [];
+    const add = (o: Vec3, v: Vec3, w: number) => {
       for (let k = 0; k < 3; k++) o[k] += v[k] * w;
     };
     this.F.forEach((f, j) => {
-      const p = f.map((i) => Q[i]),
+      const p = xyzOf(f, Q),
         a = sub(p[1], p[0]),
         c = sub(p[2], p[0]),
         fn = norm(cross(a, c)),
-        w = [0, 1, 2].map((k) =>
+        w = xyz((k) =>
           Math.acos(
             Math.max(
               -1,
@@ -256,18 +333,21 @@ class Mesh {
         );
       f.forEach((i, k) => add(N[i], fn, w[k]));
       if (j * 3 >= n) {
-        C.push(0);
+        C.push(null);
         return;
       }
-      const u = [0, 1, 2].map((k) => [t[j * 6 + k * 2] / 4095, t[j * 6 + k * 2 + 1] / 4095]),
+      const u = [0, 1, 2].map((k): [number, number] => [
+          t[j * 6 + k * 2] / 4095,
+          t[j * 6 + k * 2 + 1] / 4095,
+        ]),
         x1 = u[1][0] - u[0][0],
         y1 = u[1][1] - u[0][1],
         x2 = u[2][0] - u[0][0],
         y2 = u[2][1] - u[0][1],
         s = x1 * y2 - x2 * y1 < 0 ? -1 : 1;
-      C.push({ u, s, w, t: norm([0, 1, 2].map((k) => (a[k] * y2 - c[k] * y1) * s)) });
+      C.push({ u, s, w, t: norm(xyz((k) => (a[k] * y2 - c[k] * y1) * s)) });
     });
-    const key = (i, u, s) => i + "_" + u + "_" + s;
+    const key = (i: number, u: [number, number], s: number) => i + "_" + u + "_" + s;
     N.forEach((v, i) => (N[i] = norm(v)));
     this.F.forEach((f, j) => {
       const c = C[j];
@@ -277,7 +357,7 @@ class Mesh {
           let o = T.get(q);
           if (!o) T.set(q, (o = [0, 0, 0]));
           const e = dot(c.t, N[i]);
-          add(o, norm(c.t.map((x, h) => x - N[i][h] * e)), c.w[k]);
+          add(o, norm(xyz((h) => c.t[h] - N[i][h] * e)), c.w[k]);
         });
     });
     let o = 0;
@@ -286,7 +366,7 @@ class Mesh {
       f.forEach((i, k) => {
         d.set(
           c
-            ? [...c.u[k], ...norm(T.get(key(i, c.u[k], c.s))), c.s, ...N[i]]
+            ? [...c.u[k], ...norm(T.get(key(i, c.u[k], c.s)) ?? [0, 0, 0]), c.s, ...N[i]]
             : [0, 0, 1, 0, 0, 0, ...N[i]],
           o,
         );
@@ -306,11 +386,11 @@ class Mesh {
     });
   }
   /* 触れた点から、辺に沿った距離をすべての頂点について求める */
-  from(pt) {
+  from(pt: Vec3) {
     const V = this.V,
       D = V.map(() => 1e9);
     const st = 0.04,
-      B = [],
+      B: number[][] = [],
       ds = V.map((v) => len(sub(v, pt)));
     /* 重なった層ごとに、触れた点に一番近い頂点から始める */
     (this.y || [[0, V.length]]).forEach(([a, n]) => {
@@ -356,28 +436,62 @@ const DPR_CAPS = [2, 1.5, 1];
  * GPU が使えず CPU で描く環境か。1枚に時間がかかり、ページの操作まで止まるので静止画のままにする。
  * failIfMajorPerformanceCaveat だけでは見分けられない環境があるため、描画装置の名前も見る
  */
-function isSoftware(gl) {
+function isSoftware(gl: WebGL2RenderingContext) {
   const info = gl.getExtension("WEBGL_debug_renderer_info");
   const name = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
   return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 }
+const DEFAULTS = { radius: 9, lift: 0.1, soft: 0.35, speed: 2.2, level: 6, dof: false };
 class Horse {
-  constructor(cv, opt) {
+  cv: HTMLCanvasElement;
+  gl: WebGL2RenderingContext;
+  o: HorseOptions & Required<Pick<HorseOptions, keyof typeof DEFAULTS>>;
+  cam: Camera;
+  /** 光: 前の光、次の光、混ぜる割合 */
+  lt: [number, number, number];
+  /** 光を時間で替えている途中か */
+  lg = false;
+  /** 描画の手順。Q はぼかし用で、使わない時は無い */
+  P: Program;
+  Q?: Program;
+  M: Mesh[] = [];
+  /** 今の段階と、次に見せたい段階 */
+  lv: number;
+  want?: number;
+  /** 壊れている範囲、向かう先、電流の位置、触れた点 */
+  front = 0;
+  goal = 0;
+  pulse = 99;
+  at: Vec3 | null = null;
+  busy = false;
+  seen = true;
+  off = new AbortController();
+  watch: (ResizeObserver | IntersectionObserver)[];
+  tm?: ReturnType<typeof setTimeout>;
+  raf = 0;
+  /** 前のコマの時刻。t0 は動いていない間は0 */
+  t0 = 0;
+  last = 0;
+  times: number[] = [];
+  dprCap = DPR_CAPS[0];
+  empty: WebGLVertexArrayObject;
+  fb: WebGLFramebuffer | null = null;
+  f2: WebGLFramebuffer | null = null;
+  tx: WebGLTexture | null = null;
+  /** icon の光の画像が、3枚それぞれ読めたか */
+  it?: [boolean, boolean, boolean];
+
+  constructor(cv: HTMLCanvasElement, opt: HorseOptions) {
     this.cv = cv;
-    this.dprCap = DPR_CAPS[0];
-    this.last = 0;
-    this.times = [];
-    this.o = Object.assign(
-      { radius: 9, lift: 0.1, soft: 0.35, speed: 2.2, level: 6, dof: false },
-      opt,
-    );
-    const gl = (this.gl = cv.getContext("webgl2", {
+    this.o = { ...DEFAULTS, ...opt };
+    const gl = cv.getContext("webgl2", {
       failIfMajorPerformanceCaveat: true,
       antialias: true,
       alpha: false,
       powerPreference: "low-power",
-    }));
+    });
     if (!gl) throw Error("webgl2");
+    this.gl = gl;
     if (isSoftware(gl)) {
       gl.getExtension("WEBGL_lose_context")?.loseContext();
       throw Error("software rendering");
@@ -385,15 +499,10 @@ class Horse {
     this.P = PR(gl, VS, FS);
     if (this.o.dof) this.Q = PR(gl, QV, QF);
     this.empty = gl.createVertexArray();
-    this.M = [];
     this.lv = this.o.level;
-    this.front = 0;
-    this.goal = 0;
-    this.pulse = 99;
     this.cam = this.o.cam;
-    const l0 = LIGHTS[this.o.light] ?? this.o.light ?? 0;
+    const l0 = lightNumber(this.o.light ?? 0);
     this.lt = [l0, l0, 0];
-    this.off = new AbortController();
     const { signal } = this.off;
     this.watch = [
       new ResizeObserver(() => this.kick()),
@@ -402,7 +511,6 @@ class Horse {
         this.kick();
       }),
     ];
-    this.seen = true;
     for (const observer of this.watch) observer.observe(cv);
     cv.addEventListener(
       "webglcontextlost",
@@ -413,7 +521,7 @@ class Horse {
       { signal },
     );
     const T = this.o.hit || cv;
-    let down = null;
+    let down: [number, number] | null = null;
     T.addEventListener(
       "pointermove",
       (e) => {
@@ -460,7 +568,7 @@ class Horse {
     this.gl.getExtension("WEBGL_lose_context")?.loseContext();
     this.cv.remove();
   }
-  mesh(i) {
+  mesh(i: number) {
     return (this.M[i] ||= new Mesh(this.gl, HORSE.levels[i], HORSE.eye));
   }
   basis() {
@@ -480,14 +588,14 @@ class Horse {
       y: (c.sy || 0) * f,
     };
   }
-  pick(e) {
+  pick(e: PointerEvent) {
     const b = this.basis(),
       R = this.cv.getBoundingClientRect(),
       nx = (((e.clientX - R.left) / R.width) * 2 - 1) * b.asp,
       ny = 1 - ((e.clientY - R.top) / R.height) * 2,
       X = (nx - b.x) / b.k,
       Y = (ny - b.y) / b.k,
-      D = norm([0, 1, 2].map((i) => b.d[i] + b.r[i] * X + b.u[i] * Y)),
+      D = norm(xyz((i) => b.d[i] + b.r[i] * X + b.u[i] * Y)),
       O = this.cam.eye,
       m = this.mesh(this.lv);
     let t = 1e9;
@@ -507,10 +615,10 @@ class Horse {
       const h = dot(c, q) / de;
       if (h > 0 && h < t) t = h;
     }
-    return t < 1e8 ? [0, 1, 2].map((i) => O[i] + D[i] * t) : null;
+    return t < 1e8 ? xyz((i) => O[i] + D[i] * t) : null;
   }
-  touch(e) {
-    if (still() || this.busy || this.drag) return false;
+  touch(e: PointerEvent) {
+    if (still() || this.busy) return false;
     const p = this.pick(e);
     if (!p) {
       this.heal();
@@ -523,22 +631,22 @@ class Horse {
     this.kick();
     return true;
   }
-  strike(p) {
+  strike(p: Vec3) {
     this.at = p;
     this.mesh(this.lv).from(p);
     this.pulse = 0;
   }
   /* 光を替える。名前は studio, rim, orange, icon。混ぜる割合を渡すと、その途中を見せる。
     spread に点を渡すと、全身が同時に替わらず、その点から体へ広がる */
-  light(to, mixed) {
-    const n = LIGHTS[to] ?? to;
-    if (mixed != null) {
-      this.lt = [LIGHTS[mixed[0]] ?? mixed[0], n, mixed[1]];
-      this.lg = 0;
+  light(to: Light, mixed?: [from: Light, t: number]) {
+    const n = lightNumber(to);
+    if (mixed) {
+      this.lt = [lightNumber(mixed[0]), n, mixed[1]];
+      this.lg = false;
     } else if (still() || (this.lt[2] < 0.001 && this.lt[0] === n)) this.lt = [n, n, 0];
     else {
       this.lt = [this.lt[2] > 0.5 ? this.lt[1] : this.lt[0], n, 0];
-      this.lg = 1;
+      this.lg = true;
     }
     this.kick();
   }
@@ -549,7 +657,7 @@ class Horse {
     }
   }
   /* 段階を替える: 今の馬を割り、次の馬を線から組み立てる */
-  async level(i) {
+  async level(i: number) {
     if (i === this.lv) return;
     this.want = i;
     if (still()) {
@@ -576,8 +684,8 @@ class Horse {
     this.at = null;
     this.busy = false;
   }
-  until(f) {
-    return new Promise((r) => {
+  until(f: () => boolean) {
+    return new Promise<void>((r) => {
       const t0 = performance.now(),
         c = () => (f() || performance.now() - t0 > 2500 ? r() : setTimeout(c, 30));
       this.kick();
@@ -587,7 +695,7 @@ class Horse {
   kick() {
     if (!this.raf && this.seen) this.raf = requestAnimationFrame((t) => this.frame(t));
   }
-  frame(t) {
+  frame(t: number) {
     this.raf = 0;
     const dt = Math.min(0.05, (t - (this.t0 || t)) / 1000 || 0.016);
     const running = this.t0 > 0;
@@ -612,7 +720,7 @@ class Horse {
       on = true;
       if (this.lt[2] >= 1) {
         this.lt = [this.lt[1], this.lt[1], 0];
-        this.lg = 0;
+        this.lg = false;
       }
     }
     this.pace(t - this.last, running);
@@ -624,7 +732,7 @@ class Horse {
   /* 描く細かさの上限。続けて描いたコマの間隔を30個ためて、中央値が20msを超えたら1段下げる。
      スクロールなどで間があいた後のコマ（100ms超）は数えない。続けて動いている途中なら、遅くても数える。
      切り替わりが目につかないよう、自動では上げない */
-  pace(ms, running) {
+  pace(ms: number, running: boolean) {
     if (ms > 100 && !running) return;
     this.times.push(ms);
     if (this.times.length < 30) return;
@@ -634,30 +742,19 @@ class Horse {
     if (median > 20) this.dprCap = DPR_CAPS.find((cap) => cap < this.dprCap) ?? this.dprCap;
   }
   /* 凹凸と明暗の画像を、icon の光を使う時だけ読む */
-  icon(u, m) {
+  icon(u: Program["u"], m: Mesh) {
     const gl = this.gl,
       I = HORSE.icon,
       on = I && HORSE.levels.length < 2 && (this.lt[0] > 5 || this.lt[1] > 5);
     if (!u.uT) return;
     if (on && !this.it) {
-      this.it = [0, 0, 0];
-      const tx = (i, im) => {
+      const loaded: [boolean, boolean, boolean] = [false, false, false];
+      this.it = loaded;
+      const tx = (i: number, im: HTMLImageElement) => {
         const t = gl.createTexture();
         gl.activeTexture(gl.TEXTURE1 + i);
         gl.bindTexture(gl.TEXTURE_2D, t);
-        if (im.data)
-          gl.texImage2D(
-            gl.TEXTURE_2D,
-            0,
-            gl.RGBA8,
-            im.width,
-            im.height,
-            0,
-            gl.RGBA,
-            gl.UNSIGNED_BYTE,
-            im.data,
-          );
-        else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im);
         [
           [gl.TEXTURE_MIN_FILTER, i > 1 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR],
           [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
@@ -666,11 +763,10 @@ class Horse {
         ].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b));
         if (i > 1) gl.generateMipmap(gl.TEXTURE_2D);
         gl.activeTexture(gl.TEXTURE0);
-        this.it[i] = 1;
+        loaded[i] = true;
         this.kick();
       };
       [I.y, I.h, I.n].forEach((s, i) => {
-        if (s.data) return tx(i, s);
         const m = new Image();
         m.onload = () => tx(i, m);
         m.src = s;
@@ -680,7 +776,7 @@ class Horse {
       m.mat(I);
       gl.bindVertexArray(m.vao);
     }
-    const r = on && this.it[0] && this.it[1] && this.it[2] ? 1 : 0;
+    const r = on && this.it?.every(Boolean) ? 1 : 0;
     gl.uniform1i(u.tI, 1);
     gl.uniform1i(u.tD, 2);
     gl.uniform1i(u.tN, 3);
@@ -727,7 +823,7 @@ class Horse {
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.Q ? this.fb : null);
     gl.viewport(0, 0, w, h);
-    const g = (this.bg = this.o.bg || [10, 10, 11]),
+    const g = this.o.bg || [10, 10, 11],
       lb = g[0] > 127 ? 1 : 0;
     gl.clearColor(g[0] / 255, g[1] / 255, g[2] / 255, 1);
     gl.enable(gl.DEPTH_TEST);
@@ -793,9 +889,17 @@ class Horse {
     cv.classList.add("on");
   }
 }
-const mix = (A, B, t) => {
-  const o = {};
-  for (const k in A) o[k] = k in B ? lerp(A[k], B[k], t) : A[k];
-  return o;
+/** 2つのカメラの間。片方にしか無い値は、はじめのカメラの物を使う */
+const mix = (from: Camera, to: Camera, t: number): Camera => {
+  const a = from as unknown as Record<string, number | number[]>;
+  const b = to as unknown as Record<string, number | number[]>;
+  const lerp = (x: number, y: number) => x + (y - x) * t;
+  return Object.fromEntries(
+    Object.entries(a).map(([key, x]) => {
+      const y = b[key];
+      if (Array.isArray(x) && Array.isArray(y)) return [key, x.map((v, i) => lerp(v, y[i]))];
+      return [key, typeof x === "number" && typeof y === "number" ? lerp(x, y) : x];
+    }),
+  ) as unknown as Camera;
 };
 export { Horse, mix };

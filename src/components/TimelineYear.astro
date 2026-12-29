@@ -1,6 +1,7 @@
 ---
 // 年ごとの記録の1年分。1行は日付、題名、置き場所だけ。
 import Favicon from "./Favicon.astro";
+import { newTab } from "../data/new-tab";
 import type { TimelineEntry } from "../data/timeline";
 
 interface Props {
@@ -19,7 +20,7 @@ const { year, entries } = Astro.props;
         <li>
           <time datetime={date}>{date.slice(5).replace("-", "/")}</time>
           <div>
-            <a href={url}>{title} <span><Favicon href={url} />{place}</span></a>
+            <a href={url} {...newTab}>{title} <span><Favicon href={url} />{place}</span></a>
           </div>
         </li>
       ))

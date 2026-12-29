@@ -1,7 +1,6 @@
-// @ts-check
 // 動く馬の確認。描画の見た目は環境で少し変わるので、画像の比較はせず、
 // 動き方だけを確かめて、画面は PR コメント用に current-screenshots/ へ残す。
-const { test, expect } = require("@playwright/test");
+import { expect, test, type Page } from "@playwright/test";
 
 test.use({
   locale: "ja-JP",
@@ -12,12 +11,16 @@ test.use({
 });
 
 /** サイトは GPU の無い環境では静止画のままにする。動く馬を確かめるテストだけ、その条件を外す */
-const allowSoftwareRendering = (page) =>
+const allowSoftwareRendering = (page: Page) =>
   page.addInitScript(() => {
     const { getContext } = HTMLCanvasElement.prototype;
-    HTMLCanvasElement.prototype.getContext = function (type, options) {
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      options?: object,
+    ) {
       return getContext.call(this, type, { ...options, failIfMajorPerformanceCaveat: false });
-    };
+    } as typeof getContext;
     const { getParameter } = WebGL2RenderingContext.prototype;
     const UNMASKED_RENDERER_WEBGL = 0x9246;
     WebGL2RenderingContext.prototype.getParameter = function (name) {
@@ -32,8 +35,8 @@ const allowSoftwareRendering = (page) =>
 const patient = expect.configure({ timeout: 30_000 });
 
 /** 画面の例外と console.error を集める */
-function collectErrors(page) {
-  const errors = [];
+function collectErrors(page: Page) {
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
@@ -41,7 +44,7 @@ function collectErrors(page) {
   return errors;
 }
 
-const canvas = (page) => page.locator("[data-horse-stage] canvas");
+const canvas = (page: Page) => page.locator("[data-horse-stage] canvas");
 
 test("canvas is drawn over the still image without errors", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
@@ -64,7 +67,7 @@ test("the horse stays while moving between top and about", async ({ page }, test
   await allowSoftwareRendering(page);
   await page.goto("/");
   await patient(canvas(page)).toHaveClass(/on/);
-  await canvas(page).evaluate((element) => {
+  await canvas(page).evaluate((element: HTMLCanvasElement) => {
     element.dataset.probe = "same";
   });
 
@@ -137,6 +140,27 @@ test("theme and language choices survive moving between pages", async ({ page })
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
+test("links to other sites open in a new tab", async ({ page }) => {
+  for (const path of ["/", "/about/", "/en/"]) {
+    await page.goto(path);
+    const links = await page.locator("a[href]").evaluateAll((elements: HTMLAnchorElement[]) =>
+      elements.map((element) => ({
+        external: element.origin !== location.origin,
+        target: element.target,
+        described: Boolean(document.getElementById(element.getAttribute("aria-describedby") ?? "")),
+      })),
+    );
+    expect(links.some(({ external }) => external), path).toBe(true);
+    for (const { external, target, described } of links) {
+      expect({ path, target, described }).toEqual({
+        path,
+        target: external ? "_blank" : "",
+        described: external,
+      });
+    }
+  }
+});
+
 test.describe("reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
@@ -165,7 +189,7 @@ const sizes = [
   [1024, 768],
   [1440, 900],
   [1920, 1080],
-];
+] as const;
 
 test.describe("screen sizes", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });

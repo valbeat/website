@@ -7,8 +7,8 @@
 // Output:
 //   Writes comment.md, also prints to stdout.
 
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
 
 const PR = process.env.PR_NUM;
 const RUN = process.env.RUN_ID;
@@ -41,10 +41,10 @@ if (currents.length > 0) {
 }
 
 if (!passed) {
-  const diffs = [];
+  const diffs: string[] = [];
   walk("test-results");
 
-  function walk(dir) {
+  function walk(dir: string) {
     if (!fs.existsSync(dir)) return;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, entry.name);
@@ -53,14 +53,14 @@ if (!passed) {
     }
   }
 
-  const byTest = {};
+  const byTest: Record<string, { file: string; flat: string }[]> = {};
   for (const p of diffs) {
     const rel = path.relative("test-results", p);
     const parts = rel.split(path.sep);
     const testDir = parts.slice(0, -1).join("/") || "(root)";
     const file = parts[parts.length - 1];
     const flat = rel.replace(/\//g, "__");
-    (byTest[testDir] = byTest[testDir] || []).push({ file, flat });
+    (byTest[testDir] ??= []).push({ file, flat });
   }
 
   md += `### Failed tests\n\n`;

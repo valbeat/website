@@ -1,8 +1,7 @@
-// @ts-check
-const { test, expect } = require("@playwright/test");
-const { parseNoteRss } = require("../src/data/note-rss.ts");
+import { expect, test } from "@playwright/test";
+import { parseNoteRss } from "../src/data/note-rss.ts";
 
-const item = (/** @type {string} */ inner) =>
+const item = (inner: string) =>
   `<rss version="2.0"><channel><title>kajitack</title><link>https://note.com/kajitack</link>${inner}</channel></rss>`;
 
 test.skip(({ isMobile }) => isMobile, "画面を使わないので1回でよい");

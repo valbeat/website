@@ -1,5 +1,5 @@
 ---
-// 主役の馬。静止画を先に出し、動かせる環境では canvas を重ねる（src/scripts/horse/stage.js）。
+// 主役の馬。静止画を先に出し、動かせる環境では canvas を重ねる（src/scripts/horse/stage.ts）。
 // ページを移っても作り直さないよう transition:persist で残す。残した枠の中身は前のページの物なので、
 // 使う静止画を全部置き、<html data-horse-view> に合わせて CSS で1枚だけ見せる。
 // 隠れている画像は loading="lazy" なので読み込まれない。
@@ -52,7 +52,7 @@ const shapes = [
 {
   live && (
     <script>
-      import "../scripts/horse/stage.js";
+      import "../scripts/horse/stage.ts";
     </script>
   )
 }
