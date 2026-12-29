@@ -10,7 +10,7 @@ Takuma Kajikawa の個人ポートフォリオ / ブログサイト。**Astro** 
 
 - **Astro（静的出力）+ 素の CSS**。JavaScript が無くても全部読める静的 HTML を配る。React 等の UI フレームワークは載せない。使う JavaScript は次の3つだけ
   - テーマ切替・言語判定の最小限のインライン JS
-  - 馬の描画（`src/scripts/horse/`、ライブラリなしの WebGL2）。静止画を先に出し、動かせる環境でだけ後から読み込む
+  - 馬の描画（`src/scripts/horse/`、ライブラリなしの WebGL2）。静止画を先に出し、動かせる環境でだけ後から読み込む。GPU が無く CPU で描く環境ではページの操作まで止まるので、静止画のままにする（`engine.js` の `isSoftware`）
   - ページを移る時に馬を残すための `<ClientRouter />`（Astro 標準）。`SiteLayout` のページだけ。ブログには入れない
 - ソースは `src/`（`layouts/` `components/` `pages/`）、静的アセットは `public/`（ビルド時に `dist/` 直下へコピー）、ビルド出力は `dist/`（gitignore、Workers 配信対象）
 - 依存追加は最小限に。UI フレームワーク・重い Astro インテグレーションの導入は事前に相談する
@@ -138,7 +138,7 @@ gh workflow run "Update Visual Snapshots" --ref <pr-branch>
 
 ### 新規テスト追加 / 削除
 
-- 見た目の比較（VRT）は動きを減らす設定で撮り、馬は静止画になる。動く馬、ページの移動、画面の大きさごとの確認は `tests/horse.spec.js`
+- 見た目の比較（VRT）は動きを減らす設定で撮り、馬は静止画になる。動く馬、ページの移動、画面の大きさごとの確認は `tests/horse.spec.js`。CI には GPU が無いので、動く馬のテストだけ `allowSoftwareRendering` で判定を外す
 - テストは `tests/visual.spec.js`。viewport / テーマの組み合わせをループで展開している
 - テスト名から決まるベースラインファイル名を変えると古い PNG が孤立するので、`tests/visual.spec.js-snapshots/` の不要ファイルは合わせて削除する
 
