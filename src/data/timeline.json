@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-17",
+    "title": "続かなかった社内読書会をリブートした",
+    "url": "https://speakerdeck.com/kajitack/how-we-revived-our-company-book-club"
+  },
+  {
     "date": "2026-12-15",
     "title": "招待制コミュニティ",
     "url": "https://note.com/kajitack/n/ne63ad75257ed"
@@ -203,5 +208,20 @@
     "date": "2024-03-08",
     "title": "コードの責務を例外で表現しよう PHPerKaigi2024",
     "url": "https://speakerdeck.com/kajitack/li-wai-deze-wu-wobiao-xian-siyou-phperkaigi2024"
+  },
+  {
+    "date": "2018-10-29",
+    "title": "スマホゲームサーバーのしくみをしってみよう",
+    "url": "https://speakerdeck.com/kajitack/sumahokemusahafalsesikumiwositutemiyou"
+  },
+  {
+    "date": "2018-08-01",
+    "title": "オンラインゲームの仕組みをしってみよう",
+    "url": "https://speakerdeck.com/kajitack/onraingemufalseshi-zu-miwositutemiyou"
+  },
+  {
+    "date": "2018-06-12",
+    "title": "DBテーブル設計入門",
+    "url": "https://speakerdeck.com/kajitack/dbteburushe-ji-ru-men"
   }
 ]
