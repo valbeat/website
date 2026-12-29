@@ -6,7 +6,7 @@ import SiteMenu from "../components/SiteMenu.astro";
 import TimelineYear from "../components/TimelineYear.astro";
 import Footer from "../components/Footer.astro";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
-import { talkYears, upcomingTalks } from "../data/timeline";
+import { talkYears } from "../data/timeline";
 ---
 
 <SiteLayout lang="ja" title="Talks - Takuma Kajikawa" description="梶川琢馬の登壇の一覧。" view="side">
@@ -27,7 +27,6 @@ import { talkYears, upcomingTalks } from "../data/timeline";
       </div>
       <SiteMenu current="/talks/" />
       <SiteLinks />
-      {upcomingTalks.length > 0 && <TimelineYear heading="これからの登壇" entries={upcomingTalks} />}
       {talkYears.map((year) => <TimelineYear {...year} />)}
       <Footer lang="ja" />
     </div>
