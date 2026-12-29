@@ -1,3 +1,4 @@
+import { parseNoteRss } from "./note-rss";
 import records from "./timeline.json";
 
 export interface TimelineEntry {
@@ -21,10 +22,34 @@ function placeOf(url: string): string {
   return place;
 }
 
+const isNote = ({ url }: { url: string }) => new URL(url).hostname === "note.com";
+
 /**
- * 年ごとの記録。timeline.json には、公開済みの物だけを入れる。
+ * 公開中の note の記事を、ビルドの時に RSS から取る。取れない時は timeline.json に控えてある分を使う。
+ * 画面テストでは絵が変わらないように、NOTE_RSS=off で控えだけを使う。
  */
-const entries: TimelineEntry[] = records
+async function noteArticles() {
+  const saved = records.filter(isNote);
+  if (import.meta.env.NOTE_RSS === "off") return saved;
+  try {
+    const response = await fetch("https://note.com/kajitack/rss", {
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const articles = parseNoteRss(await response.text());
+    console.log(`timeline: note の RSS から ${articles.length} 件`);
+    return articles;
+  } catch (error) {
+    console.warn(`timeline: note の RSS が取れないので控えの ${saved.length} 件を使う:`, error);
+    return saved;
+  }
+}
+
+/** 年ごとの記録。登壇と Zenn は timeline.json に手で足す。公開済みの物だけを入れる */
+const entries: TimelineEntry[] = [
+  ...records.filter((record) => !isNote(record)),
+  ...(await noteArticles()),
+]
   .toSorted((a, b) => b.date.localeCompare(a.date))
   .map((record) => ({ ...record, place: placeOf(record.url) }));
 
