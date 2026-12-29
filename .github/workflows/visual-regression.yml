@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           # Three-dot diff: changes on the PR head since it diverged from base.
           if git diff --name-only "${BASE_SHA}...HEAD" \
-            | grep -qE '\.(html|css|js|astro)$|^src/|^public/|^astro\.config\.|^tests/|^playwright\.config\.|^package\.json$|^pnpm-lock\.yaml$|^pnpm-workspace\.yaml$|^\.npmrc$|^\.github/workflows/visual-regression\.yml$|^\.github/scripts/build-visual-comment\.js$'; then
+            | grep -qE '\.(html|css|ts|astro)$|^src/|^public/|^astro\.config\.|^tests/|^playwright\.config\.|^package\.json$|^pnpm-lock\.yaml$|^pnpm-workspace\.yaml$|^\.npmrc$|^\.github/workflows/visual-regression\.yml$|^\.github/scripts/build-visual-comment\.ts$'; then
             echo "relevant=true" >> "$GITHUB_OUTPUT"
           else
             echo "relevant=false" >> "$GITHUB_OUTPUT"
@@ -112,7 +112,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           # Use a separate worktree so the main checkout (containing
-          # build-visual-comment.js, playwright reports, etc.) is preserved
+          # build-visual-comment.ts, playwright reports, etc.) is preserved
           # for subsequent steps.
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
             git fetch origin "$BRANCH:$BRANCH"
@@ -159,7 +159,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           TEST_STATUS: ${{ steps.playwright.outcome }}
-        run: node .github/scripts/build-visual-comment.js
+        run: node .github/scripts/build-visual-comment.ts
 
       - name: Post sticky comment
         if: always() && steps.changes.outputs.relevant == 'true'

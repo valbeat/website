@@ -1,6 +1,7 @@
 {
   "name": "kajitack-website",
   "private": true,
+  "type": "module",
   "description": "Personal site built with Astro (static output). Deployed to Cloudflare Workers.",
   "packageManager": "pnpm@11.1.3",
   "scripts": {
@@ -12,9 +13,9 @@
     "format": "oxfmt",
     "lint:js": "oxlint",
     "lint:style": "stylelint --allow-empty-input \"{src,tokens}/**/*.css\"",
-    "og:generate": "node tools/og/generate.mjs",
-    "tokens:build": "style-dictionary build --config tokens/config.mjs",
-    "tokens:check": "node tokens/check-contrast.mjs",
+    "og:generate": "node tools/og/generate.ts",
+    "tokens:build": "style-dictionary build --config tokens/config.ts",
+    "tokens:check": "node tokens/check-contrast.ts",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots"
   },
@@ -22,6 +23,7 @@
     "@astrojs/ts-content-mapper": "0.2.1",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
     "astro": "^7.5.3",
     "cf": "1.4.0",
     "oxfmt": "0.84.0",

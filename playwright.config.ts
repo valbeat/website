@@ -1,10 +1,9 @@
-// @ts-check
-const { defineConfig, devices } = require("@playwright/test");
+import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 8000;
 const BASE_URL = `http://localhost:${PORT}`;
 
-module.exports = defineConfig({
+export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

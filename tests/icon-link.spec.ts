@@ -1,6 +1,5 @@
-// @ts-check
-const { test, expect } = require("@playwright/test");
-const { imageType, pickIconUrl } = require("../src/data/icon-link.ts");
+import { expect, test } from "@playwright/test";
+import { imageType, pickIconUrl } from "../src/data/icon-link.ts";
 
 test.skip(({ isMobile }) => isMobile, "画面を使わないので1回でよい");
 
@@ -18,7 +17,7 @@ test("falls back to the standard location", () => {
 });
 
 test("recognizes images by their first bytes", () => {
-  const bytes = (/** @type {string} */ text) => Uint8Array.from(text, (c) => c.charCodeAt(0));
+  const bytes = (text: string) => Uint8Array.from(text, (c) => c.charCodeAt(0));
   expect(imageType(bytes("\x89PNG\r\n\x1a\n0000"))).toBe("png");
   expect(imageType(bytes("\x00\x00\x01\x00\x01\x00"))).toBe("ico");
   expect(imageType(bytes("RIFF0000WEBP"))).toBe("webp");

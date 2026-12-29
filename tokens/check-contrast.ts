@@ -3,11 +3,17 @@
 // 基準: テキスト AA = 4.5 / 大きいテキスト・UI 部品・グラフィック (1.4.11) = 3.0
 import { readFileSync } from 'node:fs';
 
-const tokens = JSON.parse(readFileSync(new URL('./tokens.json', import.meta.url)));
+type Tokens = { [key: string]: Tokens } & { $value?: string };
 
-const hex = (path) => path.split('.').reduce((o, k) => o[k], tokens).$value;
+const tokens: Tokens = JSON.parse(readFileSync(new URL('./tokens.json', import.meta.url), 'utf8'));
 
-const luminance = (h) => {
+const hex = (path: string) => {
+  const value = path.split('.').reduce<Tokens | undefined>((o, k) => o?.[k], tokens)?.$value;
+  if (!value) throw new Error(`${path} が tokens.json に無い`);
+  return value;
+};
+
+const luminance = (h: string) => {
   const clean = h.replace('#', '');
   const full = clean.length === 3 ? [...clean].map((c) => c + c).join('') : clean;
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255)
@@ -15,15 +21,15 @@ const luminance = (h) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-const ratio = (fg, bg) => {
+const ratio = (fg: string, bg: string) => {
   const [l1, l2] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
   return (l1 + 0.05) / (l2 + 0.05);
 };
 
-const cssName = (path) => `--${path.replace(/^color\./, '').replaceAll('.', '-')}`;
+const cssName = (path: string) => `--${path.replace(/^color\./, '').replaceAll('.', '-')}`;
 
 // [前景, 背景, 要求比, 用途]
-const PAIRS = [
+const PAIRS: [fg: string, bg: string, need: number, usage: string][] = [
   ['color.paper', 'color.ink', 4.5, '本文テキスト'],
   ['color.paper', 'color.carbon', 4.5, '本文テキスト（カード上）'],
   ['color.paper', 'color.panel', 4.5, '本文テキスト（部品タイル上）'],
@@ -44,7 +50,7 @@ const PAIRS = [
   ['light.muted', 'light.panel', 4.5, '明るい画面: 二次テキスト（部品タイル上）'],
   ['light.faint', 'light.ink', 4.5, '明るい画面: システムラベル。テキストは --light-ink 地専用'],
   ['light.signature', 'light.ink', 3.0, '明るい画面: フォーカスリング'],
-  ...Array.from({ length: 7 }, (_, i) => [
+  ...Array.from({ length: 7 }, (_, i): [string, string, number, string] => [
     `color.spectral.${i + 1}`, 'color.ink', 3.0, `SpectralBar 帯 ${i + 1}（グラフィック 1.4.11）`,
   ]),
 ];

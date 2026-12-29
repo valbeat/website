@@ -1,8 +1,18 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "src/**/*"],
+  "include": [
+    ".astro/types.d.ts",
+    "*.ts",
+    "src/**/*",
+    "tests/**/*",
+    "tokens/**/*",
+    "tools/**/*",
+    ".github/scripts/*"
+  ],
   "exclude": ["dist"],
   "compilerOptions": {
+    "types": ["node"],
+    "erasableSyntaxOnly": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
