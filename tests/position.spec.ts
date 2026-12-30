@@ -1,0 +1,45 @@
+// 名前とメニューが、どのページでも同じ所にあること。
+import { expect, test } from "@playwright/test";
+import { SCENE_SCROLL, sceneStarts } from "../src/scripts/horse/scroll.ts";
+
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+const pages = ["/", "/about/", "/talks/", "/posts/"];
+
+/** 名前、メニュー、明暗の切り替えの位置 */
+const places = () =>
+  [".kj-who > :first-child", ".kj-menu", ".theme-switcher"].map((selector) => {
+    const { x, y } = document.querySelector(selector)!.getBoundingClientRect();
+    return { selector, x: Math.round(x), y: Math.round(y) };
+  });
+
+for (const [width, height] of [
+  [844, 390],
+  [1024, 768],
+  [1280, 720],
+  [1512, 860],
+  [1920, 1080],
+  [2560, 1300],
+]) {
+  test(`${width}x${height}`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "大きさは自分で決めるので1回でよい");
+    await page.setViewportSize({ width, height });
+    await page.goto(pages[0]);
+    const first = await page.evaluate(places);
+    for (const path of pages) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(places), path).toEqual(first);
+      const name = path.replaceAll("/", "") || "top";
+      await page.screenshot({ path: `current-screenshots/position-${name}-${width}x${height}.png` });
+    }
+  });
+}
+
+test("each scene keeps enough scroll to finish changing", () => {
+  // 最初の章が短くても、開いた時は最初の場面だけになる
+  expect(sceneStarts([0, 200, 1500], 1000)).toEqual([0, 850, 1700]);
+  // 章が長ければ、章の始まりに合わせる
+  expect(sceneStarts([0, 900, 2200], 1000)).toEqual([0, 900, 2200]);
+  expect(SCENE_SCROLL).toBeLessThan(1);
+});

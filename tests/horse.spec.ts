@@ -70,7 +70,7 @@ test("the horse on the top page keeps clear of the text", async ({ page }, testI
     await expect(image).toBeVisible();
     // 静止画の左の端には、馬の左に少し余白がある（横幅の5.7%）
     const box = await image.evaluate((element) => element.getBoundingClientRect().toJSON());
-    const text = await page.locator(".kj-top .kj-panel").evaluate((element) => element.getBoundingClientRect().right);
+    const text = await page.locator(".kj-lead .kj-panel").evaluate((element) => element.getBoundingClientRect().right);
     expect(box.x + box.width * 0.057, `${width}x${height}`).toBeGreaterThan(text + 30);
     expect(box.x + box.width, `${width}x${height}`).toBeGreaterThanOrEqual(width - 1);
     expect(box.y, `${width}x${height}`).toBeLessThanOrEqual(1);
