@@ -77,9 +77,25 @@ test("Atom に、RFC 4287 で必ず要る物がそろう", async ({ page }) => {
   });
 });
 
-test("記事が無い間は、Atom もブログのページも作らない", async ({ request }) => {
-  expect((await request.get("/blog/atom.xml")).status()).toBe(404);
-  expect((await request.get("/blog/")).status()).toBe(404);
+test("src/content/blog の記事が、全部ページになり、一覧と Atom に載る", async ({ page, request }) => {
+  const names = readdirSync("src/content/blog", { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map(({ name }) => `/blog/${name}/`);
+  expect(names.length).toBeGreaterThan(0);
+  for (const path of names) expect((await request.get(path)).status(), path).toBe(200);
+
+  await page.goto("/blog/");
+  const listed = await page
+    .locator(".kj-posts a")
+    .evaluateAll((els) => els.map((el) => el.getAttribute("href") ?? ""));
+  expect(listed.toSorted()).toEqual(names.toSorted());
+
+  const xml = await (await request.get("/blog/atom.xml")).text();
+  const ids = xml
+    .split("<entry>")
+    .slice(1)
+    .map((entry) => entry.match(/<id>https:\/\/kajitack\.com([^<]+)<\/id>/)?.[1] ?? "id が無い");
+  expect(ids.toSorted()).toEqual(names.toSorted());
 });
 
 test("年ごとの記録に、ブログの記事が日付の順で混ざる", async ({ page }) => {

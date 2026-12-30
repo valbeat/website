@@ -1,16 +1,22 @@
 // 画面の文字が全部、サイトの書体（KJ Sans）で描かれているかの確認。
 // 書体にはページに出る文字だけを入れるので、足りない文字があると、そこだけ端末の書体になる。
+import { readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 test.use({ locale: "ja-JP", contextOptions: { reducedMotion: "reduce" } });
 
 const BLOG = "http://localhost:8001";
+const articles = readdirSync("src/content/blog", { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map(({ name }) => `/blog/${name}/`);
 
 for (const path of [
   "/",
   "/about/",
   "/talks/",
   "/404.html",
+  "/blog/",
+  ...articles,
   `${BLOG}/blog/`,
   `${BLOG}/blog/sample-article/`,
   `${BLOG}/blog/older-article/`,
