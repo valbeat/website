@@ -2,7 +2,7 @@
 // 受賞歴、学歴、寄稿の一覧。左に年、右に名前。
 interface Props {
   heading: string;
-  items: { year: string; name: string; note?: string }[];
+  items: { year: string; name: string; note?: string; detail?: string }[];
 }
 
 const { heading, items } = Astro.props;
@@ -12,12 +12,13 @@ const { heading, items } = Astro.props;
   <h2>{heading}</h2>
   <ol role="list">
     {
-      items.map(({ year, name, note }) => (
+      items.map(({ year, name, note, detail }) => (
         <li>
           <span class="kj-when">{year}</span>
           <div>
             {name}
             {note && <small>{note}</small>}
+            {detail && <small>{detail}</small>}
           </div>
         </li>
       ))
