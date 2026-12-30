@@ -6,6 +6,8 @@ import { favicons } from "../data/favicons";
 
 interface Props {
   href: string;
+  /** 読み上げる名前。隣に名前の文字がある所では渡さない */
+  name?: string;
 }
 
 const files: Record<string, { dark: string; light?: string }> = {
@@ -17,7 +19,8 @@ const files: Record<string, { dark: string; light?: string }> = {
   "note.com": { dark: "note.svg", light: "note-light.svg" },
 };
 
-const host = new URL(Astro.props.href).hostname;
+const { href, name = "" } = Astro.props;
+const host = new URL(href).hostname;
 const fetched = favicons.find((favicon) => favicon.host === host);
 const kept = files[host];
 const dir = "/images/favicons";
@@ -25,4 +28,4 @@ const light = fetched ? `/favicons/${fetched.icon.file}` : kept && `${dir}/${kep
 const dark = fetched ? `/favicons/${(fetched.dark ?? fetched.icon).file}` : kept && `${dir}/${kept.dark}`;
 ---
 
-{light && light === dark && <img class="kj-fav" src={light} alt="" width="16" height="16" />}{light && light !== dark && <img class="kj-fav kj-on-dark" src={dark} alt="" width="16" height="16" /><img class="kj-fav kj-on-light" src={light} alt="" width="16" height="16" />}
+{light && light === dark && <img class="kj-fav" src={light} alt={name} width="16" height="16" />}{light && light !== dark && <img class="kj-fav kj-on-dark" src={dark} alt={name} width="16" height="16" /><img class="kj-fav kj-on-light" src={light} alt={name} width="16" height="16" />}

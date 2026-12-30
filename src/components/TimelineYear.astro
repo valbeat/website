@@ -1,5 +1,5 @@
 ---
-// 年ごとの記録の1年分。1行は日付、題名、置き場所だけ。
+// 年ごとの記録の1年分。1行は日付、題名、置き場所の印だけ。
 import Favicon from "./Favicon.astro";
 import { newTab } from "../data/new-tab";
 import type { TimelineEntry } from "../data/timeline";
@@ -10,20 +10,29 @@ interface Props {
 }
 
 const { year, entries } = Astro.props;
+
+/** 題名を、最後の1字とその前に分ける。最後の字と印を一緒に折り返すため */
+function splitEnd(title: string): [string, string] {
+  const chars = Array.from(title);
+  return [chars.slice(0, -1).join(""), chars.at(-1) ?? ""];
+}
 ---
 
 <section class="kj-log">
   <h2>{year}年</h2>
   <ol role="list">
     {
-      entries.map(({ date, title, url, place, own }) => (
-        <li>
-          <time datetime={date}>{date.slice(5).replace("-", "/")}</time>
-          <div>
-            <a href={url} {...(own ? {} : newTab)}>{title} <span>{!own && <Favicon href={url} />}{place}</span></a>
-          </div>
-        </li>
-      ))
+      entries.map(({ date, title, url, place, own }) => {
+        const [head, end] = splitEnd(title);
+        return (
+          <li>
+            <time datetime={date}>{date.slice(5).replace("-", "/")}</time>
+            <div>
+              <a href={url} {...(own ? {} : newTab)}>{head}<span>{end}{!own && <>{" "}<Favicon href={url} name={place} /></>}</span></a>
+            </div>
+          </li>
+        );
+      })
     }
   </ol>
 </section>
