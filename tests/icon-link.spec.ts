@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { imageType, pickIconUrl } from "../src/data/icon-link.ts";
+import { darkIconUrl, imageType, pickIconUrl } from "../src/data/icon-link.ts";
 
 test.skip(({ isMobile }) => isMobile, "画面を使わないので1回でよい");
 
@@ -14,6 +14,10 @@ test("falls back to the standard location", () => {
   expect(pickIconUrl("", page)).toBe("https://example.com/favicon.ico");
   expect(pickIconUrl('<link rel="icon" href="/a.svg">', page)).toBe("https://example.com/favicon.ico");
   expect(pickIconUrl('<link rel="icon" href=/a.png>', page)).toBe("https://example.com/a.png");
+});
+
+test("names the icon for dark screens", () => {
+  expect(darkIconUrl("https://example.com/a.b/favicon.png")).toBe("https://example.com/a.b/favicon-dark.png");
 });
 
 test("recognizes images by their first bytes", () => {
