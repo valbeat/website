@@ -114,7 +114,7 @@ test("the still image stays when only software rendering is available", async ({
   expect(errors).toEqual([]);
 });
 
-test("theme and language choices survive moving between pages", async ({ page }) => {
+test("the theme choice survives moving between pages", async ({ page }) => {
   await page.goto("/");
   await page.click('.theme-switcher [data-theme-value="light"]');
   await page.getByRole("link", { name: "Profile", exact: true }).click();
@@ -130,14 +130,19 @@ test("theme and language choices survive moving between pages", async ({ page })
 
   await page.click('.theme-switcher [data-theme-value="dark"]');
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
 
-  // 日本語ページから英語ページへのリンクは置かない。英語ページから日本語へは戻れる
-  await expect(page.locator('a[href="/en/"]')).toHaveCount(0);
-  await page.goto("/en/");
-  await page.click('.lang-switcher a[data-lang="ja"]');
+test("browsers set to English stay on the Japanese page", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, locale: "en-US" });
+  const page = await context.newPage();
+  for (const path of ["/", "/about/", "/talks/", "/404.html"]) {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    await expect(page.locator('a[href^="/en"]')).toHaveCount(0);
+  }
+  await page.goto("/");
   await expect(page).toHaveURL(/:\d+\/$/);
-  expect(await page.evaluate(() => localStorage.getItem("lang"))).toBe("ja");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await context.close();
 });
 
 test("the menu marks the current page and leaves the blog unlinked", async ({ page }) => {
@@ -155,7 +160,7 @@ test("the menu marks the current page and leaves the blog unlinked", async ({ pa
 });
 
 test("links to other sites open in a new tab", async ({ page }) => {
-  for (const path of ["/", "/about/", "/talks/", "/en/"]) {
+  for (const path of ["/", "/about/", "/talks/"]) {
     await page.goto(path);
     const links = await page.locator("a[href]").evaluateAll((elements: HTMLAnchorElement[]) =>
       elements.map((element) => ({
@@ -212,7 +217,7 @@ test.describe("screen sizes", () => {
     test(`${width}x${height}`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== "desktop", "大きさは自分で決めるので1回でよい");
       await page.setViewportSize({ width, height });
-      for (const path of ["/", "/about/", "/talks/", "/en/"]) {
+      for (const path of ["/", "/about/", "/talks/"]) {
         await page.goto(path);
         await page.waitForLoadState("networkidle");
         await page.evaluate(() => document.fonts.ready);

@@ -58,7 +58,6 @@ body {
  * 日本語の自然な改行（文節単位での折り返し）。
  * auto-phrase は対応ブラウザ（Chromium 系）でのみ働き、
  * 非対応ブラウザでは normal 相当に無視されるため安全。
- * lang="en" の /en/ 配下には適用しない。
  * word-break / line-break は継承プロパティなので、ルート要素にだけ
  * 指定して子要素へは継承で伝播させる（全要素マッチを避けて軽量）。
  */
@@ -188,8 +187,7 @@ footer p {
   margin: 0;
 }
 
-.theme-switcher,
-.lang-switcher {
+.theme-switcher {
   margin: 0.5rem 0 0;
   font-size: 0.875rem;
   color: var(--fg-muted);
@@ -221,18 +219,4 @@ footer p {
 .theme-switcher button[aria-pressed="true"] {
   color: var(--fg);
   border-bottom-color: currentColor;
-}
-
-.lang-switcher a {
-  color: inherit;
-}
-
-.lang-switcher a:hover,
-.lang-switcher a:focus-visible {
-  color: var(--fg);
-}
-
-.lang-switcher strong {
-  font-weight: 600;
-  color: var(--fg);
 }

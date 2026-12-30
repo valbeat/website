@@ -22,7 +22,6 @@ pnpm og:generate  # tools/og/template.html から og.png を作る（macOS で�
 - 色は `tokens/` の名前で書く。見た目の決まりの元は `valbeat/website-studio` の `design-system/`
 - 日本語の1段落は、ソースでも改行せずに書く。改行すると、表示に余分な空白が入る
 - 「・」の前後に空白を入れない
-- 日本語のページから英語のページへリンクしない
 - コミットと PR には変えた事だけを書く。意図と理由は書かない
 
 ## 忘れやすい作業

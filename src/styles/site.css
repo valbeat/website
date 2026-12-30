@@ -1,5 +1,5 @@
 /*
- * トップ、about、Talks、英語ページ、404 の見た目。ブログは public/style.css のまま。
+ * トップ、about、Talks、404 の見た目。ブログは public/style.css のまま。
  * クラス名の kj- は valbeat/website-studio の design-system/ に合わせている。
  *
  * 後ろの層が勝つ。このファイルには層の順番と読み込みだけを書き、指定は必ずどれかの層のファイルに書く。
@@ -18,6 +18,5 @@
 @import "./components/intro.css" layer(components);
 @import "./components/links.css" layer(components);
 @import "./components/records.css" layer(components);
-@import "./components/lang-switcher.css" layer(components);
 @import "./utilities.css" layer(utilities);
 @import "./theme.css" layer(theme);

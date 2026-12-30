@@ -1,5 +1,5 @@
 ---
-// トップ、about、英語ページ、404 の土台。馬の舞台を1つだけ置き、文字はその上を流れる。
+// トップ、about、Talks、404 の土台。馬の舞台を1つだけ置き、文字はその上を流れる。
 // ブログ（/blog/）は作り直しの前なので、BaseLayout と /style.css のまま。
 import { ClientRouter } from "astro:transitions";
 import BaseLayout from "./BaseLayout.astro";
@@ -7,7 +7,6 @@ import HorseStage from "../components/HorseStage.astro";
 import "../styles/site.css";
 
 interface Props {
-  lang: "ja" | "en";
   title: string;
   description: string;
   noindex?: boolean;
@@ -19,7 +18,7 @@ const { view, ...base } = Astro.props;
 const live = view !== "broken";
 ---
 
-<BaseLayout {...base} redesigned horseView={view}>
+<BaseLayout {...base} lang="ja" redesigned horseView={view}>
   <Fragment slot="head">
     <slot name="head" />
     {live && <ClientRouter fallback="swap" />}
@@ -30,5 +29,5 @@ const live = view !== "broken";
       <slot />
     </main>
   </div>
-  <p id="new-tab" hidden>{base.lang === "ja" ? "新しいタブで開きます" : "Opens in a new tab"}</p>
+  <p id="new-tab" hidden>新しいタブで開きます</p>
 </BaseLayout>
