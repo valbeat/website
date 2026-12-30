@@ -132,7 +132,7 @@ test("theme and language choices survive moving between pages", async ({ page })
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
   // 日本語ページから英語ページへのリンクは置かない。英語ページから日本語へは戻れる
-  await expect(page.locator('footer a[href="/en/"]')).toHaveCount(0);
+  await expect(page.locator('a[href="/en/"]')).toHaveCount(0);
   await page.goto("/en/");
   await page.click('.lang-switcher a[data-lang="ja"]');
   await expect(page).toHaveURL(/:\d+\/$/);

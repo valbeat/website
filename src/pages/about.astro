@@ -4,7 +4,6 @@ import SiteMeta from "../components/SiteMeta.astro";
 import SiteLinks from "../components/SiteLinks.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 import FactList from "../components/FactList.astro";
-import Footer from "../components/Footer.astro";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 import { newTab } from "../data/new-tab";
 
@@ -62,7 +61,6 @@ const writing = [
       <FactList heading="学歴" items={education} />
       <FactList heading="寄稿" items={writing} />
       <FactList heading="受賞歴" items={awards} />
-      <Footer lang="ja" />
     </div>
   </article>
 </SiteLayout>

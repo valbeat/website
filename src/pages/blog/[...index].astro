@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Footer from '../../components/Footer.astro';
 import ThemeSwitcher from '../../components/ThemeSwitcher.astro';
 import { posts } from '../../data/blog';
 
@@ -24,6 +23,6 @@ const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
     <ol class="post-list">
       {sorted.map((post) => <li><time datetime={post.date}>{post.date.slice(0, 10)}</time><a href={`/blog/${post.key}/`}>{post.title}</a></li>)}
     </ol>
-    <Footer lang="ja"><ThemeSwitcher label="テーマ" /></Footer>
+    <footer><ThemeSwitcher label="テーマ" /></footer>
   </main>
 </BaseLayout>
