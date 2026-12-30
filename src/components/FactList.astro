@@ -10,7 +10,7 @@ const { heading, items } = Astro.props;
 
 <section class="kj-facts">
   <h2>{heading}</h2>
-  <ol>
+  <ol role="list">
     {
       items.map(({ year, name, note }) => (
         <li>
