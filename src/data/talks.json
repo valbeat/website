@@ -284,7 +284,8 @@
     "date": "2018-10-29",
     "title": "スマホゲームサーバーのしくみをしってみよう",
     "event": {
-      "name": "サポーターズCoLab勉強会"
+      "name": "サポーターズCoLab勉強会",
+      "url": "https://supporterz-seminar.connpass.com/event/105455/"
     },
     "slides": "https://speakerdeck.com/kajitack/sumahokemusahafalsesikumiwositutemiyou"
   },
@@ -292,7 +293,8 @@
     "date": "2018-08-01",
     "title": "オンラインゲームの仕組みをしってみよう",
     "event": {
-      "name": "サポーターズCoLab勉強会"
+      "name": "サポーターズCoLab勉強会",
+      "url": "https://supporterz-seminar.connpass.com/event/94806/"
     },
     "slides": "https://speakerdeck.com/kajitack/onraingemufalseshi-zu-miwositutemiyou"
   },
@@ -300,7 +302,8 @@
     "date": "2018-06-12",
     "title": "DBテーブル設計入門",
     "event": {
-      "name": "サポーターズCoLab勉強会"
+      "name": "サポーターズCoLab勉強会",
+      "url": "https://supporterz-seminar.connpass.com/event/89407/"
     },
     "slides": "https://speakerdeck.com/kajitack/dbteburushe-ji-ru-men"
   },
