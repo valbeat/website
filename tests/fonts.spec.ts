@@ -25,7 +25,9 @@ for (const path of [
     const { root } = await client.send("DOM.getDocument");
     const { nodeIds } = await client.send("DOM.querySelectorAll", {
       nodeId: root.nodeId,
-      selector: "body :is(h1, h2, h3, p, li, a, b, strong, span, small, time, .kj-name)",
+      // ボタンの中の名前は読み上げだけに使い、画面には出ない
+      selector:
+        "body :is(h1, h2, h3, p, li, a, b, strong, span, small, time, .kj-name):not(button *)",
     });
     expect(nodeIds.length).toBeGreaterThan(0);
 
