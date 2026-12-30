@@ -39,8 +39,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-.kj-log time,
-.kj-log span { white-space: nowrap; }
+.kj-log time { white-space: nowrap; }
+
+/* 題名の前に、行き先の印の幅を空ける。印の無い行も、題名の左端がそろう */
+.kj-log li > div {
+  position: relative;
+  padding-inline-start: 1.5rem;
+}
 
 .kj-log small,
 .kj-facts small {
@@ -69,7 +74,9 @@
 
 /* 同じ印が続くので普段は薄くし、選んだ行だけ元の濃さに戻す */
 .kj-log .kj-fav {
-  margin-inline-start: 4px;
+  position: absolute;
+  inset-block-start: calc((1lh - 16px) / 2);
+  inset-inline-start: 0;
   opacity: var(--fav-rest);
 }
 
