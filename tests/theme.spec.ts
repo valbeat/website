@@ -166,7 +166,7 @@ test.describe("明暗と色", () => {
   }
 });
 
-/** ボタンを押し、動きの途中で止める。動いた疑似要素の名前を返す */
+/** ボタンを押し、動きの途中（丸が画面の3分の1ほどの所）で止める。動いた疑似要素の名前を返す */
 const pressAndHold = (page: Page, value: string) =>
   page.evaluate(async (theme) => {
     const moving = () =>
@@ -179,7 +179,7 @@ const pressAndHold = (page: Page, value: string) =>
     while (!moving().length && performance.now() < limit) await new Promise(requestAnimationFrame);
     return moving().map((animation) => {
       animation.pause();
-      animation.currentTime = 300;
+      animation.currentTime = theme === "light" ? 200 : 400;
       return (animation.effect as KeyframeEffect).pseudoElement;
     });
   }, value);

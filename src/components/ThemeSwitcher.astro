@@ -29,6 +29,19 @@ const { label } = Astro.props;
   const buttons = () =>
     document.querySelectorAll<HTMLButtonElement>(".theme-switcher [data-theme-value]");
 
+  /** 押されたボタン。明暗が動いている間は、どこを押しても <html> に届くので、位置で探す */
+  function pressed({ target, clientX: x, clientY: y }: MouseEvent) {
+    if (target === document.documentElement && "themeTo" in document.documentElement.dataset) {
+      return [...buttons()].find((btn) => {
+        const box = btn.getBoundingClientRect();
+        return x >= box.left && x < box.right && y >= box.top && y < box.bottom;
+      });
+    }
+    return target instanceof Element
+      ? target.closest<HTMLButtonElement>(".theme-switcher [data-theme-value]")
+      : null;
+  }
+
   function press(value: string) {
     buttons().forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.themeValue === value));
@@ -58,8 +71,7 @@ const { label } = Astro.props;
   init();
   document.addEventListener("astro:page-load", init);
   document.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return;
-    const btn = event.target.closest<HTMLButtonElement>(".theme-switcher [data-theme-value]");
+    const btn = pressed(event);
     const value = btn?.dataset.themeValue;
     if (!btn || (value !== "light" && value !== "dark" && value !== "system")) return;
     try {

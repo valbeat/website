@@ -104,7 +104,7 @@ test("the live horse changes with the theme", async ({ page }, testInfo) => {
     while (!moving().length && performance.now() < limit) await new Promise(requestAnimationFrame);
     for (const animation of moving()) {
       animation.pause();
-      animation.currentTime = 330;
+      animation.currentTime = 200;
     }
   });
   await page.waitForTimeout(3000);
