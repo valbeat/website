@@ -1,4 +1,4 @@
-/* 馬を置かないページ。ブログの一覧と記事 */
+/* 馬を置かないページ。記事とその一覧 */
 .kj-page {
   padding-block: var(--space-4) var(--space-5);
   padding-inline: max(var(--space-4), 4vw);

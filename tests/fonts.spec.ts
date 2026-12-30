@@ -5,21 +5,21 @@ import { expect, test } from "@playwright/test";
 
 test.use({ locale: "ja-JP", contextOptions: { reducedMotion: "reduce" } });
 
-const BLOG = "http://localhost:8001";
-const articles = readdirSync("src/content/blog", { withFileTypes: true })
+const SAMPLE = "http://localhost:8001";
+const articles = readdirSync("src/content/posts", { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
-  .map(({ name }) => `/blog/${name}/`);
+  .map(({ name }) => `/posts/${name}/`);
 
 for (const path of [
   "/",
   "/about/",
   "/talks/",
   "/404.html",
-  "/blog/",
+  "/posts/",
   ...articles,
-  `${BLOG}/blog/`,
-  `${BLOG}/blog/sample-article/`,
-  `${BLOG}/blog/older-article/`,
+  `${SAMPLE}/posts/`,
+  `${SAMPLE}/posts/sample-article/`,
+  `${SAMPLE}/posts/older-article/`,
 ]) {
   test(`every text uses only KJ Sans: ${path}`, async ({ page }) => {
     await page.goto(path);
@@ -51,8 +51,8 @@ for (const path of [
   });
 }
 
-test("a blog page adds only the characters the shared font lacks", async ({ page }) => {
-  await page.goto(`${BLOG}/blog/sample-article/`);
+test("a post page adds only the characters the shared font lacks", async ({ page }) => {
+  await page.goto(`${SAMPLE}/posts/sample-article/`);
   const ranges = await page
     .locator("head style")
     .evaluateAll((els) => els.map((el) => el.textContent ?? "").join(""));

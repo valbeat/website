@@ -1,10 +1,10 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 
-export type BlogPost = CollectionEntry<"blog">;
+export type Post = CollectionEntry<"posts">;
 
-/** 公開しているブログの記事を、新しい順に返す */
-export async function getPosts(): Promise<BlogPost[]> {
-  const posts = await getCollection("blog");
+/** 公開している記事を、新しい順に返す */
+export async function getPosts(): Promise<Post[]> {
+  const posts = await getCollection("posts");
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 

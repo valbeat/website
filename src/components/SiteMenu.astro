@@ -1,11 +1,11 @@
 ---
 // サイト内のページの行き来。今いるページはリンクにしない。
-// ブログは記事が1つも無い間、押せない「準備中」にする。
-import { getPosts } from "../data/blog";
+// Posts は記事が1つも無い間、押せない「準備中」にする。
+import { getPosts } from "../data/posts";
 
 interface Props {
-  /** 今いるページ。ブログの記事では書かない */
-  current?: "/" | "/about/" | "/talks/" | "/blog/";
+  /** 今いるページ。記事では書かない */
+  current?: "/" | "/about/" | "/talks/" | "/posts/";
 }
 
 const { current } = Astro.props;
@@ -14,13 +14,13 @@ const pages = [
   { name: "Home", href: "/" },
   { name: "Profile", href: "/about/" },
   { name: "Talks", href: "/talks/" },
-  ...((await getPosts()).length > 0 ? [{ name: "Blog", href: "/blog/" }] : []),
+  ...((await getPosts()).length > 0 ? [{ name: "Posts", href: "/posts/" }] : []),
 ];
 ---
 
 <nav class="kj-menu" aria-label="メニュー">
   <ul role="list">
     {pages.map(({ name, href }) => <li>{href === current ? <span aria-current="page">{name}</span> : <a href={href}>{name}</a>}</li>)}
-    {!pages.some(({ href }) => href === "/blog/") && <li><span>Blog (準備中)</span></li>}
+    {!pages.some(({ href }) => href === "/posts/") && <li><span>Posts (準備中)</span></li>}
   </ul>
 </nav>

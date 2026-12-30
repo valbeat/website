@@ -1,4 +1,4 @@
-import { getPosts, isoDay } from "./blog";
+import { getPosts, isoDay } from "./posts";
 import { parseNoteRss } from "./note-rss";
 import { talks } from "./talks";
 import records from "./timeline.json";
@@ -68,13 +68,13 @@ function byYear<T extends { date: string }>(list: T[]) {
   }));
 }
 
-/** 年ごとの記録。ブログの記事も混ぜる */
+/** 年ごとの記録。記事も混ぜる */
 export async function getYears() {
   const posts = (await getPosts()).map(({ id, data }) => ({
     date: isoDay(data.date),
     title: data.title,
-    url: `/blog/${id}/`,
-    place: "Blog",
+    url: `/posts/${id}/`,
+    place: "Posts",
     own: true as const,
   }));
   return byYear([...outside, ...posts].toSorted((a, b) => b.date.localeCompare(a.date)));

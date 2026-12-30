@@ -22,10 +22,10 @@ export default defineConfig({
     // Astro のビルド出力 (dist/) を配信する。Workers 本番と同じ静的ファイルを
     // 撮影するため、素の静的サーバーで dist/ をそのまま配る。
     // note の新しい記事で画面が変わらないように、控えの記事だけで組み立てる。
-    // ブログは、見本の記事を入れて組み立てた物を 8001 番でも配る。
+    // 記事は、見本の記事を入れて組み立てた物を 8001 番でも配る。
     command: [
       "NOTE_RSS=off pnpm build",
-      "BLOG_SAMPLE=on NOTE_RSS=off pnpm build --outDir dist-sample",
+      "POSTS_SAMPLE=on NOTE_RSS=off pnpm build --outDir dist-sample",
       `(python3 -m http.server 8001 --directory dist-sample & python3 -m http.server ${PORT} --directory dist)`,
     ].join(" && "),
     url: BASE_URL,

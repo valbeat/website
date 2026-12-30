@@ -1,8 +1,8 @@
-// ブログの一覧と記事。記事の数に左右されないように、見本（tests/blog/）で組み立てた物を見る。
+// 記事とその一覧。記事の数に左右されないように、見本（tests/posts/）で組み立てた物を見る。
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 
-const ARTICLE = "/blog/sample-article/";
+const ARTICLE = "/posts/sample-article/";
 
 test.use({
   baseURL: "http://localhost:8001",
@@ -11,22 +11,22 @@ test.use({
 });
 
 test("一覧は新しい順で、年ごとに分かれる", async ({ page }) => {
-  await page.goto("/blog/");
+  await page.goto("/posts/");
   await expect(page.locator("main h2")).toHaveText(["2026年", "2025年"]);
   await expect(page.locator("main time")).toHaveText(["01/03", "05/28"]);
   await page.getByRole("link", { name: /見本の記事 長い題名/ }).click();
   await expect(page).toHaveURL(ARTICLE);
 });
 
-test("メニューの Blog がリンクになり、一覧では今いるページになる", async ({ page }) => {
+test("メニューの Posts がリンクになり、一覧では今いるページになる", async ({ page }) => {
   const menu = page.getByRole("navigation", { name: "メニュー" });
   for (const path of ["/", ARTICLE]) {
     await page.goto(path);
-    await expect(menu.getByRole("listitem")).toHaveText(["Home", "Profile", "Talks", "Blog"]);
-    await expect(menu.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog/");
+    await expect(menu.getByRole("listitem")).toHaveText(["Home", "Profile", "Talks", "Posts"]);
+    await expect(menu.getByRole("link", { name: "Posts" })).toHaveAttribute("href", "/posts/");
   }
-  await page.goto("/blog/");
-  await expect(menu.locator('[aria-current="page"]')).toHaveText("Blog");
+  await page.goto("/posts/");
+  await expect(menu.locator('[aria-current="page"]')).toHaveText("Posts");
 });
 
 test("記事の題名、日付、説明が、画面と head に出る", async ({ page }) => {
@@ -85,12 +85,12 @@ test("本文のリストに印があり、一覧のリストには role があ�
     .locator(".kj-prose :is(ol, ul)")
     .evaluateAll((els) => els.map((el) => getComputedStyle(el).listStyleType));
   expect(marks).toEqual(['"・"', "decimal"]);
-  await page.goto("/blog/");
+  await page.goto("/posts/");
   await expect(page.locator('main :is(ol, ul):not([role="list"])')).toHaveCount(0);
 });
 
 test("文字を大きくしても、横にはみ出さない", async ({ page }, testInfo) => {
-  for (const path of ["/blog/", ARTICLE]) {
+  for (const path of ["/posts/", ARTICLE]) {
     await page.goto(path);
     const client = await page.context().newCDPSession(page);
     await client.send("Page.setFontSizes", { fontSizes: { standard: 24 } });
@@ -109,7 +109,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     test.use({ colorScheme });
 
     for (const [name, path] of [
-      ["blog", "/blog/"],
+      ["posts", "/posts/"],
       ["article", ARTICLE],
     ]) {
       test(`${name} page`, async ({ page }, testInfo) => {
