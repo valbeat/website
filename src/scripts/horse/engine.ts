@@ -162,7 +162,7 @@ void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0
 const QF = `#version 300 es
 precision highp float;uniform sampler2D t;uniform vec3 s;/*w,h,R*/out vec4 o;
 void main(){vec2 uv=gl_FragCoord.xy/s.xy;vec4 c=texture(t,uv);vec3 a=c.rgb;float w=1.;bool bg=c.a>.99;
- for(int i=0;i<56;i++){float r=sqrt((float(i)+.5)/56.),h=float(i)*2.39996;vec4 q=texture(t,uv+vec2(cos(h),sin(h))*r*s.z/s.xy);
+ for(int i=0;i<96;i++){float r=sqrt((float(i)+.5)/96.),h=float(i)*2.39996;vec4 q=texture(t,uv+vec2(cos(h),sin(h))*r*s.z/s.xy);
   float k=bg?q.a:min(q.a,c.a);float m=smoothstep(r-.08,r+.08,k);a+=q.rgb*m;w+=m;}
  o=vec4(a/w,1);}`;
 const LIGHTS = { studio: 0, rim: 2, orange: 5, icon: 6, day: 7 };

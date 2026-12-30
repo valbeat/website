@@ -61,6 +61,24 @@ test("canvas is drawn over the still image without errors", async ({ page }, tes
   expect(errors).toEqual([]);
 });
 
+test("the horse on the top page keeps clear of the text", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "文字と馬が横に並ぶ画面だけで確かめる");
+  for (const [width, height] of [[1280, 720], [1512, 860], [1920, 1080], [2560, 1300]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const image = page.locator('[data-horse-stage] picture[data-view="near"].kj-on-dark img');
+    await expect(image).toBeVisible();
+    // 静止画の左の端には、馬の左に少し余白がある（横幅の5.7%）
+    const box = await image.evaluate((element) => element.getBoundingClientRect().toJSON());
+    const text = await page.locator(".kj-top .kj-panel").evaluate((element) => element.getBoundingClientRect().right);
+    expect(box.x + box.width * 0.057, `${width}x${height}`).toBeGreaterThan(text + 30);
+    expect(box.x + box.width, `${width}x${height}`).toBeGreaterThanOrEqual(width - 1);
+    expect(box.y, `${width}x${height}`).toBeLessThanOrEqual(1);
+    expect(box.y + box.height, `${width}x${height}`).toBeGreaterThanOrEqual(height - 1);
+    await page.screenshot({ path: `current-screenshots/top-${width}-${testInfo.project.name}.png` });
+  }
+});
+
 test("the horse stays while moving between top and about", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
   const errors = collectErrors(page);

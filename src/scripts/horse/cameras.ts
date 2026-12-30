@@ -1,5 +1,10 @@
 import type { Camera } from "./engine.ts";
 
+/** 馬の左端から画面の右端までの長さ。画面の高さを1とする。stage.css の --reach と同じ値 */
+export const NEAR_REACH = { near: 0.685, wide: 1.179 };
+/** near の馬と文字の列の間（px） */
+export const NEAR_GAP = 40;
+
 /** 角度ごとのカメラ。Phone が付く物は縦長の枠で使う */
 export const CAMERAS: Record<string, Camera> = {
   near: {
@@ -10,6 +15,20 @@ export const CAMERAS: Record<string, Camera> = {
     a: 1,
     s: -0.86,
     sy: -0.09,
+    rot: 0.6,
+    focus: 2.85,
+    ap: 1.0,
+    dz: 0.3,
+  },
+  /* near と同じ位置から、画面いっぱいに寄せた物。空いた幅に合わせて near との間を使う */
+  nearWide: {
+    eye: [1.5, -3.75, 1.75],
+    tgt: [0, -1.0, 2.08],
+    fit: 1.5,
+    fov: 11.8,
+    a: 1,
+    s: -1.62,
+    sy: -0.04,
     rot: 0.6,
     focus: 2.85,
     ap: 1.0,

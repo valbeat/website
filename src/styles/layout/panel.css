@@ -17,9 +17,14 @@
 
 .kj-panel {
   position: relative;
-  width: min(48vw, var(--measure));
-  margin-left: max(var(--space-4), 4vw);
+  width: var(--column);
+  margin-left: var(--edge);
   padding: var(--space-5) 0;
+}
+
+/* 読むページは、画面の左端と馬の左端（右から 70svh）の真ん中に置く */
+@media (min-aspect-ratio: 5/4) {
+  .kj-only .kj-panel { margin-left: max(var(--edge), (100vw - 70svh - var(--column)) / 2); }
 }
 
 /* 縦横比が5:4より縦の画面。馬が上、文字が下 */

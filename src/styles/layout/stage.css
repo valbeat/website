@@ -2,6 +2,10 @@
 .kj-flow {
   position: relative;
   background: var(--ink);
+
+  /* 横に並べる画面での、文字の列の左の余白と幅 */
+  --edge: max(var(--space-4), 4vw);
+  --column: min(48vw, var(--measure));
 }
 
 .kj-horse {
@@ -60,6 +64,19 @@ html:not([data-theme-to])::view-transition-new(*) { animation: none !important; 
 /* 枠の縦横比に合わせた静止画がある画面では、枠いっぱいに置く（HorseStage.astro の shapes と同じ条件） */
 @media (max-aspect-ratio: 4/5), (min-aspect-ratio: 5/4) and (max-aspect-ratio: 17/12) {
   .kj-horse img { object-fit: cover; }
+}
+
+/* 近い馬は、文字の列の右に空いた幅まで大きくする。--reach は馬の左端から画面の右端まで。
+   上下の限りは cameras.ts の NEAR_REACH、係数は near と nearWide のカメラの間を直線でつないだ値 */
+@media (min-aspect-ratio: 3/2) {
+  .kj-horse [data-view="near"] img {
+    --reach: clamp(68.5svh, 100vw - var(--edge) - var(--column) - 40px, 117.9svh);
+
+    inset: calc(37.14svh - .544 * var(--reach)) calc(-31.05svh + .2633 * var(--reach)) auto auto;
+    width: auto;
+    max-width: none;
+    height: calc(38.23svh + .9056 * var(--reach));
+  }
 }
 
 @media (max-aspect-ratio: 8/13) {

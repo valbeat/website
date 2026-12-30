@@ -2,7 +2,7 @@
 // - 普段は描き直さない。触れた時、スクロールした時、ページを移る時だけ動く
 // - 動きを減らす設定、WebGL2 か GPU が無い環境では何もしない（静止画のまま）
 // - 馬のデータと描画は大きいので、必要になってから読み込む
-import { CAMERAS } from "./cameras.ts";
+import { CAMERAS, NEAR_GAP, NEAR_REACH } from "./cameras.ts";
 import type { Camera, Horse, LightName } from "./engine.ts";
 import type { Vec3 } from "./mesh.ts";
 
@@ -12,6 +12,7 @@ const EYE: Vec3 = [0, -1.21, 2.28];
 const TURN_MS = 900;
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const wideScreen = matchMedia("(min-aspect-ratio: 3/2)");
 const lightScheme = matchMedia("(prefers-color-scheme: light)");
 
 /** 動く馬。静止画だけの間は無い */
@@ -41,9 +42,27 @@ function ground(): Vec3 {
 const ON_LIGHT: Partial<Record<LightName, LightName>> = { studio: "day", rim: "studio" };
 const fitLight = (light: LightName) => (ground()[0] > 127 && ON_LIGHT[light]) || light;
 
+/** near の馬を、文字の右に空いた幅まで大きくする。静止画の大きさ（stage.css）と同じ計算 */
+function fillWidth(h: number, el: HTMLElement): Camera {
+  const { near, nearWide } = CAMERAS;
+  const panel = el.querySelector(".kj-panel");
+  if (!panel) return near;
+  const reach = (innerWidth - panel.getBoundingClientRect().right - NEAR_GAP) / h;
+  const t = clamp01((reach - NEAR_REACH.near) / (NEAR_REACH.wide - NEAR_REACH.near));
+  const lerp = (a: number, b: number) => a + (b - a) * t;
+  const zoom = ({ fov }: Camera) => 1 / Math.tan((fov * Math.PI) / 360);
+  return {
+    ...near,
+    fov: (360 / Math.PI) * Math.atan(1 / lerp(zoom(near), zoom(nearWide))),
+    s: lerp(near.s, nearWide.s),
+    sy: lerp(near.sy ?? 0, nearWide.sy ?? 0),
+  };
+}
+
 /** 縦長の枠では、スマホ用のカメラにする */
-function cameraFor(horse: Horse, view: string) {
+function cameraFor(horse: Horse, { view, el }: { view: string; el: HTMLElement }) {
   const { clientWidth: w, clientHeight: h } = horse.cv;
+  if (view === "near" && wideScreen.matches) return fillWidth(h, el);
   return (w / h < 1.1 && CAMERAS[`${view}Phone`]) || CAMERAS[view];
 }
 
@@ -77,8 +96,8 @@ function update() {
 
   let t = next ? clamp01((y - (tops[i + 1] - h * 0.85)) / (h * 0.85)) : 0;
   t = t * t * (3 - 2 * t);
-  const from = cameraFor(horse, here.view);
-  const camera = next ? mix(from, cameraFor(horse, next.view), t) : from;
+  const from = cameraFor(horse, here);
+  const camera = next ? mix(from, cameraFor(horse, next), t) : from;
   const light = fitLight(here.light);
   const nextLight = next ? fitLight(next.light) : light;
 
