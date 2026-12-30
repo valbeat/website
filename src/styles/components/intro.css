@@ -10,7 +10,7 @@
 .kj-intro > * + * { margin-block-start: 1.35em; }
 .kj-intro a { padding-block: 6px; }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .kj-intro { line-height: 1.85; }
   .kj-intro > * + * { margin-block-start: 1.1em; }
 }

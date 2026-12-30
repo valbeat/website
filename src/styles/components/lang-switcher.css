@@ -2,7 +2,7 @@
 footer {
   margin-block-start: var(--space-5);
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .lang-switcher a {
