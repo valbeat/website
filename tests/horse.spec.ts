@@ -193,7 +193,7 @@ test("browsers set to English stay on the Japanese page", async ({ browser, base
   await context.close();
 });
 
-test("the menu marks the current page and leaves the blog unlinked", async ({ page }) => {
+test("the menu marks the current page and links the others", async ({ page }) => {
   for (const [path, current] of [
     ["/", "Home"],
     ["/about/", "Profile"],
@@ -201,9 +201,9 @@ test("the menu marks the current page and leaves the blog unlinked", async ({ pa
   ]) {
     await page.goto(path);
     const menu = page.getByRole("navigation", { name: "メニュー" });
-    await expect(menu.getByRole("listitem")).toHaveText(["Home", "Profile", "Talks", "Blog (準備中)"]);
+    await expect(menu.getByRole("listitem")).toHaveText(["Home", "Profile", "Talks", "Blog"]);
     await expect(menu.locator('[aria-current="page"]')).toHaveText(current);
-    await expect(menu.getByRole("link")).toHaveCount(2);
+    await expect(menu.getByRole("link")).toHaveCount(3);
   }
 });
 
