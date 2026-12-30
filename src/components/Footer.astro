@@ -1,23 +1,11 @@
 ---
-// フッター: コピーライト。明るさの切り替えは名前の行に置くので、ここには無い（ブログだけ slot で足す）。
-// 英語ページだけ、日本語トップへ戻るリンクを出す（日本語ページから英語ページへはつながない）。
-interface Props {
-  lang: "ja" | "en";
-}
-
-const { lang } = Astro.props;
+// 英語ページの一番下に置く、日本語トップへ戻るリンク（日本語ページから英語ページへはつながない）。
 ---
 
 <footer>
-  <p>&copy; 2026 Takuma Kajikawa</p>
-  {
-    lang === "en" && (
-      <p class="lang-switcher">
-        <a href="/" data-lang="ja" lang="ja">日本語</a>
-      </p>
-    )
-  }
-  <slot />
+  <p class="lang-switcher">
+    <a href="/" data-lang="ja" lang="ja">日本語</a>
+  </p>
 </footer>
 
 <script>

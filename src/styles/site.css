@@ -404,7 +404,7 @@ button:focus-visible {
 .kj-log a:hover .kj-fav,
 .kj-log a:focus-visible .kj-fav { opacity: 1; }
 
-/* ---- ページの一番下。英語ページだけ、日本語へのリンクが付く ---- */
+/* ---- ページの一番下。英語ページの日本語へのリンクと、ブログの明るさの切り替え ---- */
 
 footer {
   margin-top: var(--space-5);

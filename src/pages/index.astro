@@ -4,7 +4,6 @@ import SiteMeta from "../components/SiteMeta.astro";
 import SiteLinks from "../components/SiteLinks.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 import TimelineYear from "../components/TimelineYear.astro";
-import Footer from "../components/Footer.astro";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 import { years } from "../data/timeline";
 
@@ -62,7 +61,6 @@ const [latest, ...older] = years;
   <section class="kj-section" aria-label={`${latest.year}年より前の記録`} data-horse-view="whole" data-horse-light="icon">
     <div class="kj-panel">
       {older.map((year) => <TimelineYear {...year} />)}
-      <Footer lang="ja" />
     </div>
   </section>
 </SiteLayout>
