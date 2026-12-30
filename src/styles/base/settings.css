@@ -1,0 +1,39 @@
+/* 書体と、全体でそろえる長さ */
+
+/*
+ * KJ Sans は、IBM Plex Sans JP から今のページに出る文字だけを抜いた物。
+ * 「Plex」は保護された名前なので外してある（使用条件は public/fonts/OFL-IBMPlexSansJP.txt）。
+ */
+/* 書体に名前を付ける所なので、ここだけは変数を使えない */
+/* stylelint-disable scale-unlimited/declaration-strict-value */
+@font-face {
+  font-family: "KJ Sans";
+  src: url("/fonts/kj-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KJ Sans";
+  src: url("/fonts/kj-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+/* stylelint-enable scale-unlimited/declaration-strict-value */
+
+:where(html) {
+  --font-sans: "KJ Sans", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --space-1: 6px;
+  --space-2: 14px;
+  --space-3: 22px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --text-size: 17px;
+  --tap-size: 44px;
+  --measure: 35rem;
+  --measure-tall: 40rem;
+}
+
+@media (max-width: 900px) {
+  :where(html) { --text-size: 16px; }
+}

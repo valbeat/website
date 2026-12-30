@@ -1,0 +1,17 @@
+/* ページの一番下。英語ページの日本語へのリンク */
+footer {
+  margin-block-start: var(--space-5);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.lang-switcher a {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: var(--tap-size);
+  min-block-size: var(--tap-size);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang-switcher a:hover { color: var(--paper); }

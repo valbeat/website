@@ -1,0 +1,26 @@
+/* あとから上書きする前提の初期化。:where() で優先度を0にする */
+/* ::before と ::after は :where() の中に書けないので、ここだけ外に出す */
+*, ::before, ::after { box-sizing: border-box; }
+
+:where(*) { min-width: 0; }
+
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:where(body, h1, h2, p, ol, ul) { margin: 0; }
+
+:where(h1, h2, p, ol, ul) { padding: 0; }
+
+/* HTML には role="list" を付ける */
+:where(ol, ul) { list-style: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

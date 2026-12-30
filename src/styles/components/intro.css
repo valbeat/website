@@ -1,0 +1,20 @@
+.kj-intro {
+  max-inline-size: var(--measure);
+  margin-block-start: var(--space-3);
+  font-size: var(--text-size);
+  line-height: 1.9;
+  /* 続く文章は、文節で折り返すと行の右側が不ぞろいに空くので、行の端まで詰める */
+  word-break: normal;
+}
+
+.kj-intro > * + * { margin-block-start: 1.35em; }
+.kj-intro a { padding-block: 6px; }
+
+@media (max-width: 900px) {
+  .kj-intro { line-height: 1.85; }
+  .kj-intro > * + * { margin-block-start: 1.1em; }
+}
+
+@media (max-aspect-ratio: 1249/1000) {
+  .kj-intro { max-inline-size: var(--measure-tall); }
+}
