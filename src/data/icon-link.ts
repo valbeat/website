@@ -16,6 +16,11 @@ export function pickIconUrl(html: string, page: string): string {
   return (sharp ?? rest)?.url ?? new URL("/favicon.ico", page).href;
 }
 
+/** GitHub の暗い画面用の favicon。明るい画面用の名前の末尾に -dark が付く */
+export function darkIconUrl(url: string): string {
+  return url.replace(/(\.\w+)$/, "-dark$1");
+}
+
 /** 中身の先頭を見て、画像の種類を決める。画像でなければ undefined */
 export function imageType(bytes: Uint8Array): "png" | "ico" | "webp" | undefined {
   const head = String.fromCharCode(...bytes.subarray(0, 12));
