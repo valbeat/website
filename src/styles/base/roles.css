@@ -1,0 +1,8 @@
+/* 色の役割。画面で使うのはこの名前だけで、--p- は直接使わない */
+:where(html) {
+  --ink: light-dark(var(--p-light-ink), var(--p-dark-ink));
+  --line: light-dark(var(--p-light-line), var(--p-dark-line));
+  --paper: light-dark(var(--p-light-paper), var(--p-dark-paper));
+  --muted: light-dark(var(--p-light-muted), var(--p-dark-muted));
+  --signature: light-dark(var(--p-light-signature), var(--p-dark-signature));
+}

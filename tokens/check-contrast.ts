@@ -26,7 +26,7 @@ const ratio = (fg: string, bg: string) => {
   return (l1 + 0.05) / (l2 + 0.05);
 };
 
-const cssName = (path: string) => `--${path.replace(/^color\./, '').replaceAll('.', '-')}`;
+const cssName = (path: string) => `--p-${path.replace(/^color\./, 'dark.').replaceAll('.', '-')}`;
 
 // [前景, 背景, 要求比, 用途]
 const PAIRS: [fg: string, bg: string, need: number, usage: string][] = [
@@ -36,7 +36,7 @@ const PAIRS: [fg: string, bg: string, need: number, usage: string][] = [
   ['color.muted', 'color.ink', 4.5, '二次テキスト'],
   ['color.muted', 'color.carbon', 4.5, '二次テキスト（カード上）'],
   ['color.muted', 'color.panel', 4.5, '二次テキスト（部品タイル上）'],
-  ['color.faint', 'color.ink', 4.5, 'システムラベル（11-12px）。テキストは --ink 地専用'],
+  ['color.faint', 'color.ink', 4.5, 'システムラベル（11-12px）。テキストは --p-dark-ink 地専用'],
   ['color.faint', 'color.carbon', 3.0, 'faint を carbon 上で非テキスト装飾に使う場合（テキストは muted）'],
   ['color.signature', 'color.ink', 4.5, 'signature をテキスト・一語で使う場合'],
   ['color.signature', 'color.carbon', 4.5, 'signature テキスト（カード上）'],
@@ -48,7 +48,7 @@ const PAIRS: [fg: string, bg: string, need: number, usage: string][] = [
   ['light.muted', 'light.ink', 4.5, '明るい画面: 二次テキスト'],
   ['light.muted', 'light.carbon', 4.5, '明るい画面: 二次テキスト（カード上）'],
   ['light.muted', 'light.panel', 4.5, '明るい画面: 二次テキスト（部品タイル上）'],
-  ['light.faint', 'light.ink', 4.5, '明るい画面: システムラベル。テキストは --light-ink 地専用'],
+  ['light.faint', 'light.ink', 4.5, '明るい画面: システムラベル。テキストは --p-light-ink 地専用'],
   ['light.signature', 'light.ink', 3.0, '明るい画面: フォーカスリング'],
   ...Array.from({ length: 7 }, (_, i): [string, string, number, string] => [
     `color.spectral.${i + 1}`, 'color.ink', 3.0, `SpectralBar 帯 ${i + 1}（グラフィック 1.4.11）`,

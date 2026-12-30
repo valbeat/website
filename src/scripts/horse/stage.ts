@@ -29,13 +29,12 @@ const scenes = () =>
     light: (el.dataset.horseLight || "studio") as LightName,
   }));
 
-/** 地の色。--ink をそのまま使う */
+/** 地の色。枠の背景色から読む。--ink を直接読むと、選ばれた色ではなく式の文字が返る */
 function ground(): Vec3 {
-  const value = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
-  const hex = /^#([0-9a-f]{6})$/i.exec(value);
-  if (!hex) return [10, 10, 11];
-  const byte = (i: number) => parseInt(hex[1].slice(i, i + 2), 16);
-  return [byte(0), byte(2), byte(4)];
+  const stage = document.querySelector("[data-horse-stage]");
+  const value = stage ? getComputedStyle(stage).backgroundColor : "";
+  const rgb = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(value);
+  return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : [10, 10, 11];
 }
 
 /** 明るい地では rim の輪郭が溶けるので、studio に替える */
