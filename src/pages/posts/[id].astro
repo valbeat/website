@@ -1,15 +1,15 @@
 ---
 import { render } from "astro:content";
-import BlogLayout from "../../layouts/BlogLayout.astro";
+import PostsLayout from "../../layouts/PostsLayout.astro";
 import SiteMeta from "../../components/SiteMeta.astro";
-import { type BlogPost, getPosts, isoDay, readableDay } from "../../data/blog";
+import { type Post, getPosts, isoDay, readableDay } from "../../data/posts";
 
 export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 
 interface Props {
-  post: BlogPost;
+  post: Post;
 }
 
 const { post } = Astro.props;
@@ -17,10 +17,10 @@ const { title, description, date, updated } = post.data;
 const { Content } = await render(post);
 ---
 
-<BlogLayout title={`${title} - Takuma Kajikawa`} description={description}>
+<PostsLayout title={`${title} - Takuma Kajikawa`} description={description}>
   <SiteMeta
     slot="head"
-    path={`/blog/${post.id}/`}
+    path={`/posts/${post.id}/`}
     ogTitle={title}
     ogDescription={description}
     article={{ published: isoDay(date), modified: updated && isoDay(updated) }}
@@ -35,4 +35,4 @@ const { Content } = await render(post);
       <Content />
     </div>
   </article>
-</BlogLayout>
+</PostsLayout>

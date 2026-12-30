@@ -6,7 +6,7 @@ import sharp from "sharp";
 
 test.skip(({ isMobile }) => isMobile, "画面を使わないので1回でよい");
 
-const articles = ["src/content/blog", "tests/blog"].flatMap((base) =>
+const articles = ["src/content/posts", "tests/posts"].flatMap((base) =>
   readdirSync(base, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => ({ name: entry.name, dir: join(base, entry.name) })),

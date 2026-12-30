@@ -3,12 +3,12 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 /**
- * ブログの記事。1記事1フォルダで、フォルダ名が住所（/blog/<名前>/）になる。
- * 公開してよい物だけを置く。BLOG_SAMPLE=on の時は、画面テスト用の見本を読む。
+ * 記事。1記事1フォルダで、フォルダ名が住所（/posts/<名前>/）になる。
+ * 公開してよい物だけを置く。POSTS_SAMPLE=on の時は、画面テスト用の見本を読む。
  */
-const blog = defineCollection({
+const posts = defineCollection({
   loader: glob({
-    base: process.env.BLOG_SAMPLE === "on" ? "./tests/blog" : "./src/content/blog",
+    base: process.env.POSTS_SAMPLE === "on" ? "./tests/posts" : "./src/content/posts",
     pattern: "*/index.md",
   }),
   schema: z.strictObject({
@@ -22,4 +22,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+export const collections = { posts };

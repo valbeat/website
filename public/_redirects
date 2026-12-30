@@ -3,3 +3,8 @@
 /en / 301
 /en/ / 301
 /en/index.html / 301
+/blog /posts/ 301
+/blog/ /posts/ 301
+/blog/atom.xml /posts/atom.xml 301
+/blog/burikaigi-2026 /posts/burikaigi-2026/ 301
+/blog/burikaigi-2026/ /posts/burikaigi-2026/ 301

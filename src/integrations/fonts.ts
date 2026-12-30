@@ -53,7 +53,7 @@ export function unicodeRange(chars: Iterable<string>): string {
 
 /**
  * ページに出る字だけを抜いた書体を、ビルドの最後に作る。
- * 全部のページで使う共通の1つと、ブログのページごとに、共通の書体に無い字だけの物を足す。
+ * 全部のページで使う共通の1つと、記事のページごとに、共通の書体に無い字だけの物を足す。
  */
 export function fonts(): AstroIntegration {
   return {
@@ -76,10 +76,10 @@ export function fonts(): AstroIntegration {
             .map(async (file) => {
               const url = new URL(file, dir);
               const html = await readFile(url, "utf8");
-              return { file, url, html, chars: charsOf(html), blog: file.startsWith("blog/") };
+              return { file, url, html, chars: charsOf(html), post: file.startsWith("posts/") };
             }),
         );
-        await mkdir(new URL("fonts/blog/", dir), { recursive: true });
+        await mkdir(new URL("fonts/posts/", dir), { recursive: true });
 
         const faces = new Map<string, string[]>();
         for (const weight of weights) {
@@ -92,13 +92,13 @@ export function fonts(): AstroIntegration {
 
           const shared = new Set(weight === 400 ? always : []);
           for (const page of pages) {
-            if (!page.blog) for (const char of page.chars[weight]) shared.add(char);
+            if (!page.post) for (const char of page.chars[weight]) shared.add(char);
           }
           await write(`/fonts/kj-sans-${weight}.woff2`, shared);
 
-          for (const { file, chars, blog } of pages) {
+          for (const { file, chars, post } of pages) {
             const extra = [...chars[weight]].filter((char) => !shared.has(char) && char >= " ");
-            if (!blog || extra.length === 0) continue;
+            if (!post || extra.length === 0) continue;
             const path = `/fonts/${file.replace(/\/index\.html$/, "")}-${weight}.woff2`;
             await write(path, extra);
             const face = `@font-face{font-family:"KJ Sans";src:url("${path}") format("woff2");font-weight:${weight};font-display:swap;unicode-range:${unicodeRange(extra)}}`;

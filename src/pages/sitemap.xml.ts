@@ -1,19 +1,19 @@
 import type { APIRoute } from "astro";
-import { getPosts, isoDay } from "../data/blog";
+import { getPosts, isoDay } from "../data/posts";
 import { escapeXml } from "../data/xml";
 
-/** ブログのほかのページ。直した日は確かに分からないので書かない */
+/** 記事のほかのページ。直した日は確かに分からないので書かない */
 const pages = ["/", "/about/", "/talks/"];
 
 export const GET: APIRoute = async ({ site }) => {
   const posts = (await getPosts()).map(({ id, data }) => ({
-    path: `/blog/${id}/`,
+    path: `/posts/${id}/`,
     modified: isoDay(data.updated ?? data.date),
   }));
   const latest = posts.map(({ modified }) => modified).sort().at(-1);
   const urls: { path: string; modified?: string }[] = [
     ...pages.map((path) => ({ path })),
-    ...(latest ? [{ path: "/blog/", modified: latest }, ...posts] : []),
+    ...(latest ? [{ path: "/posts/", modified: latest }, ...posts] : []),
   ];
 
   const body = urls.map(({ path, modified }) => {

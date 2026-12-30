@@ -12,5 +12,5 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=300
 
-/blog/atom.xml
+/posts/atom.xml
   Content-Type: application/atom+xml; charset=utf-8

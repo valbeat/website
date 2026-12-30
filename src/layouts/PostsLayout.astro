@@ -1,5 +1,5 @@
 ---
-// ブログの一覧と記事の土台。馬は置かず、文字だけにする。
+// 記事とその一覧の土台。馬は置かず、文字だけにする。
 import BaseLayout from "./BaseLayout.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
@@ -17,7 +17,7 @@ const { index = false, ...base } = Astro.props;
 <BaseLayout {...base} lang="ja">
   <Fragment slot="head">
     <slot name="head" />
-    <link rel="alternate" type="application/atom+xml" title="梶川 琢馬のブログ" href="/blog/atom.xml" />
+    <link rel="alternate" type="application/atom+xml" title="梶川 琢馬の記事" href="/posts/atom.xml" />
   </Fragment>
   <div class="kj-page">
     <header>
@@ -26,7 +26,7 @@ const { index = false, ...base } = Astro.props;
         <p>Takuma Kajikawa</p>
         <ThemeSwitcher label="テーマ" />
       </div>
-      <SiteMenu current={index ? "/blog/" : undefined} />
+      <SiteMenu current={index ? "/posts/" : undefined} />
     </header>
     <main>
       <slot />
