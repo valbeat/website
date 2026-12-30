@@ -1,11 +1,21 @@
-// 名前と見出しの文字が、サイトの書体（KJ Sans）だけで描かれているかの確認。
-// 太さ 500 のファイルには使う文字しか入っていない。足りない文字があると、そこだけ端末の書体になる。
+// 画面の文字が全部、サイトの書体（KJ Sans）で描かれているかの確認。
+// 書体にはページに出る文字だけを入れるので、足りない文字があると、そこだけ端末の書体になる。
 import { expect, test } from "@playwright/test";
 
 test.use({ locale: "ja-JP", contextOptions: { reducedMotion: "reduce" } });
 
-for (const path of ["/", "/about/", "/talks/", "/404.html"]) {
-  test(`headings use only KJ Sans: ${path}`, async ({ page }) => {
+const BLOG = "http://localhost:8001";
+
+for (const path of [
+  "/",
+  "/about/",
+  "/talks/",
+  "/404.html",
+  `${BLOG}/blog/`,
+  `${BLOG}/blog/sample-article/`,
+  `${BLOG}/blog/older-article/`,
+]) {
+  test(`every text uses only KJ Sans: ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
 
@@ -15,14 +25,34 @@ for (const path of ["/", "/about/", "/talks/", "/404.html"]) {
     const { root } = await client.send("DOM.getDocument");
     const { nodeIds } = await client.send("DOM.querySelectorAll", {
       nodeId: root.nodeId,
-      selector: "h1, .kj-head",
+      // ボタンの中の名前は読み上げだけに使い、画面には出ない
+      selector:
+        "body :is(h1, h2, h3, p, li, a, b, strong, span, small, time, .kj-name):not(button *)",
     });
     expect(nodeIds.length).toBeGreaterThan(0);
 
+    const wrong: string[] = [];
+    let checked = 0;
     for (const nodeId of nodeIds) {
       const { fonts } = await client.send("CSS.getPlatformFontsForNode", { nodeId });
-      expect(fonts.length).toBeGreaterThan(0);
-      expect(fonts.filter((font) => !font.isCustomFont)).toEqual([]);
+      checked += fonts.length;
+      if (fonts.every((font) => font.isCustomFont)) continue;
+      const { outerHTML } = await client.send("DOM.getOuterHTML", { nodeId });
+      wrong.push(outerHTML.slice(0, 200));
     }
+    expect(checked).toBeGreaterThan(0);
+    expect(wrong).toEqual([]);
   });
 }
+
+test("a blog page adds only the characters the shared font lacks", async ({ page }) => {
+  await page.goto(`${BLOG}/blog/sample-article/`);
+  const ranges = await page
+    .locator("head style")
+    .evaluateAll((els) => els.map((el) => el.textContent ?? "").join(""));
+  expect(ranges).toContain("U+9C24");
+  // かなは共通の書体に入っている
+  expect(ranges.match(/font-weight:400[^}]*/)?.[0]).not.toContain("U+304");
+  await page.goto("/");
+  await expect(page.locator("head style", { hasText: "@font-face" })).toHaveCount(0);
+});
