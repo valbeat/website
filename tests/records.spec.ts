@@ -16,6 +16,8 @@ for (const path of ["/", "/talks/"]) {
     const wrong = await links.evaluateAll((els) =>
       els.flatMap((a) => {
         const icon = Array.from(a.querySelectorAll("img")).find((img) => img.checkVisibility());
+        // このサイトの記事には印を付けない
+        if (a.getAttribute("target") !== "_blank") return icon ? [a.textContent] : [];
         // 題名の最初の1字
         const start = document.createRange();
         start.setStart(a.firstChild!, 0);
