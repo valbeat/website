@@ -34,6 +34,13 @@
   --measure: 35rem;
   --measure-tall: 40rem;
   --measure-list: 46rem;
+
+  /*
+   * 横長の画面での、文字の列の幅と左の余白。どのページでも同じ所から始める。
+   * 列は、画面の左端と、横を向いた馬の左端（右から 70svh）の真ん中に置く
+   */
+  --column: min(48vw, var(--measure));
+  --edge: max(var(--space-4), 4vw, (100vw - 70svh - var(--column)) / 2);
 }
 
 @media (max-width: 56.25em) {

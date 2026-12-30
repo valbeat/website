@@ -3,6 +3,7 @@
 // - 動きを減らす設定、WebGL2 か GPU が無い環境では何もしない（静止画のまま）
 // - 馬のデータと描画は大きいので、必要になってから読み込む
 import { CAMERAS, NEAR_GAP, NEAR_REACH } from "./cameras.ts";
+import { SCENE_SCROLL, sceneStarts } from "./scroll.ts";
 import type { Camera, Horse, LightName } from "./engine.ts";
 import type { Vec3 } from "./mesh.ts";
 
@@ -88,13 +89,13 @@ function update() {
 
   const h = innerHeight;
   const y = scrollY;
-  const tops = list.map(({ el }, i) => (i ? el.getBoundingClientRect().top + y : 0));
+  const starts = sceneStarts(list.map(({ el }) => el.getBoundingClientRect().top + y), h);
   let i = 0;
-  while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+  while (i < starts.length - 1 && y >= starts[i + 1]) i++;
   const here = list[i];
   const next = list.at(i + 1);
 
-  let t = next ? clamp01((y - (tops[i + 1] - h * 0.85)) / (h * 0.85)) : 0;
+  let t = next ? clamp01((y - starts[i + 1]) / (h * SCENE_SCROLL) + 1) : 0;
   t = t * t * (3 - 2 * t);
   const from = cameraFor(horse, here);
   const camera = next ? mix(from, cameraFor(horse, next), t) : from;

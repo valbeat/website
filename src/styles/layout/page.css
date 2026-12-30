@@ -1,18 +1,19 @@
-/* 馬を置かないページ。記事とその一覧 */
+/* 馬を置かないページ。記事とその一覧。名前とメニューの位置は、馬のあるページと同じにする */
 .kj-page {
-  padding-block: var(--space-4) var(--space-5);
-  padding-inline: max(var(--space-4), 4vw);
+  padding-block: var(--space-5);
+  padding-inline: var(--edge);
 }
 
-.kj-page > header { max-inline-size: var(--measure-tall); }
+.kj-page > header { max-inline-size: var(--column); }
 .kj-page > main { margin-block-start: var(--space-5); }
 .kj-article { max-inline-size: var(--measure-tall); }
 
-@media (max-width: 56.25em) {
+@media (max-aspect-ratio: 1249/1000) {
   .kj-page {
     padding-block-start: var(--space-3);
     padding-inline: var(--space-3);
   }
 
+  .kj-page > header { max-inline-size: var(--measure-tall); }
   .kj-page > main { margin-block-start: var(--space-4); }
 }

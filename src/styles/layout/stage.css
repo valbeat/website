@@ -2,10 +2,6 @@
 .kj-flow {
   position: relative;
   background: var(--ink);
-
-  /* 横に並べる画面での、文字の列の左の余白と幅 */
-  --edge: max(var(--space-4), 4vw);
-  --column: min(48vw, var(--measure));
 }
 
 .kj-horse {
