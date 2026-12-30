@@ -232,6 +232,21 @@ test.describe("明暗を替える時の動き", () => {
     await expect(page.locator("html")).not.toHaveAttribute("data-theme-to");
   });
 
+  test("動き始める前に押し直しても、最後に押した方になる", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(async () => {
+      for (const theme of ["dark", "light"]) {
+        document.querySelector<HTMLElement>(`.theme-switcher [data-theme-value="${theme}"]`)?.click();
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator('.theme-switcher [data-theme-value="light"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme-to");
+  });
+
   test("見た目が変わらない時は動かない", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/");

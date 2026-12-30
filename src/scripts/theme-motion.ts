@@ -10,6 +10,8 @@ const SLACK = 80;
 type Theme = "light" | "dark" | "system";
 
 let current: ViewTransition | null = null;
+/** 何回目に押したか。前に押した分の apply が、あとから呼ばれても無視するために使う */
+let latest = 0;
 
 const isLight = (theme: string | undefined) =>
   theme === "light" || (theme !== "dark" && lightScheme.matches);
@@ -18,11 +20,13 @@ const isLight = (theme: string | undefined) =>
 export function switchTheme(theme: Theme, from: Element, apply: () => void) {
   const root = document.documentElement;
   const light = isLight(theme);
+  const turn = ++latest;
   if (
     reducedMotion.matches ||
     !("startViewTransition" in document) ||
     light === isLight(root.dataset.theme)
   ) {
+    current?.skipTransition();
     apply();
     return;
   }
@@ -36,7 +40,9 @@ export function switchTheme(theme: Theme, from: Element, apply: () => void) {
   root.style.setProperty("--motion-r", `${Math.ceil(radius)}px`);
   root.dataset.themeTo = light ? "light" : "dark";
 
-  const transition = document.startViewTransition(apply);
+  const transition = document.startViewTransition(() => {
+    if (turn === latest) apply();
+  });
   current = transition;
   // 画面が隠れている時など、動かせなくても apply は呼ばれる
   transition.ready.catch(() => {});
