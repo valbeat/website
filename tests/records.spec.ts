@@ -15,9 +15,10 @@ for (const path of ["/", "/talks/"]) {
     const wrong = await links.evaluateAll((els) =>
       els.flatMap((a) => {
         const icon = Array.from(a.querySelectorAll("img")).find((img) => img.checkVisibility());
-        const text = document.createRange();
-        text.selectNodeContents(a.firstChild!);
-        const last = Array.from(text.getClientRects()).at(-1)!;
+        // 題名の最後の1字
+        const end = document.createRange();
+        end.selectNodeContents(a.querySelector("span")!.firstChild!);
+        const last = end.getBoundingClientRect();
         const box = icon?.getBoundingClientRect();
         const beside =
           box &&
