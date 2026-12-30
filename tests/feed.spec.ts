@@ -93,11 +93,16 @@ test("src/content/posts の記事が、全部ページになり、一覧と Atom
   expect(listed.toSorted()).toEqual(names.toSorted());
 
   const xml = await (await request.get("/posts/atom.xml")).text();
-  const ids = xml
-    .split("<entry>")
-    .slice(1)
-    .map((entry) => entry.match(/<id>https:\/\/kajitack\.com([^<]+)<\/id>/)?.[1] ?? "id が無い");
-  expect(ids.toSorted()).toEqual(names.toSorted());
+  const entries = xml.split("<entry>").slice(1);
+  const links = entries.map(
+    (entry) => entry.match(/<link [^>]*href="https:\/\/kajitack\.com([^"]+)"/)?.[1] ?? "link が無い",
+  );
+  expect(links.toSorted()).toEqual(names.toSorted());
+  // id は、住所を変える前の形のまま
+  const ids = entries.map(
+    (entry) => entry.match(/<id>https:\/\/kajitack\.com([^<]+)<\/id>/)?.[1] ?? "id が無い",
+  );
+  expect(ids.toSorted()).toEqual(names.map((path) => path.replace("/posts/", "/blog/")).toSorted());
 });
 
 test("年ごとの記録に、記事が日付の順で混ざる", async ({ page }) => {
