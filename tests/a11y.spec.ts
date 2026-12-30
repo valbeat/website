@@ -4,7 +4,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 
 const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-const paths = ["/", "/about/", "/talks/", "/en/", "/404.html"];
+const paths = ["/", "/about/", "/talks/", "/404.html"];
 
 test.describe("自動の検査では見つからない決まり", () => {
   test.use({ locale: "ja-JP", contextOptions: { reducedMotion: "reduce" } });

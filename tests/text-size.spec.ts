@@ -5,7 +5,7 @@ const SCALE = 24 / 16;
 
 test.use({ locale: "ja-JP", contextOptions: { reducedMotion: "reduce" } });
 
-for (const path of ["/", "/about/", "/talks/", "/en/", "/404.html"]) {
+for (const path of ["/", "/about/", "/talks/", "/404.html"]) {
   test(`文字が大きくなり、横にはみ出さない: ${path}`, async ({ page }, testInfo) => {
     const sizes = () =>
       page.locator("main :is(h1, h2, p, a, small, time)").evaluateAll((els) =>

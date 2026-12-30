@@ -12,32 +12,14 @@ const [latest, ...older] = years;
 ---
 
 <SiteLayout
-  lang="ja"
   title="Takuma Kajikawa"
   description="Takuma Kajikawa（梶川琢馬）の個人サイト。ソフトウェアエンジニア。株式会社 TechBowl の VP of Technology として TechTrain の開発を担当し、同サービスのメンターも務める。"
   view="near"
 >
   <Fragment slot="head">
     <SiteMeta
-      lang="ja"
       ogDescription="ソフトウェアエンジニア。TechBowl の VP of Technology として TechTrain の開発を担当し、メンターも務める。"
     />
-
-    <script is:inline>
-      // 初回訪問の言語自動判定はルート（日本語）ページでのみ行う。
-      // 言語未選択かつブラウザが英語優先なら /en/ へ。replace() で履歴を汚さず、
-      // /en/ 側は判定しないためループしない。
-      (function () {
-        try {
-          if (
-            !localStorage.getItem("lang") &&
-            (navigator.language || "").toLowerCase().indexOf("en") === 0
-          ) {
-            location.replace("/en/" + location.search + location.hash);
-          }
-        } catch (e) {}
-      })();
-    </script>
   </Fragment>
 
   <header class="kj-top" data-horse-view="near" data-horse-light="studio">

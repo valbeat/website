@@ -1,0 +1,5 @@
+# Cloudflare Workers static assets の転送。このファイル自体は配信されない。
+# https://developers.cloudflare.com/workers/static-assets/redirects/
+/en / 301
+/en/ / 301
+/en/index.html / 301
