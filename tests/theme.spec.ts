@@ -165,3 +165,105 @@ test.describe("明暗と色", () => {
     });
   }
 });
+
+/** ボタンを押し、動きの途中で止める。動いた疑似要素の名前を返す */
+const pressAndHold = (page: Page, value: string) =>
+  page.evaluate(async (theme) => {
+    const moving = () =>
+      document.getAnimations().filter((animation) => {
+        const { effect } = animation;
+        return effect instanceof KeyframeEffect && /^::view-transition-(old|new)/.test(effect.pseudoElement ?? "");
+      });
+    document.querySelector<HTMLElement>(`.theme-switcher [data-theme-value="${theme}"]`)?.click();
+    const limit = performance.now() + 5000;
+    while (!moving().length && performance.now() < limit) await new Promise(requestAnimationFrame);
+    return moving().map((animation) => {
+      animation.pause();
+      animation.currentTime = 300;
+      return (animation.effect as KeyframeEffect).pseudoElement;
+    });
+  }, value);
+
+const release = (page: Page) =>
+  page.evaluate(() => document.getAnimations().forEach((animation) => animation.play()));
+
+test.describe("明暗を替える時の動き", () => {
+  for (const { from, to, moves } of [
+    { from: "dark", to: "light", moves: "::view-transition-new(root)" },
+    { from: "light", to: "dark", moves: "::view-transition-old(root)" },
+  ] as const) {
+    test(`${to} にする時は、明るい方だけが動く`, async ({ page }, testInfo) => {
+      await page.emulateMedia({ colorScheme: from });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+
+      expect(await pressAndHold(page, to)).toEqual([moves]);
+      await expect(page.locator("html")).toHaveAttribute("data-theme-to", to);
+      await page.screenshot({ path: `current-screenshots/theme-to-${to}-${testInfo.project.name}.png` });
+
+      await release(page);
+      await expect(page.locator("html")).not.toHaveAttribute("data-theme-to");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", to);
+      await expect(page.locator("html")).not.toHaveAttribute("style", /motion/);
+    });
+  }
+
+  test("画面は1枚で動き、馬だけが別に残らない", async ({ page }) => {
+    await page.goto("/");
+    expect(
+      await page.locator("body *").evaluateAll((elements) =>
+        elements.filter((element) => getComputedStyle(element).viewTransitionName !== "none").length,
+      ),
+    ).toBe(0);
+  });
+
+  test("動いている間に押し直すと、最後に押した方になる", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const centers = [];
+    for (const value of ["dark", "light"]) {
+      const box = await page.locator(`.theme-switcher [data-theme-value="${value}"]`).boundingBox();
+      centers.push({ x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 });
+    }
+    expect(await pressAndHold(page, "dark")).toHaveLength(1);
+    await page.mouse.click(centers[1].x, centers[1].y);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme-to");
+  });
+
+  test("見た目が変わらない時は動かない", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    const after = await page.evaluate(() => {
+      document.querySelector<HTMLElement>('.theme-switcher [data-theme-value="dark"]')?.click();
+      return { ...document.documentElement.dataset };
+    });
+    expect(after).toMatchObject({ theme: "dark" });
+    expect(after).not.toHaveProperty("themeTo");
+  });
+
+  for (const [name, prepare] of [
+    ["動きを減らす設定", (page: Page) => page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" })],
+    [
+      "対応していないブラウザ",
+      async (page: Page) => {
+        await page.emulateMedia({ colorScheme: "light" });
+        await page.addInitScript(() => {
+          Reflect.deleteProperty(Document.prototype, "startViewTransition");
+        });
+      },
+    ],
+  ] as const) {
+    test(`${name}では、一瞬で替わる`, async ({ page }) => {
+      await prepare(page);
+      await page.goto("/");
+      const after = await page.evaluate(() => {
+        document.querySelector<HTMLElement>('.theme-switcher [data-theme-value="dark"]')?.click();
+        return { ...document.documentElement.dataset };
+      });
+      expect(after).toMatchObject({ theme: "dark" });
+      expect(after).not.toHaveProperty("themeTo");
+    });
+  }
+});

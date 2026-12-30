@@ -45,10 +45,10 @@
 .kj-horse picture.kj-on-dark img { display: var(--on-dark); }
 .kj-horse picture.kj-on-light img { display: var(--on-light); }
 
-/* 馬は、動きを自分で持つ。ブラウザの既定の切り替えは使わない */
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) { animation: none !important; }
+/* 馬は、動きを自分で持つ。ページを移る時は、ブラウザの既定の切り替えを使わない */
+html:not([data-theme-to])::view-transition-group(*),
+html:not([data-theme-to])::view-transition-old(*),
+html:not([data-theme-to])::view-transition-new(*) { animation: none !important; }
 
 @media (max-aspect-ratio: 1249/1000) {
   .kj-horse {
