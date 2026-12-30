@@ -1,3 +1,4 @@
+import { getPosts, isoDay } from "./blog";
 import { parseNoteRss } from "./note-rss";
 import records from "./timeline.json";
 
@@ -7,6 +8,8 @@ export interface TimelineEntry {
   title: string;
   url: string;
   place: string;
+  /** このサイトの中のページ */
+  own?: true;
 }
 
 const places: Record<string, string> = {
@@ -45,8 +48,8 @@ async function noteArticles() {
   }
 }
 
-/** 年ごとの記録。登壇と Zenn は timeline.json に手で足す。公開済みの物だけを入れる */
-const entries: TimelineEntry[] = [
+/** ほかのサイトに置いた物。登壇と Zenn は timeline.json に手で足す。公開済みの物だけを入れる */
+const outside: TimelineEntry[] = [
   ...records.filter((record) => !isNote(record)),
   ...(await noteArticles()),
 ]
@@ -60,7 +63,17 @@ function byYear(list: TimelineEntry[]) {
   }));
 }
 
-export const years = byYear(entries);
+/** 年ごとの記録。ブログの記事も混ぜる */
+export async function getYears() {
+  const posts = (await getPosts()).map(({ id, data }) => ({
+    date: isoDay(data.date),
+    title: data.title,
+    url: `/blog/${id}/`,
+    place: "Blog",
+    own: true as const,
+  }));
+  return byYear([...outside, ...posts].toSorted((a, b) => b.date.localeCompare(a.date)));
+}
 
 /** 登壇だけの一覧。Speaker Deck に置いたスライドを登壇として数える */
-export const talkYears = byYear(entries.filter(({ place }) => place === "Speaker Deck"));
+export const talkYears = byYear(outside.filter(({ place }) => place === "Speaker Deck"));

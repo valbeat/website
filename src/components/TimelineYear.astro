@@ -16,11 +16,11 @@ const { year, entries } = Astro.props;
   <h2>{year}年</h2>
   <ol role="list">
     {
-      entries.map(({ date, title, url, place }) => (
+      entries.map(({ date, title, url, place, own }) => (
         <li>
           <time datetime={date}>{date.slice(5).replace("-", "/")}</time>
           <div>
-            <a href={url} {...newTab}>{title} <span><Favicon href={url} />{place}</span></a>
+            <a href={url} {...(own ? {} : newTab)}>{title} <span>{!own && <Favicon href={url} />}{place}</span></a>
           </div>
         </li>
       ))
