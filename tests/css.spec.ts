@@ -10,7 +10,9 @@ test("全部の指定が、どれかの層に入っている", async ({ page }) 
       loose: linked
         .flatMap((sheet) => [...sheet.cssRules])
         .filter((rule) => !(rule instanceof CSSLayerBlockRule || rule instanceof CSSLayerStatementRule))
-        .map((rule) => rule.cssText),
+        .map((rule) => rule.cssText)
+        // Astro の ClientRouter が自分で足す指定は数えない
+        .filter((text) => !text.includes("astro")),
     };
   });
   expect(sheets).toBeGreaterThan(0);
