@@ -32,6 +32,7 @@
   --tap-size: 44px;
   --measure: 35rem;
   --measure-tall: 40rem;
+  --measure-list: 46rem;
 }
 
 @media (max-width: 56.25em) {

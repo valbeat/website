@@ -2,24 +2,22 @@
 // 全ページ共通の HTML シェル。head の必須 meta・favicon・スタイル・
 // FOUC 防止スクリプトをまとめる。ページ固有の meta（OGP /
 // canonical / JSON-LD）は `head` 名前付きスロットで渡す。
+import "../styles/site.css";
+
 interface Props {
   lang: string;
   title: string;
   description: string;
   /** 404 など検索対象外にするページで true */
   noindex?: boolean;
-  /** 新しい見た目のページで true。/style.css を読まず、地の色を tokens の --ink に合わせる */
-  redesigned?: boolean;
   /** 静止画の馬の角度。CSS がこの値を見て1枚だけ出す */
   horseView?: string;
 }
 
-const { lang, title, description, noindex = false, redesigned = false, horseView } = Astro.props;
+const { lang, title, description, noindex = false, horseView } = Astro.props;
 
-// ブラウザの枠の色。スクリプトは meta の data-light / data-dark を見る
-const chrome = redesigned
-  ? { light: "#f2f0ea", dark: "#0a0a0b" }
-  : { light: "#fdfdfd", dark: "#141414" };
+// ブラウザの枠の色。tokens の --ink に合わせる。スクリプトは meta の data-light / data-dark を見る
+const chrome = { light: "#f2f0ea", dark: "#0a0a0b" };
 ---
 
 <!doctype html>
@@ -35,7 +33,6 @@ const chrome = redesigned
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {!redesigned && <link rel="stylesheet" href="/style.css" />}
 
     <slot name="head" />
 
@@ -63,5 +60,6 @@ const chrome = redesigned
   </head>
   <body>
     <slot />
+    <p id="new-tab" hidden>新しいタブで開きます</p>
   </body>
 </html>

@@ -8,6 +8,7 @@
     "**/*.yaml",
     "**/*.yml",
     "dist",
+    "dist-sample",
     "public",
     "tokens"
   ]

@@ -9,7 +9,7 @@
     "tools/**/*",
     ".github/scripts/*"
   ],
-  "exclude": ["dist"],
+  "exclude": ["dist", "dist-sample"],
   "compilerOptions": {
     "types": ["node"],
     "erasableSyntaxOnly": true,

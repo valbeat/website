@@ -3,5 +3,5 @@
   "categories": {
     "correctness": "error"
   },
-  "ignorePatterns": ["dist", "tokens/build", "playwright-report", "test-results"]
+  "ignorePatterns": ["dist", "dist-sample", "tokens/build", "playwright-report", "test-results"]
 }

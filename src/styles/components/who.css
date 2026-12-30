@@ -6,7 +6,7 @@
 
 .kj-who > :not(.theme-switcher) { grid-column: 1 / -1; }
 
-.kj-who h1 {
+.kj-who :is(h1, .kj-name) {
   grid-row: 1;
   font: 500 var(--text-size)/1.9 var(--font-sans);
 }

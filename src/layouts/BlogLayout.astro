@@ -1,0 +1,32 @@
+---
+// ブログの一覧と記事の土台。馬は置かず、文字だけにする。
+import BaseLayout from "./BaseLayout.astro";
+import SiteMenu from "../components/SiteMenu.astro";
+import ThemeSwitcher from "../components/ThemeSwitcher.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** 一覧のページで true */
+  index?: boolean;
+}
+
+const { index = false, ...base } = Astro.props;
+---
+
+<BaseLayout {...base} lang="ja">
+  <slot name="head" slot="head" />
+  <div class="kj-page">
+    <header>
+      <div class="kj-who">
+        <div class="kj-name"><a href="/">梶川 琢馬</a></div>
+        <p>Takuma Kajikawa</p>
+        <ThemeSwitcher label="テーマ" />
+      </div>
+      <SiteMenu current={index ? "/blog/" : undefined} />
+    </header>
+    <main>
+      <slot />
+    </main>
+  </div>
+</BaseLayout>
