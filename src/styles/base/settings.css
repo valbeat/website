@@ -1,7 +1,8 @@
 /* 書体と、全体でそろえる長さ。文字の大きさは rem、押せる広さと絵は px で書く */
 
 /*
- * KJ Sans は、IBM Plex Sans JP から今のページに出る文字だけを抜いた物。
+ * KJ Sans は、IBM Plex Sans JP から、ページに出る文字だけを抜いた物。
+ * ビルドの最後に src/integrations/fonts.ts が作る。ブログのページには、そこで足りない字の分が加わる。
  * 「Plex」は保護された名前なので外してある（使用条件は public/fonts/OFL-IBMPlexSansJP.txt）。
  */
 /* 書体に名前を付ける所なので、ここだけは変数を使えない */
