@@ -66,6 +66,23 @@ for (const theme of themes) {
       });
     });
 
+    for (const [name, path] of [
+      ["top", "/"],
+      ["about", "/about/"],
+    ]) {
+      test(`${name} page on a wide screen`, async ({ page }, testInfo) => {
+        test.skip(testInfo.project.name !== "desktop", "幅の広い画面だけで確かめる");
+        await page.setViewportSize({ width: 1920, height: 1080 });
+        await page.goto(path);
+        await page.waitForLoadState("networkidle");
+        await page.evaluate(() => document.fonts.ready);
+
+        const baseName = `${name}-wide-${theme.name}`;
+        await page.screenshot({ path: `current-screenshots/${baseName}.png` });
+        await expect(page).toHaveScreenshot(`${baseName}.png`);
+      });
+    }
+
     test("404 page", async ({ page }, testInfo) => {
       await page.goto("/404.html");
       await page.waitForLoadState("networkidle");

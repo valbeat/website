@@ -20,6 +20,8 @@ const views = live
   : [{ view: "broken", dark: "", light: "-light" }];
 
 // 馬の枠の縦横比に近い画像を選ぶ。細い画面は縦長、タブレットは4:3、それ以外は横長
+// 横に広い画面の near だけは、枠に合わせず、空いた幅に合わせて大きさを変える（stage.css）
+const wide = { shape: "-wide", media: "(min-aspect-ratio: 3/2)" };
 const shapes = [
   { shape: "-phone", media: "(max-aspect-ratio: 8/13)" },
   { shape: "-tablet", media: "(max-aspect-ratio: 4/5)" },
@@ -39,7 +41,7 @@ const shapes = [
         { theme: "light", suffix: light },
       ].map(({ theme, suffix }) => (
         <picture class={`kj-on-${theme}`} data-view={view}>
-          {shapes.map(({ shape, media }) => (
+          {(view === "near" ? [wide, ...shapes] : shapes).map(({ shape, media }) => (
             <source media={media} srcset={`${dir}/${view}${shape}${suffix}.webp`} />
           ))}
           <img src={`${dir}/${view}${suffix}.webp`} alt="" loading="lazy" decoding="async" />
