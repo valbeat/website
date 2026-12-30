@@ -226,6 +226,17 @@ test.describe("reduced motion", () => {
       page.locator('[data-horse-stage] picture[data-view="near"].kj-on-dark img'),
     ).toBeHidden();
   });
+
+  test("the still image follows the theme", async ({ page }) => {
+    await page.goto("/");
+    const still = (theme: string) =>
+      page.locator(`[data-horse-stage] picture[data-view="near"].kj-on-${theme} img`);
+    for (const [theme, other] of [["light", "dark"], ["dark", "light"]]) {
+      await page.locator(`.theme-switcher [data-theme-value="${theme}"]`).click();
+      await expect(still(theme)).toBeVisible();
+      await expect(still(other)).toBeHidden();
+    }
+  });
 });
 
 // 決めた大きさで、横にはみ出さず、名前とリンクがスクロールなしで見えること
