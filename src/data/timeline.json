@@ -1,18 +1,8 @@
 [
   {
-    "date": "2026-12-17",
-    "title": "続かなかった社内読書会をリブートした",
-    "url": "https://speakerdeck.com/kajitack/how-we-revived-our-company-book-club"
-  },
-  {
     "date": "2026-12-15",
     "title": "招待制コミュニティ",
     "url": "https://note.com/kajitack/n/ne63ad75257ed"
-  },
-  {
-    "date": "2026-11-14",
-    "title": "疎結合とは何か？ソフトウェア設計における結合バランスについて考える",
-    "url": "https://speakerdeck.com/kajitack/phpconniigata2026-coupling-balance"
   },
   {
     "date": "2026-10-01",
@@ -20,49 +10,9 @@
     "url": "https://zenn.dev/kajitack/articles/frontend-phpcon-hokkaido-2026-adt"
   },
   {
-    "date": "2026-08-27",
-    "title": "PHPプロジェクトの結合バランスを可視化する",
-    "url": "https://speakerdeck.com/kajitack/coupling-metor"
-  },
-  {
-    "date": "2026-07-31",
-    "title": "TypeScript × React コンポーネント設計",
-    "url": "https://speakerdeck.com/kajitack/typescript-react-component-resusability"
-  },
-  {
-    "date": "2026-07-11",
-    "title": "なぜ関数型プログラミングで「型」と「証明」が語られるのか",
-    "url": "https://speakerdeck.com/kajitack/fpmatsuri-functional-programming-types-proofs-connection"
-  },
-  {
-    "date": "2026-06-25",
-    "title": "なぜ型を書くのか？ TSKaigi2026で改めて考える",
-    "url": "https://speakerdeck.com/kajitack/tskaigimeetup-why-write-types"
-  },
-  {
-    "date": "2026-06-05",
-    "title": "代数的データ型って何が嬉しいの？",
-    "url": "https://speakerdeck.com/kajitack/why-algebraic-data-type"
-  },
-  {
-    "date": "2026-05-18",
-    "title": "要はバランスからの卒業",
-    "url": "https://speakerdeck.com/kajitack/beyond-its-all-about-balance"
-  },
-  {
-    "date": "2026-04-24",
-    "title": "ソフトウェア設計の結合バランス",
-    "url": "https://speakerdeck.com/kajitack/balancing-coupling-in-software-design-review"
-  },
-  {
     "date": "2026-04-23",
     "title": "PHPカンファレンス小田原 2026 登壇レポート: ドメインイベントでビジネスロジックを解きほぐす",
     "url": "https://zenn.dev/kajitack/articles/phpcon-odawara-2026-domain-event"
-  },
-  {
-    "date": "2026-04-10",
-    "title": "ドメインイベントでビジネスロジックを解きほぐす",
-    "url": "https://speakerdeck.com/kajitack/decoupling-business-logic-using-domain-events"
   },
   {
     "date": "2026-03-31",
@@ -70,44 +20,9 @@
     "url": "https://zenn.dev/kajitack/articles/phperkaigi2026-messaging-temporal-coupling"
   },
   {
-    "date": "2026-03-26",
-    "title": "実践ハーネスエンジニアリング",
-    "url": "https://speakerdeck.com/kajitack/implementing-herness-engineering"
-  },
-  {
-    "date": "2026-03-22",
-    "title": "メッセージングを利用して時間的結合を分離しよう",
-    "url": "https://speakerdeck.com/kajitack/messaging-temporal-coupling"
-  },
-  {
-    "date": "2026-03-12",
-    "title": "TechTrain開発 x AI",
-    "url": "https://speakerdeck.com/kajitack/circlet2026-techtrain-develop-with-ai"
-  },
-  {
-    "date": "2026-03-10",
-    "title": "コードレビューをしない選択",
-    "url": "https://speakerdeck.com/kajitack/no-code-review"
-  },
-  {
-    "date": "2026-02-15",
-    "title": "あなたはユーザーではない",
-    "url": "https://speakerdeck.com/kajitack/you-are-not-user-pdenight"
-  },
-  {
-    "date": "2026-01-23",
-    "title": "生成AI時代の学び方",
-    "url": "https://speakerdeck.com/kajitack/learn-with-ai-dai3-lt"
-  },
-  {
     "date": "2026-01-13",
     "title": "BuriKaigi2026登壇レポート: 例外処理とResult型、どう使い分ける？",
     "url": "https://zenn.dev/kajitack/articles/burikaigi2026-exception-or-result-type"
-  },
-  {
-    "date": "2026-01-10",
-    "title": "例外処理とどう使い分ける？Result型を使ったエラー設計",
-    "url": "https://speakerdeck.com/kajitack/exception-or-result-type"
   },
   {
     "date": "2025-11-09",
@@ -115,24 +30,9 @@
     "url": "https://zenn.dev/kajitack/articles/phpcon-fukuoka2025-exception-handling"
   },
   {
-    "date": "2025-11-08",
-    "title": "例外処理を理解して、設計段階からエラーを見つけやすく、起こりにくく",
-    "url": "https://speakerdeck.com/kajitack/understanding-exceptions-in-php"
-  },
-  {
-    "date": "2025-08-21",
-    "title": "フロントエンドのmonorepo化と責務分離のリアーキテクト",
-    "url": "https://speakerdeck.com/kajitack/monorepo-refactoring"
-  },
-  {
     "date": "2025-07-22",
     "title": "PHPカンファレンス関西 2025に登壇レポート: 『ドメインイベントでビジネスロジックを解きほぐす』",
     "url": "https://zenn.dev/kajitack/articles/phpkansai2025-domain-event"
-  },
-  {
-    "date": "2025-07-18",
-    "title": "副作用と戦う PHP リファクタリング ─ ドメインイベントでビジネスロジックを解きほぐす",
-    "url": "https://speakerdeck.com/kajitack/phpkansai2025-domain-event"
   },
   {
     "date": "2025-07-11",
@@ -140,24 +40,9 @@
     "url": "https://zenn.dev/kajitack/articles/phpcon2025-result-type-in-php"
   },
   {
-    "date": "2025-06-28",
-    "title": "Result型で“失敗”を型にするPHPコードの書き方",
-    "url": "https://speakerdeck.com/kajitack/result-type-in-php"
-  },
-  {
-    "date": "2025-06-18",
-    "title": "エラーって何種類あるの？",
-    "url": "https://speakerdeck.com/kajitack/types-of-errors"
-  },
-  {
     "date": "2025-06-06",
     "title": "PHPカンファレンス新潟2025登壇レポート：PHPでResult型の考え方を取り入れてみよう",
     "url": "https://zenn.dev/kajitack/articles/phpcon-niigata-2025-result-type"
-  },
-  {
-    "date": "2025-05-31",
-    "title": "try-catchを使わないエラーハンドリング！？ PHPでResult型の考え方を取り入れてみよう",
-    "url": "https://speakerdeck.com/kajitack/error-handling-without-try-catch-introducing-the-result-type-concept-in-php"
   },
   {
     "date": "2025-05-19",
@@ -170,58 +55,13 @@
     "url": "https://zenn.dev/kajitack/articles/phperkaigi2025-domain-event-refactoring"
   },
   {
-    "date": "2025-03-21",
-    "title": "ドメインイベントを活用したPHPコードのリファクタリング",
-    "url": "https://speakerdeck.com/kajitack/domeinibentowohuo-yong-sitaphpkodonorihuakutaringu"
-  },
-  {
     "date": "2025-02-07",
     "title": "BuriKaigi 2025に登壇させていただきました: 『例外処理を理解して、設計段階からエラーを「見つけやすく」「起こりにくく」する』",
     "url": "https://zenn.dev/kajitack/articles/c3849fe33a900b"
   },
   {
-    "date": "2025-02-01",
-    "title": "例外処理を理解して、設計段階からエラーを「見つけやすく」「起こりにくく」する",
-    "url": "https://speakerdeck.com/kajitack/li-wai-chu-li-woli-jie-site-she-ji-duan-jie-karaerawo-jian-tukeyasuku-qi-korinikuku-suru"
-  },
-  {
-    "date": "2025-01-22",
-    "title": "デザインシステムを始めるために取り組んだこと - TechTrain x ゆめみ ここを意識してほしい！リファクタリング勉強会",
-    "url": "https://speakerdeck.com/kajitack/dezainsisutemuwoshi-merutameniqu-rizu-ndakoto-techtrain-x-yumemi-kokowoyi-shi-sitehosii-rihuakutaringumian-qiang-hui"
-  },
-  {
     "date": "2024-12-27",
     "title": "PHP Conference Japan 2024 に登壇させていただきました: 『責務を分離するための例外設計』",
     "url": "https://zenn.dev/kajitack/articles/cb977bd7d773d7"
-  },
-  {
-    "date": "2024-12-21",
-    "title": "責務を分離するための例外設計 - PHPカンファレンス 2024",
-    "url": "https://speakerdeck.com/kajitack/ze-wu-wofen-li-surutamenoli-wai-she-ji-phpkanhuarensu-2024"
-  },
-  {
-    "date": "2024-12-04",
-    "title": "Figmaで進化するデザイナーとエンジニアの連携 FoF Tokyo 2024",
-    "url": "https://speakerdeck.com/kajitack/fof-tokyo-figmadejin-hua-suru-dezainato-enzinianolian-xi"
-  },
-  {
-    "date": "2024-03-08",
-    "title": "コードの責務を例外で表現しよう PHPerKaigi2024",
-    "url": "https://speakerdeck.com/kajitack/li-wai-deze-wu-wobiao-xian-siyou-phperkaigi2024"
-  },
-  {
-    "date": "2018-10-29",
-    "title": "スマホゲームサーバーのしくみをしってみよう",
-    "url": "https://speakerdeck.com/kajitack/sumahokemusahafalsesikumiwositutemiyou"
-  },
-  {
-    "date": "2018-08-01",
-    "title": "オンラインゲームの仕組みをしってみよう",
-    "url": "https://speakerdeck.com/kajitack/onraingemufalseshi-zu-miwositutemiyou"
-  },
-  {
-    "date": "2018-06-12",
-    "title": "DBテーブル設計入門",
-    "url": "https://speakerdeck.com/kajitack/dbteburushe-ji-ru-men"
   }
 ]

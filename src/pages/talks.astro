@@ -3,7 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteMeta from "../components/SiteMeta.astro";
 import SiteLinks from "../components/SiteLinks.astro";
 import SiteMenu from "../components/SiteMenu.astro";
-import TimelineYear from "../components/TimelineYear.astro";
+import TalkYear from "../components/TalkYear.astro";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 import { talkYears } from "../data/timeline";
 ---
@@ -25,7 +25,7 @@ import { talkYears } from "../data/timeline";
       </div>
       <SiteMenu current="/talks/" />
       <SiteLinks />
-      {talkYears.map((year) => <TimelineYear {...year} />)}
+      {talkYears.map((year) => <TalkYear {...year} />)}
     </div>
   </article>
 </SiteLayout>

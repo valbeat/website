@@ -7,7 +7,7 @@ for (const path of ["/", "/talks/"]) {
   test(`置き場所は印だけで見せ、名前は読み上げに残す: ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
-    const links = page.locator(".kj-log a");
+    const links = page.locator(".kj-title");
     expect(await links.count()).toBeGreaterThan(0);
     await expect(links.filter({ hasText: "Speaker Deck" })).toHaveCount(0);
     await expect(page.locator(".kj-log").getByRole("link", { name: / Speaker Deck/ }).first()).toBeVisible();

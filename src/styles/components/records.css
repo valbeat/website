@@ -32,6 +32,7 @@
 
 .kj-log time,
 .kj-when,
+.kj-log small,
 .kj-facts small {
   color: var(--muted);
   font-size: 0.875rem;
@@ -41,18 +42,23 @@
 .kj-log time,
 .kj-log span { white-space: nowrap; }
 
+.kj-log small,
 .kj-facts small {
   display: block;
   line-height: 1.6;
 }
 
-.kj-log a {
+.kj-log small a { padding-block: 2px; }
+
+.kj-log small a + a { margin-inline-start: var(--space-2); }
+
+.kj-title {
   padding-block: 6px;
   text-decoration: none;
 }
 
-.kj-log a:hover,
-.kj-log a:focus-visible { text-decoration: underline 1px; }
+.kj-title:hover,
+.kj-title:focus-visible { text-decoration: underline 1px; }
 
 /* 同じ印が続くので普段は薄くし、選んだ行だけ元の濃さに戻す */
 .kj-log .kj-fav {
@@ -60,8 +66,8 @@
   opacity: var(--fav-rest);
 }
 
-.kj-log a:hover .kj-fav,
-.kj-log a:focus-visible .kj-fav { opacity: 1; }
+.kj-title:hover .kj-fav,
+.kj-title:focus-visible .kj-fav { opacity: 1; }
 
 @media (max-width: 56.25em) {
   .kj-facts li { grid-template-columns: 5.6rem minmax(0, 1fr); }

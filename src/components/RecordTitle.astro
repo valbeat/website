@@ -1,0 +1,21 @@
+---
+// 記録の題名のリンク。外のサイトなら、行き先の印を添える。
+import Favicon from "./Favicon.astro";
+import { newTab } from "../data/new-tab";
+
+interface Props {
+  title: string;
+  url: string;
+  place: string;
+  own?: boolean;
+}
+
+const { title, url, place, own } = Astro.props;
+
+// 題名を、最後の1字とその前に分ける。最後の字と印を一緒に折り返すため
+const chars = Array.from(title);
+const head = chars.slice(0, -1).join("");
+const end = chars.at(-1) ?? "";
+---
+
+<a class="kj-title" href={url} {...(own ? {} : newTab)}>{head}<span>{end}{!own && <>{" "}<Favicon href={url} name={place} /></>}</span></a>
