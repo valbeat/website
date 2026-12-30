@@ -15,7 +15,10 @@ const { index = false, ...base } = Astro.props;
 ---
 
 <BaseLayout {...base} lang="ja">
-  <slot name="head" slot="head" />
+  <Fragment slot="head">
+    <slot name="head" />
+    <link rel="alternate" type="application/atom+xml" title="梶川 琢馬のブログ" href="/blog/atom.xml" />
+  </Fragment>
   <div class="kj-page">
     <header>
       <div class="kj-who">

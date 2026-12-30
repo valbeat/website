@@ -1,0 +1,100 @@
+// サイトマップ、Atom、年ごとの記録に、公開しているページと記事がそろうかの確認。
+import { readdirSync, readFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+
+test.skip(({ isMobile }) => isMobile, "画面の広さで変わらないので1回でよい");
+
+const BLOG = "http://localhost:8001";
+
+/** 組み立てたページのうち、検索に出す物の canonical */
+function canonicals(dist: string): string[] {
+  return readdirSync(dist, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".html"))
+    .map((file) => readFileSync(`${dist}/${file}`, "utf8"))
+    .filter((html) => !html.includes('<meta name="robots" content="noindex"'))
+    .map((html) => html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "canonical が無い");
+}
+
+for (const [dist, base] of [
+  ["dist", ""],
+  ["dist-sample", BLOG],
+]) {
+  test(`サイトマップに全部のページがある: ${dist}`, async ({ request }) => {
+    const xml = await (await request.get(`${base}/sitemap.xml`)).text();
+    const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), ([, loc]) => loc);
+    expect(locs.toSorted()).toEqual(canonicals(dist).toSorted());
+  });
+}
+
+test("サイトマップの直した日は、記事に書いた日と同じ", async ({ request }) => {
+  const xml = await (await request.get(`${BLOG}/sitemap.xml`)).text();
+  expect(xml).toContain("sample-article/</loc><lastmod>2026-02-10</lastmod>");
+  expect(xml).toContain("older-article/</loc><lastmod>2025-05-28</lastmod>");
+  expect(xml).toContain("/about/</loc></url>");
+});
+
+test("Atom に、RFC 4287 で必ず要る物がそろう", async ({ page }) => {
+  await page.goto(`${BLOG}/blog/`);
+  const href = await page.locator('link[type="application/atom+xml"]').getAttribute("href");
+  const feed = await page.evaluate(async (url) => {
+    const xml = await (await fetch(url)).text();
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    const read = (parent: Element) =>
+      Object.fromEntries(
+        [...parent.children]
+          .filter((el) => !["entry", "link", "author"].includes(el.localName))
+          .map((el) => [el.localName, el.textContent]),
+      );
+    return {
+      broken: doc.querySelector("parsererror")?.textContent ?? null,
+      namespace: doc.documentElement.namespaceURI,
+      self: doc.querySelector('feed > link[rel="self"]')?.getAttribute("href"),
+      author: doc.querySelector("feed > author > name")?.textContent,
+      top: read(doc.documentElement),
+      entries: [...doc.querySelectorAll("entry")].map((entry) => ({
+        ...read(entry),
+        link: entry.querySelector('link[rel="alternate"]')?.getAttribute("href"),
+      })),
+    };
+  }, href!);
+
+  const blog = "https://kajitack.com/blog/";
+  expect(feed).toMatchObject({
+    broken: null,
+    namespace: "http://www.w3.org/2005/Atom",
+    self: `${blog}atom.xml`,
+    author: "梶川 琢馬",
+    top: { id: blog, updated: "2026-02-10T00:00:00+09:00" },
+    entries: [
+      {
+        id: `${blog}sample-article/`,
+        link: `${blog}sample-article/`,
+        published: "2026-01-03T00:00:00+09:00",
+        updated: "2026-02-10T00:00:00+09:00",
+      },
+      { id: `${blog}older-article/`, title: "前の年の見本の記事 A & B" },
+    ],
+  });
+});
+
+test("記事が無い間は、Atom もブログのページも作らない", async ({ request }) => {
+  expect((await request.get("/blog/atom.xml")).status()).toBe(404);
+  expect((await request.get("/blog/")).status()).toBe(404);
+});
+
+test("年ごとの記録に、ブログの記事が日付の順で混ざる", async ({ page }) => {
+  await page.goto(`${BLOG}/`);
+  const row = page.locator(".kj-log li", { hasText: "見本の記事 長い題名" });
+  await expect(row.locator("time")).toHaveText("01/03");
+  await expect(row.locator("a span")).toHaveText("Blog");
+  await expect(row.locator("a")).toHaveAttribute("href", "/blog/sample-article/");
+  await expect(row.locator("a")).not.toHaveAttribute("target");
+  await expect(row.locator("img")).toHaveCount(0);
+  const dates = await page
+    .locator(".kj-log time")
+    .evaluateAll((els) => els.map((el) => el.getAttribute("datetime") ?? ""));
+  expect(dates).toEqual(dates.toSorted().toReversed());
+
+  await page.goto(`${BLOG}/talks/`);
+  await expect(page.getByText("見本の記事")).toHaveCount(0);
+});
