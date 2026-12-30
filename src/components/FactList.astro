@@ -1,8 +1,10 @@
 ---
-// 受賞歴、学歴、寄稿の一覧。左に年、右に名前。
+import { newTab } from "../data/new-tab";
+
+// 学歴、寄稿、学会発表、展示、受賞歴の一覧。左に年、右に名前。
 interface Props {
   heading: string;
-  items: { year: string; name: string; note?: string }[];
+  items: { year: string; name: string; note?: string; link?: { label: string; url: string } }[];
 }
 
 const { heading, items } = Astro.props;
@@ -12,12 +14,17 @@ const { heading, items } = Astro.props;
   <h2>{heading}</h2>
   <ol role="list">
     {
-      items.map(({ year, name, note }) => (
+      items.map(({ year, name, note, link }) => (
         <li>
           <span class="kj-when">{year}</span>
           <div>
             {name}
             {note && <small>{note}</small>}
+            {link && (
+              <small>
+                <a href={link.url} {...newTab}>{link.label}</a>
+              </small>
+            )}
           </div>
         </li>
       ))
