@@ -1,0 +1,18 @@
+/* 明暗を替える時の動き（src/scripts/theme-motion.ts）。動かすのは明るい方だけで、暗い方は後ろで止めておく */
+html[data-theme-to]::view-transition-old(root),
+html[data-theme-to]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-to="light"]::view-transition-new(root) { animation: theme-spread 600ms cubic-bezier(0.5, 0, 0.2, 1) both; }
+
+html[data-theme-to="dark"]::view-transition-old(root) {
+  z-index: 1;
+  animation: theme-spread 600ms cubic-bezier(0.5, 0, 0.2, 1) reverse both;
+}
+
+@keyframes theme-spread {
+  from { clip-path: circle(0 at var(--motion-x) var(--motion-y)); }
+  to { clip-path: circle(var(--motion-r) at var(--motion-x) var(--motion-y)); }
+}

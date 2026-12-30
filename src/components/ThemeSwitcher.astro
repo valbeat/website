@@ -23,14 +23,32 @@ const { label } = Astro.props;
 </p>
 
 <script>
+  import { switchTheme } from "../scripts/theme-motion.ts";
+
   // ページを移っても効くように、document で受ける。
   const buttons = () =>
     document.querySelectorAll<HTMLButtonElement>(".theme-switcher [data-theme-value]");
 
-  function sync(value: string) {
+  /** 押されたボタン。明暗が動いている間は、どこを押しても <html> に届くので、位置で探す */
+  function pressed({ target, clientX: x, clientY: y }: MouseEvent) {
+    if (target === document.documentElement && "themeTo" in document.documentElement.dataset) {
+      return [...buttons()].find((btn) => {
+        const box = btn.getBoundingClientRect();
+        return x >= box.left && x < box.right && y >= box.top && y < box.bottom;
+      });
+    }
+    return target instanceof Element
+      ? target.closest<HTMLButtonElement>(".theme-switcher [data-theme-value]")
+      : null;
+  }
+
+  function press(value: string) {
     buttons().forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.themeValue === value));
     });
+  }
+
+  function sync(value: string) {
     // For an explicit Light/Dark choice, force both meta theme-color
     // tags to the chosen color. For Auto (system), restore each meta's
     // media-gated default so the browser can keep tracking OS changes.
@@ -46,22 +64,25 @@ const { label } = Astro.props;
     try {
       current = localStorage.getItem("theme") || "system";
     } catch (e) {}
+    press(current);
     sync(current);
   }
 
   init();
   document.addEventListener("astro:page-load", init);
   document.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return;
-    const btn = event.target.closest<HTMLButtonElement>(".theme-switcher [data-theme-value]");
+    const btn = pressed(event);
     const value = btn?.dataset.themeValue;
-    if (!value) return;
-    if (value === "system") document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.setAttribute("data-theme", value);
+    if (!btn || (value !== "light" && value !== "dark" && value !== "system")) return;
     try {
       if (value === "system") localStorage.removeItem("theme");
       else localStorage.setItem("theme", value);
     } catch (e) {}
     sync(value);
+    switchTheme(value, btn, () => {
+      if (value === "system") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", value);
+      press(value);
+    });
   });
 </script>

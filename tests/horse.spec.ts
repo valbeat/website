@@ -88,6 +88,34 @@ test("the horse stays while moving between top and about", async ({ page }, test
   expect(errors).toEqual([]);
 });
 
+test("the live horse changes with the theme", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
+  const errors = collectErrors(page);
+  await allowSoftwareRendering(page);
+  await page.goto("/");
+  await patient(canvas(page)).toHaveClass(/on/);
+
+  await page.locator('.theme-switcher [data-theme-value="light"]').evaluate(async (button: HTMLElement) => {
+    button.click();
+    const moving = () =>
+      document.getAnimations().filter(({ effect }) =>
+        effect instanceof KeyframeEffect && effect.pseudoElement === "::view-transition-new(root)");
+    const limit = performance.now() + 20_000;
+    while (!moving().length && performance.now() < limit) await new Promise(requestAnimationFrame);
+    for (const animation of moving()) {
+      animation.pause();
+      animation.currentTime = 200;
+    }
+  });
+  await page.waitForTimeout(3000);
+  await page.screenshot({ path: `current-screenshots/live-theme-${testInfo.project.name}.png` });
+
+  await page.evaluate(() => document.getAnimations().forEach((animation) => animation.play()));
+  await patient(page.locator("html")).not.toHaveAttribute("data-theme-to");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(errors).toEqual([]);
+});
+
 test("the canvas follows changes of the reduced motion setting", async ({ page }) => {
   test.setTimeout(120_000);
   // 見た目は確かめないので、描く面積を小さくして軽くする

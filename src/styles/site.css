@@ -17,6 +17,7 @@
 @import "./prose.css" layer(prose);
 @import "./components/who.css" layer(components);
 @import "./components/theme-switcher.css" layer(components);
+@import "./components/theme-motion.css" layer(components);
 @import "./components/intro.css" layer(components);
 @import "./components/links.css" layer(components);
 @import "./components/records.css" layer(components);
