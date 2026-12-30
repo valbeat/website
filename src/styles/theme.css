@@ -1,36 +1,26 @@
-/* 明るさの切り替え。端末の設定に合わせる時と、Light を選んだ時で同じ値にする */
-:root {
+/* 端末の設定に合わせる。Light か Dark を選んだ時は固定する */
+html {
   --on-dark: inline-block;
   --on-light: none;
   --fav-rest: 0.45;
 
-  color-scheme: dark;
+  color-scheme: light dark;
 }
 
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+/* light-dark() は色にしか使えないので、画像の出し分けだけ条件で書く */
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    --ink: var(--light-ink);
-    --line: var(--light-line);
-    --paper: var(--light-paper);
-    --muted: var(--light-muted);
-    --signature: var(--light-signature);
+  html:not([data-theme]) {
     --on-dark: none;
     --on-light: inline-block;
     --fav-rest: 0.55;
-
-    color-scheme: light;
   }
 }
 
-:root[data-theme="light"] {
-  --ink: var(--light-ink);
-  --line: var(--light-line);
-  --paper: var(--light-paper);
-  --muted: var(--light-muted);
-  --signature: var(--light-signature);
+html[data-theme="light"] {
   --on-dark: none;
   --on-light: inline-block;
   --fav-rest: 0.55;
-
-  color-scheme: light;
 }

@@ -3,28 +3,28 @@
  */
 
 :root {
-  --ink: #0a0a0b; /** ページ地。最も暗い */
-  --carbon: #16161a; /** サーフェス・カード */
-  --panel: #111116; /** 部品タイルの地 */
-  --line: #23232a; /** ヘアライン・境界 0.5px */
-  --paper: #f2f0ea; /** 主要テキスト・高コントラスト面 */
-  --muted: #8a8a92; /** 二次テキスト */
-  --faint: #787880; /** システムラベル・三次情報。テキストとしては --ink 地専用（AA 4.5）。carbon/panel 上のテキストは muted を使う */
-  --signature: #ff7a1a; /** 差し色の主役（tangerine）。一撃だけ。面で塗らない */
-  --spectral-1: #ff3b6b;
-  --spectral-2: #ff9a2e;
-  --spectral-3: #ffe14d;
-  --spectral-4: #39e58c;
-  --spectral-5: #2ecbe8;
-  --spectral-6: #6a5cff;
-  --spectral-7: #c44dff;
-  --light-ink: #f2f0ea; /** ページ地。温かい白 */
-  --light-carbon: #e8e5dd; /** サーフェス・カード */
-  --light-panel: #ece9e2; /** 部品タイルの地 */
-  --light-line: #d3cfc5; /** ヘアライン・境界 */
-  --light-paper: #0a0a0b; /** 主要テキスト */
-  --light-muted: #5f5f68; /** 二次テキスト */
-  --light-faint: #6a6a72; /** システムラベル・三次情報。テキストとしては --light-ink 地専用 */
-  --light-signature: #b84a00; /** フォーカスの枠。白い地で読めるように濃くした橙 */
+  --p-dark-ink: #0a0a0b; /** ページ地。最も暗い */
+  --p-dark-carbon: #16161a; /** サーフェス・カード */
+  --p-dark-panel: #111116; /** 部品タイルの地 */
+  --p-dark-line: #23232a; /** ヘアライン・境界 0.5px */
+  --p-dark-paper: #f2f0ea; /** 主要テキスト・高コントラスト面 */
+  --p-dark-muted: #8a8a92; /** 二次テキスト */
+  --p-dark-faint: #787880; /** システムラベル・三次情報。テキストとしては --p-dark-ink 地専用（AA 4.5）。carbon/panel 上のテキストは muted を使う */
+  --p-dark-signature: #ff7a1a; /** 差し色の主役（tangerine）。一撃だけ。面で塗らない */
+  --p-dark-spectral-1: #ff3b6b;
+  --p-dark-spectral-2: #ff9a2e;
+  --p-dark-spectral-3: #ffe14d;
+  --p-dark-spectral-4: #39e58c;
+  --p-dark-spectral-5: #2ecbe8;
+  --p-dark-spectral-6: #6a5cff;
+  --p-dark-spectral-7: #c44dff;
+  --p-light-ink: #f2f0ea; /** ページ地。温かい白 */
+  --p-light-carbon: #e8e5dd; /** サーフェス・カード */
+  --p-light-panel: #ece9e2; /** 部品タイルの地 */
+  --p-light-line: #d3cfc5; /** ヘアライン・境界 */
+  --p-light-paper: #0a0a0b; /** 主要テキスト */
+  --p-light-muted: #5f5f68; /** 二次テキスト */
+  --p-light-faint: #6a6a72; /** システムラベル・三次情報。テキストとしては --p-light-ink 地専用 */
+  --p-light-signature: #b84a00; /** フォーカスの枠。白い地で読めるように濃くした橙 */
   --font-family-mono: 'JetBrains Mono', monospace; /** System / Telemetry。機械の声＝等幅（確定）。Display / Body は未定 */
 }

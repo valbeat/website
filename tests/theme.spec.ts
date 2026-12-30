@@ -138,3 +138,30 @@ test.describe("theme-color meta tracking", () => {
     ).toEqual(["#0a0a0b", "#0a0a0b"]);
   });
 });
+
+// 馬の描画は、枠の背景色を rgb(r, g, b) の形で読む（src/scripts/horse/stage.ts の ground）。
+test.describe("明暗と色", () => {
+  const light = "rgb(242, 240, 234)";
+  const dark = "rgb(10, 10, 11)";
+  const cases = [
+    { os: "light", choice: null, ground: light },
+    { os: "dark", choice: null, ground: dark },
+    { os: "dark", choice: "light", ground: light },
+    { os: "light", choice: "dark", ground: dark },
+  ] as const;
+
+  for (const { os, choice, ground } of cases) {
+    test(`端末が ${os}、選択が ${choice ?? "Auto"}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: os, reducedMotion: "reduce" });
+      await page.goto("/about/");
+      if (choice) await page.click(`.theme-switcher [data-theme-value="${choice}"]`);
+
+      const isLight = ground === light;
+      await expect(page.locator("body")).toHaveCSS("background-color", ground);
+      await expect(page.locator(".kj-horse")).toHaveCSS("background-color", ground);
+      await expect(page.locator("body")).toHaveCSS("color", isLight ? dark : light);
+      await expect(page.locator(".kj-horse picture.kj-on-light[data-view=side] img")).toBeVisible({ visible: isLight });
+      await expect(page.locator(".kj-horse picture.kj-on-dark[data-view=side] img")).toBeVisible({ visible: !isLight });
+    });
+  }
+});
