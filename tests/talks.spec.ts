@@ -39,3 +39,13 @@ test("Talks に、全部の登壇の催しと動画が出る", async ({ page }) 
     await expect(link).toHaveAttribute("href", video!);
   }
 });
+
+test("スライドの無い登壇は、題名をリンクにしない", async ({ page }) => {
+  await page.goto("/talks/");
+  const slides = talks.filter((talk) => talk.slides);
+  await expect(page.locator(".kj-title")).toHaveCount(slides.length);
+  for (const { title } of talks.filter((talk) => !talk.slides)) {
+    await expect(page.getByText(title)).toBeVisible();
+    await expect(page.getByRole("link", { name: title })).toHaveCount(0);
+  }
+});
