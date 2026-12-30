@@ -113,6 +113,8 @@ test("the live horse changes with the theme", async ({ page }, testInfo) => {
   await page.evaluate(() => document.getAnimations().forEach((animation) => animation.play()));
   await patient(page.locator("html")).not.toHaveAttribute("data-theme-to");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.waitForTimeout(3000);
+  await page.screenshot({ path: `current-screenshots/live-light-${testInfo.project.name}.png` });
   expect(errors).toEqual([]);
 });
 
@@ -223,6 +225,17 @@ test.describe("reduced motion", () => {
     await expect(
       page.locator('[data-horse-stage] picture[data-view="near"].kj-on-dark img'),
     ).toBeHidden();
+  });
+
+  test("the still image follows the theme", async ({ page }) => {
+    await page.goto("/");
+    const still = (theme: string) =>
+      page.locator(`[data-horse-stage] picture[data-view="near"].kj-on-${theme} img`);
+    for (const [theme, other] of [["light", "dark"], ["dark", "light"]]) {
+      await page.locator(`.theme-switcher [data-theme-value="${theme}"]`).click();
+      await expect(still(theme)).toBeVisible();
+      await expect(still(other)).toBeHidden();
+    }
   });
 });
 

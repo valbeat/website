@@ -105,7 +105,19 @@ float mat(vec3 E){
   vec3 q=W-uT[0];float z=dot(q,uT[3]);vec2 v=vec2(dot(q,uT[1]),dot(q,uT[2]))/z+uT[4].xy;float dz=mix(uT[5].x,uT[5].y,texture(tD,v).r);
   float k=ss(.07,.03,z-dz)*ss(.06,.30,dot(normalize(FN/S),-normalize(q*S))*sign(dot(FN,-E)));
   return untone(mix(s,texture(tI,v).r,k));}
+/* 明るい部屋の光。白い壁と天井、暗い床、黒い板が馬に映る */
+vec3 day(vec3 r){float z=r.z,az=atan(r.y,r.x)-uL.x;
+  float g=mix(.03,.62,ss(-.25,.22,z))*(1.+.45*cos(az-2.4));
+  g+=2.2*box(az,z,2.75,.40,.05,.85,.30)+1.6*ss(.72,.95,z);
+  g*=1.-.96*box(az,z,2.02,.15,-.95,.93,.04);g*=1.-.94*box(az,z,-.95,.16,-.95,.93,.04);
+  g*=1.-.92*box(az,z,.22,.13,-.95,.9,.04);g*=1.-.9*box(az,z,3.6,.10,-.95,.8,.04);
+  g*=1.-.92*exp(-pow(abs(z+.06)/.06,2.));
+  return mix(g*vec3(1.,.985,.955),1.7*OR,uOrg*box(az,z,.75,.06,-.45,.75,.03));}
 vec3 shade(vec3 n,vec3 E,float f,float a,bool big){vec3 R=reflect(E,n);
+  if(gL>6.5){
+    if(M.z>.5)return vec3(.003,.003,.004)+day(R)*.03;
+    float az=uL.x+.75,rl=clamp(dot(n,vec3(cos(az)*.97,sin(az)*.97,.24)),0.,1.);
+    return mix(day(R)*(.72+.4*f)*mix(.35,1.,a),1.5*OR,clamp(uL.y*f*rl*rl*(big?.8:2.2),0.,.9));}
   if(gL>5.5){/*アイコンの光。アイコンの画像から、面の向きごとの明るさを測った値。上が明るい灰色で、下は黒*/
     vec2 h=normalize(uD.xy);float z=R.z,az=atan(dot(R,uR),-dot(R.xy,h)),hz=-.122-.017*cos(az)+.225*sin(az)-.123*cos(2.*az)-.235*sin(2.*az)-.038*cos(3.*az)+.105*sin(3.*az);
     float g=(.002+(.262+.305*z)*ss(-.13,.13,z-hz))*(M.z>.5?1.:a);
@@ -153,7 +165,7 @@ void main(){vec2 uv=gl_FragCoord.xy/s.xy;vec4 c=texture(t,uv);vec3 a=c.rgb;float
  for(int i=0;i<56;i++){float r=sqrt((float(i)+.5)/56.),h=float(i)*2.39996;vec4 q=texture(t,uv+vec2(cos(h),sin(h))*r*s.z/s.xy);
   float k=bg?q.a:min(q.a,c.a);float m=smoothstep(r-.08,r+.08,k);a+=q.rgb*m;w+=m;}
  o=vec4(a/w,1);}`;
-const LIGHTS = { studio: 0, rim: 2, orange: 5, icon: 6 };
+const LIGHTS = { studio: 0, rim: 2, orange: 5, icon: 6, day: 7 };
 const lightNumber = (light: Light) => (typeof light === "number" ? light : LIGHTS[light]);
 /** 3つの成分を、番号から作る */
 const xyz = (f: (i: number) => number): Vec3 => [f(0), f(1), f(2)];
@@ -636,7 +648,7 @@ class Horse {
     this.mesh(this.lv).from(p);
     this.pulse = 0;
   }
-  /* 光を替える。名前は studio, rim, orange, icon。混ぜる割合を渡すと、その途中を見せる。
+  /* 光を替える。名前は LIGHTS にある物。混ぜる割合を渡すと、その途中を見せる。
     spread に点を渡すと、全身が同時に替わらず、その点から体へ広がる */
   light(to: Light, mixed?: [from: Light, t: number]) {
     const n = lightNumber(to);
@@ -745,7 +757,7 @@ class Horse {
   icon(u: Program["u"], m: Mesh) {
     const gl = this.gl,
       I = HORSE.icon,
-      on = I && HORSE.levels.length < 2 && (this.lt[0] > 5 || this.lt[1] > 5);
+      on = I && HORSE.levels.length < 2 && (this.lt[0] === LIGHTS.icon || this.lt[1] === LIGHTS.icon);
     if (!u.uT) return;
     if (on && !this.it) {
       const loaded: [boolean, boolean, boolean] = [false, false, false];
