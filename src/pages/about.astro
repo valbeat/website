@@ -23,18 +23,41 @@ const writing = [
   { year: "2016年", name: "ラズパイマガジン 2016年春号" },
   { year: "2015年", name: "日経Linux 2015年10月号" },
 ];
+const presentations = [
+  {
+    year: "2014年",
+    name: "プロジェクションマッピングの制作",
+    note: "日本経営工学会北陸支部 学生研究発表会",
+  },
+];
+const exhibitions = [
+  {
+    year: "2015年",
+    name: "遊ぼう！夜の美術館＠21美「加賀リウム」",
+    note: "金沢21世紀美術館",
+    link: { label: "石川高専の紀要 48巻の記事", url: "https://doi.org/10.20763/inctkiyoupre.KJ00005074808" },
+  },
+  { year: "2015年", name: "ハートアイランド イルミネーション", note: "クロスランドおやべ" },
+  {
+    year: "2014年",
+    name: "インタラクティブ・プロジェクションマッピング＠21美＆能美",
+    note: "金沢ナイトミュージアム2014、金沢21世紀美術館と金沢能楽美術館",
+    link: { label: "石川高専の紀要 47巻の記事", url: "https://doi.org/10.20763/inctkiyoupre.KJ00005074708" },
+  },
+  { year: "2013年", name: "openCanvas", note: "石川工業高等専門学校" },
+];
 ---
 
 <SiteLayout
   title="Profile - Takuma Kajikawa"
-  description="梶川琢馬のプロフィール、学歴、寄稿、受賞歴。"
+  description="梶川琢馬のプロフィール、学歴、寄稿、学会発表、展示、受賞歴。"
   view="side"
 >
   <SiteMeta
     slot="head"
     path="/about/"
     ogTitle="Profile - Takuma Kajikawa"
-    ogDescription="梶川琢馬のプロフィール、学歴、寄稿、受賞歴。"
+    ogDescription="梶川琢馬のプロフィール、学歴、寄稿、学会発表、展示、受賞歴。"
   />
 
   <article class="kj-section kj-only" data-horse-view="side" data-horse-light="rim">
@@ -58,6 +81,8 @@ const writing = [
 
       <FactList heading="学歴" items={education} />
       <FactList heading="寄稿" items={writing} />
+      <FactList heading="学会発表" items={presentations} />
+      <FactList heading="展示" items={exhibitions} />
       <FactList heading="受賞歴" items={awards} />
     </div>
   </article>
