@@ -11,6 +11,7 @@ for (const path of ["/", "/talks/"]) {
     expect(await links.count()).toBeGreaterThan(0);
     await expect(links.filter({ hasText: "Speaker Deck" })).toHaveCount(0);
     await expect(page.locator(".kj-log").getByRole("link", { name: / Speaker Deck/ }).first()).toBeVisible();
+    await expect(links.locator('img[alt=""]')).toHaveCount(0);
 
     const wrong = await links.evaluateAll((els) =>
       els.flatMap((a) => {
