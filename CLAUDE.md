@@ -26,7 +26,6 @@ pnpm og:generate  # tools/og/template.html から og.png を作る（macOS で�
 
 ## 忘れやすい作業
 
-- 新しい漢字を使った時は `public/fonts/kj-sans-*.woff2` を作り直す。使っている文字だけを抜いた書体なので、無い字は別の書体で出る
 - 馬の静止画を出し分ける条件は、`HorseStage.astro` と `src/styles/layout/stage.css` の両方を直す
 - ページや記事を足した時は `public/sitemap.xml` にも足す
 - ブログの記事は `src/content/blog/<名前>/index.md` に置く。名前がそのまま住所になる。書きかけは置かない
