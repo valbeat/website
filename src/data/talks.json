@@ -1,0 +1,315 @@
+[
+  {
+    "date": "2026-12-17",
+    "title": "続かなかった社内読書会をリブートした",
+    "event": {
+      "name": "中野.dev #1",
+      "url": "https://nakano-dev.connpass.com/event/412657/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/how-we-revived-our-company-book-club"
+  },
+  {
+    "date": "2026-11-14",
+    "title": "疎結合とは何か？ソフトウェア設計における結合バランスについて考える",
+    "event": {
+      "name": "PHPカンファレンス新潟2026",
+      "url": "https://fortee.jp/phpconniigata-2026/proposal/8ae18ca3-3db5-4ffa-8c27-1fe5d65da631"
+    },
+    "slides": "https://speakerdeck.com/kajitack/phpconniigata2026-coupling-balance"
+  },
+  {
+    "date": "2026-08-27",
+    "title": "PHPプロジェクトの結合バランスを可視化する",
+    "event": {
+      "name": "PHP Tech Talk Night after phpcon 2026",
+      "url": "https://vivion.connpass.com/event/400619/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/coupling-metor"
+  },
+  {
+    "date": "2026-07-31",
+    "title": "TypeScript × React コンポーネント設計",
+    "event": {
+      "name": "TypeScript夜話 feat.おたのし味テック会",
+      "url": "https://vivion.connpass.com/event/397447/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/typescript-react-component-resusability"
+  },
+  {
+    "date": "2026-07-11",
+    "title": "なぜ関数型プログラミングで「型」と「証明」が語られるのか",
+    "event": {
+      "name": "関数型まつり2026",
+      "url": "https://fortee.jp/2026fp-matsuri/proposal/fa95a020-5580-4b6b-9464-b12ea940d613"
+    },
+    "slides": "https://speakerdeck.com/kajitack/fpmatsuri-functional-programming-types-proofs-connection"
+  },
+  {
+    "date": "2026-06-25",
+    "title": "なぜ型を書くのか？ TSKaigi2026で改めて考える",
+    "event": {
+      "name": "TSKaigi 2026事後勉強会",
+      "url": "https://smarthr.connpass.com/event/392342/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/tskaigimeetup-why-write-types"
+  },
+  {
+    "date": "2026-06-06",
+    "title": "代数的データ型って何が嬉しいの？",
+    "event": {
+      "name": "フロントエンド・PHPカンファレンス北海道2026",
+      "url": "https://fortee.jp/frontend-phpcon-do-2026/proposal/f85e1c42-0592-4f5f-a493-e0757412e0a5"
+    },
+    "slides": "https://speakerdeck.com/kajitack/why-algebraic-data-type"
+  },
+  {
+    "date": "2026-05-18",
+    "title": "要はバランスからの卒業",
+    "event": {
+      "name": "ナンパはダメよ路上LT会",
+      "url": "https://yumemi.connpass.com/event/381395/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/beyond-its-all-about-balance"
+  },
+  {
+    "date": "2026-04-24",
+    "title": "ソフトウェア設計の結合バランス",
+    "event": {
+      "name": "PHPerKaigi mini #0",
+      "url": "https://phperkaigi.connpass.com/event/388134/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/balancing-coupling-in-software-design-review"
+  },
+  {
+    "date": "2026-04-11",
+    "title": "ドメインイベントでビジネスロジックを解きほぐす",
+    "event": {
+      "name": "PHPカンファレンス小田原2026",
+      "url": "https://fortee.jp/phpconodawara-2026/proposal/6ff7ef63-7a95-4482-bb24-0a1a4f5bac96"
+    },
+    "slides": "https://speakerdeck.com/kajitack/decoupling-business-logic-using-domain-events"
+  },
+  {
+    "date": "2026-03-26",
+    "title": "実践ハーネスエンジニアリング",
+    "event": {
+      "name": "MOSH Tech Meetup Vol.3",
+      "url": "https://mosh.connpass.com/event/385794/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/implementing-herness-engineering"
+  },
+  {
+    "date": "2026-03-22",
+    "title": "メッセージングを利用して時間的結合を分離しよう",
+    "event": {
+      "name": "PHPerKaigi 2026",
+      "url": "https://fortee.jp/phperkaigi-2026/proposal/5ea64c6c-3726-4324-ab59-3c321f1a86ae"
+    },
+    "slides": "https://speakerdeck.com/kajitack/messaging-temporal-coupling",
+    "video": "https://www.youtube.com/watch?v=QZ2uzKRJLJ8"
+  },
+  {
+    "date": "2026-03-10",
+    "title": "コードレビューをしない選択",
+    "event": {
+      "name": "D-Plus Tokyo #22",
+      "url": "https://d-plus.connpass.com/event/384491/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/no-code-review"
+  },
+  {
+    "date": "2026-03-01",
+    "title": "TechTrain開発 x AI",
+    "event": {
+      "name": "CircLeT 2026",
+      "url": "https://connpass.com/event/383019/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/circlet2026-techtrain-develop-with-ai"
+  },
+  {
+    "date": "2026-02-12",
+    "title": "あなたはユーザーではない",
+    "event": {
+      "name": "Product Engineering Night #12",
+      "url": "https://product-engineer.connpass.com/event/379165/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/you-are-not-user-pdenight"
+  },
+  {
+    "date": "2026-01-22",
+    "title": "生成AI時代の学び方",
+    "event": {
+      "name": "第3木曜LT会",
+      "url": "https://re-shine.connpass.com/event/377084/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/learn-with-ai-dai3-lt"
+  },
+  {
+    "date": "2026-01-10",
+    "title": "例外処理とどう使い分ける？Result型を使ったエラー設計",
+    "event": {
+      "name": "BuriKaigi 2026",
+      "url": "https://fortee.jp/burikaigi-2026/proposal/1c532f7c-f089-4157-9dca-f4f235ebe52b"
+    },
+    "slides": "https://speakerdeck.com/kajitack/exception-or-result-type"
+  },
+  {
+    "date": "2025-11-08",
+    "title": "例外処理を理解して、設計段階からエラーを見つけやすく、起こりにくく",
+    "event": {
+      "name": "PHPカンファレンス福岡2025",
+      "url": "https://fortee.jp/phpcon-fukuoka-2025/proposal/a26758d0-0d75-4234-a21b-cbb4ff64763b"
+    },
+    "slides": "https://speakerdeck.com/kajitack/understanding-exceptions-in-php",
+    "video": "https://www.youtube.com/watch?v=ivt8YfRWwXs"
+  },
+  {
+    "date": "2025-08-21",
+    "title": "フロントエンドのmonorepo化と責務分離のリアーキテクト",
+    "event": {
+      "name": "ゆるプット.kioicho 1",
+      "url": "https://sencorp.connpass.com/event/357406/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/monorepo-refactoring"
+  },
+  {
+    "date": "2025-07-19",
+    "title": "副作用と戦う PHP リファクタリング ─ ドメインイベントでビジネスロジックを解きほぐす",
+    "event": {
+      "name": "PHPカンファレンス関西2025",
+      "url": "https://fortee.jp/phpcon-kansai2025/proposal/f1dec853-4070-44ad-8eda-ef8b127dda3f"
+    },
+    "slides": "https://speakerdeck.com/kajitack/phpkansai2025-domain-event"
+  },
+  {
+    "date": "2025-06-28",
+    "title": "Result型で“失敗”を型にするPHPコードの書き方",
+    "event": {
+      "name": "PHPカンファレンス2025",
+      "url": "https://fortee.jp/phpcon-2025/proposal/196d87d1-5cb4-437a-b063-d523096d4ae4"
+    },
+    "slides": "https://speakerdeck.com/kajitack/result-type-in-php"
+  },
+  {
+    "date": "2025-06-18",
+    "title": "エラーって何種類あるの？",
+    "event": {
+      "name": "クラフトビールを楽しむLT会！#3",
+      "url": "https://canly.connpass.com/event/355230/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/types-of-errors"
+  },
+  {
+    "date": "2025-05-31",
+    "title": "try-catchを使わないエラーハンドリング！？ PHPでResult型の考え方を取り入れてみよう",
+    "event": {
+      "name": "PHPカンファレンス新潟2025",
+      "url": "https://fortee.jp/phpconniigata-2025/proposal/de433e9c-4224-4fe8-9cba-4be9dba34084"
+    },
+    "slides": "https://speakerdeck.com/kajitack/error-handling-without-try-catch-introducing-the-result-type-concept-in-php"
+  },
+  {
+    "date": "2025-03-21",
+    "title": "ドメインイベントを活用したPHPコードのリファクタリング",
+    "event": {
+      "name": "PHPerKaigi 2025",
+      "url": "https://fortee.jp/phperkaigi-2025/proposal/5615c479-cc86-42db-b6b8-d3879e557a3e"
+    },
+    "slides": "https://speakerdeck.com/kajitack/domeinibentowohuo-yong-sitaphpkodonorihuakutaringu",
+    "video": "https://www.youtube.com/watch?v=MpPYBx1qLzc"
+  },
+  {
+    "date": "2025-02-01",
+    "title": "例外処理を理解して、設計段階からエラーを「見つけやすく」「起こりにくく」する",
+    "event": {
+      "name": "BuriKaigi 2025",
+      "url": "https://fortee.jp/burikaigi-2025/proposal/99b15841-f9b6-40b6-805f-b66582ee3abd"
+    },
+    "slides": "https://speakerdeck.com/kajitack/li-wai-chu-li-woli-jie-site-she-ji-duan-jie-karaerawo-jian-tukeyasuku-qi-korinikuku-suru"
+  },
+  {
+    "date": "2025-01-22",
+    "title": "デザインシステムを始めるために取り組んだこと",
+    "event": {
+      "name": "TechTrain x ゆめみ リファクタリング勉強会",
+      "url": "https://yumemi.connpass.com/event/341090/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/dezainsisutemuwoshi-merutameniqu-rizu-ndakoto-techtrain-x-yumemi-kokowoyi-shi-sitehosii-rihuakutaringumian-qiang-hui"
+  },
+  {
+    "date": "2024-12-22",
+    "title": "責務を分離するための例外設計",
+    "event": {
+      "name": "PHPカンファレンス2024",
+      "url": "https://fortee.jp/phpcon-2024/proposal/ac2fa6f2-588f-4faa-a0e2-35e4d8d9f808"
+    },
+    "slides": "https://speakerdeck.com/kajitack/ze-wu-wofen-li-surutamenoli-wai-she-ji-phpkanhuarensu-2024"
+  },
+  {
+    "date": "2024-12-04",
+    "title": "Figmaで進化するデザイナーとエンジニアの連携",
+    "event": {
+      "name": "FoF Tokyo 忘年会",
+      "url": "https://friends.figma.com/events/details/figma-tokyo-presents-fof-tokyo-wang-nian-hui/"
+    },
+    "slides": "https://speakerdeck.com/kajitack/fof-tokyo-figmadejin-hua-suru-dezainato-enzinianolian-xi"
+  },
+  {
+    "date": "2024-03-08",
+    "title": "コードの責務を例外で表現しよう",
+    "event": {
+      "name": "PHPerKaigi 2024",
+      "url": "https://fortee.jp/phperkaigi-2024/proposal/ccf82ead-5a28-4c15-a034-1ead5838f2c1"
+    },
+    "slides": "https://speakerdeck.com/kajitack/li-wai-deze-wu-wobiao-xian-siyou-phperkaigi2024",
+    "video": "https://www.youtube.com/watch?v=hpEvyKdDb1Q"
+  },
+  {
+    "date": "2019-04-17",
+    "title": "Kubernetesをしってみよう",
+    "event": {
+      "name": "サポーターズCoLab勉強会",
+      "url": "https://supporterz-seminar.connpass.com/event/126669/"
+    }
+  },
+  {
+    "date": "2018-11-28",
+    "title": "コンテナ技術をしってみよう（Docker/Kubernetes）",
+    "event": {
+      "name": "サポーターズCoLab勉強会",
+      "url": "https://supporterz-seminar.connpass.com/event/110123/"
+    }
+  },
+  {
+    "date": "2018-10-29",
+    "title": "スマホゲームサーバーのしくみをしってみよう",
+    "event": {
+      "name": "サポーターズCoLab勉強会"
+    },
+    "slides": "https://speakerdeck.com/kajitack/sumahokemusahafalsesikumiwositutemiyou"
+  },
+  {
+    "date": "2018-08-01",
+    "title": "オンラインゲームの仕組みをしってみよう",
+    "event": {
+      "name": "サポーターズCoLab勉強会"
+    },
+    "slides": "https://speakerdeck.com/kajitack/onraingemufalseshi-zu-miwositutemiyou"
+  },
+  {
+    "date": "2018-06-12",
+    "title": "DBテーブル設計入門",
+    "event": {
+      "name": "サポーターズCoLab勉強会"
+    },
+    "slides": "https://speakerdeck.com/kajitack/dbteburushe-ji-ru-men"
+  },
+  {
+    "date": "2017-08-02",
+    "title": "MySQL基礎",
+    "event": {
+      "name": "サポーターズCoLab勉強会",
+      "url": "https://supporterz-seminar.connpass.com/event/61437/"
+    }
+  }
+]

@@ -1,0 +1,51 @@
+// 手で足す登壇の記録（talks.json）の書き間違いと、Talks の行の確認
+import { expect, test } from "@playwright/test";
+import { talks } from "../src/data/talks.ts";
+
+test.describe("記録", () => {
+  test.skip(({ isMobile }) => isMobile, "画面を使わないので1回でよい");
+
+  test("every date is a real YYYY-MM-DD", () => {
+    const wrong = talks.filter(({ date }) => {
+      const time = Date.parse(`${date}T00:00:00Z`);
+      return Number.isNaN(time) || new Date(time).toISOString().slice(0, 10) !== date;
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  test("every talk has a title and an event", () => {
+    const wrong = talks.filter(({ title, event }) =>
+      [title, event.name].some((text) => text === "" || text.trim() !== text),
+    );
+    expect(wrong).toEqual([]);
+  });
+
+  test("every link is https and appears once", () => {
+    const urls = talks.flatMap(({ event, slides, video }) =>
+      [event.url, slides, video].filter((url) => url !== undefined),
+    );
+    expect(urls.filter((url) => !url.startsWith("https://"))).toEqual([]);
+    expect(urls.filter((url, index) => urls.indexOf(url) !== index)).toEqual([]);
+  });
+});
+
+test("Talks に、全部の登壇の催しと動画が出る", async ({ page }) => {
+  await page.goto("/talks/");
+  await expect(page.locator(".kj-log li")).toHaveCount(talks.length);
+  const videos = talks.filter(({ video }) => video);
+  await expect(page.getByRole("link", { name: /の動画/ })).toHaveCount(videos.length);
+  for (const { event, video } of videos) {
+    const link = page.getByRole("link", { name: `${event.name}の動画`, exact: false });
+    await expect(link).toHaveAttribute("href", video!);
+  }
+});
+
+test("スライドの無い登壇は、題名をリンクにしない", async ({ page }) => {
+  await page.goto("/talks/");
+  const slides = talks.filter((talk) => talk.slides);
+  await expect(page.locator(".kj-title")).toHaveCount(slides.length);
+  for (const { title } of talks.filter((talk) => !talk.slides)) {
+    await expect(page.getByText(title)).toBeVisible();
+    await expect(page.getByRole("link", { name: title })).toHaveCount(0);
+  }
+});
