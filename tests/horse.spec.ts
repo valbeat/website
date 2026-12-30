@@ -113,6 +113,8 @@ test("the live horse changes with the theme", async ({ page }, testInfo) => {
   await page.evaluate(() => document.getAnimations().forEach((animation) => animation.play()));
   await patient(page.locator("html")).not.toHaveAttribute("data-theme-to");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.waitForTimeout(3000);
+  await page.screenshot({ path: `current-screenshots/live-light-${testInfo.project.name}.png` });
   expect(errors).toEqual([]);
 });
 

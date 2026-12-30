@@ -37,8 +37,9 @@ function ground(): Vec3 {
   return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : [10, 10, 11];
 }
 
-/** 明るい地では rim の輪郭が溶けるので、studio に替える */
-const fitLight = (light: LightName) => (light === "rim" && ground()[0] > 127 ? "studio" : light);
+/** 明るい画面で使う光。ここに無い光は、明暗のどちらでも同じ */
+const ON_LIGHT: Partial<Record<LightName, LightName>> = { studio: "day", rim: "studio" };
+const fitLight = (light: LightName) => (ground()[0] > 127 && ON_LIGHT[light]) || light;
 
 /** 縦長の枠では、スマホ用のカメラにする */
 function cameraFor(horse: Horse, view: string) {
