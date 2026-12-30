@@ -56,7 +56,7 @@
 
 /* 同じ印が続くので普段は薄くし、選んだ行だけ元の濃さに戻す */
 .kj-log .kj-fav {
-  margin-inline-start: 8px;
+  margin-inline-start: 4px;
   opacity: var(--fav-rest);
 }
 

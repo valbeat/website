@@ -25,12 +25,12 @@ function splitEnd(title: string): [string, string] {
       entries.map(({ date, title, url, place, own }) => {
         const [head, end] = splitEnd(title);
         return (
-        <li>
-          <time datetime={date}>{date.slice(5).replace("-", "/")}</time>
-          <div>
-            <a href={url} {...(own ? {} : newTab)}>{head}<span>{end}{!own && <Favicon href={url} name={place} />}</span></a>
-          </div>
-        </li>
+          <li>
+            <time datetime={date}>{date.slice(5).replace("-", "/")}</time>
+            <div>
+              <a href={url} {...(own ? {} : newTab)}>{head}<span>{end}{!own && <>{" "}<Favicon href={url} name={place} /></>}</span></a>
+            </div>
+          </li>
         );
       })
     }
