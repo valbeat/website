@@ -5,6 +5,6 @@ import { newTab } from "../data/new-tab";
 import { profiles } from "../data/profiles";
 ---
 
-<ul class="kj-links">
+<ul class="kj-links" role="list">
   {profiles.map(({ name, url }) => <li><a href={url} {...newTab}><Favicon href={url} />{name}</a></li>)}
 </ul>

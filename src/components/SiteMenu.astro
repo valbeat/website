@@ -17,7 +17,7 @@ const pages = [
 ---
 
 <nav class="kj-menu" aria-label="メニュー">
-  <ul>
+  <ul role="list">
     {pages.map(({ name, href }) => <li>{href === current ? <span aria-current="page">{name}</span> : <a href={href}>{name}</a>}</li>)}
     <li>{posts.length > 0 ? <a href="/blog/">Blog</a> : <span>Blog (準備中)</span>}</li>
   </ul>
