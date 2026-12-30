@@ -86,7 +86,6 @@ test("年ごとの記録に、ブログの記事が日付の順で混ざる", as
   await page.goto(`${BLOG}/`);
   const row = page.locator(".kj-log li", { hasText: "見本の記事 長い題名" });
   await expect(row.locator("time")).toHaveText("01/03");
-  await expect(row.locator("a span")).toHaveText("Blog");
   await expect(row.locator("a")).toHaveAttribute("href", "/blog/sample-article/");
   await expect(row.locator("a")).not.toHaveAttribute("target");
   await expect(row.locator("img")).toHaveCount(0);

@@ -31,7 +31,6 @@
 }
 
 .kj-log time,
-.kj-log span,
 .kj-when,
 .kj-facts small {
   color: var(--muted);
@@ -39,21 +38,17 @@
   font-variant-numeric: tabular-nums;
 }
 
-.kj-log time,
-.kj-log span { white-space: nowrap; }
-
-.kj-log span {
-  display: inline-block;
-  margin-inline-start: 0.3em;
-}
+.kj-log time { white-space: nowrap; }
 
 .kj-facts small {
   display: block;
   line-height: 1.6;
 }
 
+/* 右の余白は印の分。題名の最後の字から離れて、印だけが次の行に落ちないようにする */
 .kj-log a {
   padding-block: 6px;
+  padding-inline-end: 24px;
   text-decoration: none;
 }
 
@@ -62,7 +57,9 @@
 
 /* 同じ印が続くので普段は薄くし、選んだ行だけ元の濃さに戻す */
 .kj-log .kj-fav {
-  margin-inline-end: var(--space-1);
+  position: absolute;
+  margin-block-start: calc((1.65em - 16px) / 2);
+  margin-inline-start: 8px;
   opacity: var(--fav-rest);
 }
 
