@@ -22,5 +22,26 @@
         "message": "token 外の値を直接書かない（design-system.md §03）。var(--x) を使うこと"
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/styles/site.css"
+      ],
+      "rules": {
+        "at-rule-allowed-list": [
+          "layer",
+          "import"
+        ],
+        "selector-disallowed-list": [
+          [
+            "/.*/"
+          ],
+          {
+            "message": "層に入らない指定になる。src/styles/ の各ファイルに書くこと"
+          }
+        ]
+      }
+    }
+  ]
 }

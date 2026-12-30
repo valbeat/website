@@ -1,0 +1,26 @@
+/* 名前の行の右端に、明るさの切り替えを置く。馬に重ならないので、どちらの明るさでも読める */
+.kj-who {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.kj-who > :not(.theme-switcher) { grid-column: 1 / -1; }
+
+.kj-who h1 {
+  grid-row: 1;
+  font: 500 var(--text-size)/1.9 var(--font-sans);
+}
+
+.kj-who p { color: var(--muted); }
+
+.kj-who a {
+  padding-block: 10px;
+  text-decoration: none;
+}
+
+.kj-who a:hover { text-decoration: underline 1px; }
+
+.kj-head {
+  margin-block-end: var(--space-2);
+  font: 500 28px/1.35 var(--font-sans);
+}

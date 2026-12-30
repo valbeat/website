@@ -1,0 +1,56 @@
+.theme-switcher {
+  display: flex;
+  grid-row: 1;
+  grid-column: 2;
+  align-self: center;
+  /* 押せる広さは変えず、行の高さは名前に合わせ、右端は絵の端でそろえる */
+  margin-block: -12px;
+  margin-inline: 0 -13px;
+}
+
+.theme-switcher > [aria-hidden] { display: none; }
+
+.theme-switcher button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--tap-size);
+  block-size: var(--tap-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-switcher svg {
+  inline-size: 18px;
+  block-size: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 名前は読み上げだけに使う */
+.theme-switcher button span {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-switcher button:hover,
+.theme-switcher button[aria-pressed="true"] { color: var(--paper); }
+
+.theme-switcher button[aria-pressed="true"]::after {
+  position: absolute;
+  inset-block-end: 6px;
+  inline-size: 18px;
+  block-size: 1px;
+  background: currentColor;
+  content: "";
+}

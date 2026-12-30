@@ -1,0 +1,53 @@
+.kj-top,
+.kj-section {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+}
+
+/* 84% にして、記録の始まりを最初の画面に少し見せる */
+.kj-top {
+  align-items: center;
+  min-height: 84svh;
+}
+
+.kj-section { align-items: flex-start; }
+.kj-section .kj-panel { padding-top: 0; }
+.kj-section.kj-only .kj-panel { padding-top: var(--space-5); }
+
+.kj-panel {
+  position: relative;
+  width: min(48vw, var(--measure));
+  margin-left: max(var(--space-4), 4vw);
+  padding: var(--space-5) 0;
+}
+
+/* 縦横比が5:4より縦の画面。馬が上、文字が下 */
+@media (max-aspect-ratio: 1249/1000) {
+  .kj-top,
+  .kj-section {
+    display: block;
+    min-height: 0;
+  }
+
+  .kj-top,
+  .kj-section.kj-only { padding-top: 56svh; }
+
+  .kj-panel,
+  .kj-section .kj-panel {
+    width: auto;
+    margin: 0;
+    padding: 0 var(--space-3) var(--space-5);
+    background: var(--ink);
+  }
+
+  /* 馬との境目だけ、地の色になじませる */
+  .kj-top .kj-panel,
+  .kj-section.kj-only .kj-panel {
+    margin-top: -64px;
+    padding-top: 72px;
+    background: linear-gradient(transparent, var(--ink) 64px);
+  }
+
+  .kj-panel > * { max-width: var(--measure-tall); }
+}

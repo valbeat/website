@@ -1,0 +1,67 @@
+/* 舞台。馬の枠を1つだけ画面に留め、文字をその上に流す。向きに意味があるので left や top のまま書く */
+.kj-flow {
+  position: relative;
+  background: var(--ink);
+}
+
+.kj-horse {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.kj-horse img,
+.kj-horse canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kj-horse img {
+  object-fit: contain;
+  object-position: 100% 50%;
+}
+
+/* 最初の1枚が描けるまでは静止画を見せておく */
+.kj-horse canvas {
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.kj-horse canvas.on { opacity: 1; }
+
+/* 残した枠には全部の角度の静止画があるので、今のページの物だけを出す */
+.kj-horse picture { display: none; }
+
+[data-horse-view="near"] .kj-horse [data-view="near"],
+[data-horse-view="side"] .kj-horse [data-view="side"],
+[data-horse-view="broken"] .kj-horse [data-view="broken"] { display: contents; }
+
+.kj-horse picture.kj-on-dark img { display: var(--on-dark); }
+.kj-horse picture.kj-on-light img { display: var(--on-light); }
+
+/* 馬は、動きを自分で持つ。ブラウザの既定の切り替えは使わない */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) { animation: none !important; }
+
+@media (max-aspect-ratio: 1249/1000) {
+  .kj-horse {
+    height: 56svh;
+    margin-bottom: -56svh;
+  }
+}
+
+/* 枠の縦横比に合わせた静止画がある画面では、枠いっぱいに置く（HorseStage.astro の shapes と同じ条件） */
+@media (max-aspect-ratio: 4/5), (min-aspect-ratio: 5/4) and (max-aspect-ratio: 17/12) {
+  .kj-horse img { object-fit: cover; }
+}
+
+@media (max-aspect-ratio: 8/13) {
+  .kj-horse img { object-position: 50% 50%; }
+}

@@ -1,0 +1,42 @@
+.kj-menu,
+.kj-links { margin-block-start: var(--space-2); }
+
+.kj-menu + .kj-links { margin-block-start: 0; }
+
+.kj-menu ul,
+.kj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+.kj-menu li,
+.kj-links li { display: flex; }
+
+/* 広い画面では、リンクの列だけ文章の幅から少しはみ出してよい。1つだけ次の行に落ちるのを防ぐ */
+@media (min-width: 1200px) and (min-aspect-ratio: 5/4) {
+  .kj-links {
+    inline-size: calc(100% + 5rem);
+  }
+}
+
+.kj-menu a,
+.kj-menu span,
+.kj-links a {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: var(--tap-size);
+  min-block-size: var(--tap-size);
+}
+
+.kj-menu span:not([aria-current]) { color: var(--muted); }
+
+.kj-fav {
+  inline-size: 16px;
+  block-size: 16px;
+  object-fit: contain;
+  vertical-align: -0.2em;
+  transition: opacity 0.15s;
+}
+
+.kj-links .kj-fav { margin-inline-end: 7px; }

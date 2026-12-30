@@ -1,0 +1,36 @@
+/* 明るさの切り替え。端末の設定に合わせる時と、Light を選んだ時で同じ値にする */
+:root {
+  --on-dark: inline-block;
+  --on-light: none;
+  --fav-rest: 0.45;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --ink: var(--light-ink);
+    --line: var(--light-line);
+    --paper: var(--light-paper);
+    --muted: var(--light-muted);
+    --signature: var(--light-signature);
+    --on-dark: none;
+    --on-light: inline-block;
+    --fav-rest: 0.55;
+
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --ink: var(--light-ink);
+  --line: var(--light-line);
+  --paper: var(--light-paper);
+  --muted: var(--light-muted);
+  --signature: var(--light-signature);
+  --on-dark: none;
+  --on-light: inline-block;
+  --fav-rest: 0.55;
+
+  color-scheme: light;
+}
