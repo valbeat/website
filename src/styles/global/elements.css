@@ -1,7 +1,7 @@
 :where(body) {
   background: var(--ink);
   color: var(--paper);
-  font: 400 16px/1.7 var(--font-sans);
+  font: 400 1rem/1.7 var(--font-sans);
 }
 
 /* 日本語を文節で折り返す。対応していないブラウザでは無視される */

@@ -6,7 +6,7 @@
 .kj-facts h2 {
   margin-block-end: var(--space-1);
   color: var(--muted);
-  font: 400 14px/1.6 var(--font-sans);
+  font: 400 0.875rem/1.6 var(--font-sans);
 }
 
 .kj-log li,
@@ -20,7 +20,7 @@
   grid-template-columns: 3.4rem minmax(0, 1fr);
   padding-block: 9px;
   padding-inline: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.65;
 }
 
@@ -35,7 +35,7 @@
 .kj-when,
 .kj-facts small {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -69,7 +69,7 @@
 .kj-log a:hover .kj-fav,
 .kj-log a:focus-visible .kj-fav { opacity: 1; }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .kj-facts li { grid-template-columns: 5.6rem minmax(0, 1fr); }
   .kj-log li { grid-template-columns: 3rem minmax(0, 1fr); }
 }

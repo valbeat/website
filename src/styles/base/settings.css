@@ -1,4 +1,4 @@
-/* 書体と、全体でそろえる長さ */
+/* 書体と、全体でそろえる長さ。文字の大きさは rem、押せる広さと絵は px で書く */
 
 /*
  * KJ Sans は、IBM Plex Sans JP から今のページに出る文字だけを抜いた物。
@@ -28,12 +28,12 @@
   --space-3: 22px;
   --space-4: 40px;
   --space-5: 64px;
-  --text-size: 17px;
+  --text-size: 1.0625rem;
   --tap-size: 44px;
   --measure: 35rem;
   --measure-tall: 40rem;
 }
 
-@media (max-width: 900px) {
-  :where(html) { --text-size: 16px; }
+@media (max-width: 56.25em) {
+  :where(html) { --text-size: 1rem; }
 }
