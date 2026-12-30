@@ -48,7 +48,14 @@
   line-height: 1.6;
 }
 
-.kj-log small a { padding-block: 2px; }
+/* 催しと動画のリンクは同じ形が続くので、下線を普段は薄くする */
+.kj-log small a {
+  padding-block: 2px;
+  text-decoration-color: var(--line);
+}
+
+.kj-log small a:hover,
+.kj-log small a:focus-visible { text-decoration-color: currentcolor; }
 
 .kj-log small a + a { margin-inline-start: var(--space-2); }
 
