@@ -9,15 +9,19 @@ interface Props {
   path?: string;
   /** OGP の題。省くとサイト名 */
   ogTitle?: string;
+  /** ブログの記事の日付。書くと、記事のページとして出す */
+  article?: { published: string; modified?: string };
 }
 
-const { ogDescription, path = "/", ogTitle = "Takuma Kajikawa" } = Astro.props;
+const { ogDescription, path = "/", ogTitle = "Takuma Kajikawa", article } = Astro.props;
 
 const SITE = "https://kajitack.com";
 const url = `${SITE}${path}`;
 ---
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={article ? "article" : "website"} />
+{article && <meta property="article:published_time" content={article.published} />}
+{article?.modified && <meta property="article:modified_time" content={article.modified} />}
 <meta property="og:title" content={ogTitle} />
 <meta property="og:description" content={ogDescription} />
 <meta property="og:url" content={url} />

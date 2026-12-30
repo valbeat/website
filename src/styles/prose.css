@@ -1,0 +1,46 @@
+/* 記事の本文。Markdown から作る HTML にはクラスが付かないので、ここだけ要素の名前で書く */
+.kj-prose {
+  margin-block-start: var(--space-4);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+/* 続く文章は、文節で折り返すと行の右側が不ぞろいに空くので、行の端まで詰める */
+.kj-prose :is(p, li) { word-break: normal; }
+
+.kj-prose > * + * { margin-block-start: 1.2em; }
+
+.kj-prose h2 {
+  margin-block-start: var(--space-5);
+  font: 500 1.25rem/1.5 var(--font-sans);
+}
+
+.kj-prose h3 {
+  margin-block-start: var(--space-4);
+  font: 500 1rem/1.7 var(--font-sans);
+}
+
+.kj-prose :is(h2, h3) + * { margin-block-start: 0.6em; }
+
+.kj-prose strong { font-weight: 500; }
+
+.kj-prose :is(ul, ol) { padding-inline-start: 1.2em; }
+.kj-prose ul { list-style-type: "・"; }
+
+.kj-prose ol {
+  padding-inline-start: 1.6em;
+  list-style-type: decimal;
+}
+
+.kj-prose li::marker { color: var(--muted); }
+
+.kj-prose a { padding-block: 6px; }
+
+.kj-prose img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.kj-prose p:has(> img:only-child) { margin-block: var(--space-3); }
+.kj-prose pre { overflow-x: auto; }

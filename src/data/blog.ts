@@ -1,13 +1,17 @@
-import data from "./blog-posts.json";
+import { type CollectionEntry, getCollection } from "astro:content";
 
-/** サイト内のブログの記事。公開してよい物だけを blog-posts.json に入れる */
-export interface BlogPost {
-  key: string;
-  title: string;
-  /** ISO 8601 の日時 */
-  date: string;
-  /** 記事の HTML */
-  body: string;
+export type BlogPost = CollectionEntry<"blog">;
+
+/** 公開しているブログの記事を、新しい順に返す */
+export async function getPosts(): Promise<BlogPost[]> {
+  const posts = await getCollection("blog");
+  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
-export const posts: BlogPost[] = data;
+/** 記事の日付は時刻を持たない。YAML の日付は UTC の0時になるので、UTC のまま読む */
+export const isoDay = (date: Date) => date.toISOString().slice(0, 10);
+
+const longDay = new Intl.DateTimeFormat("ja-JP", { dateStyle: "long", timeZone: "UTC" });
+
+/** 2026年1月3日 */
+export const readableDay = (date: Date) => longDay.format(date);

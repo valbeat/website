@@ -1,5 +1,5 @@
 ---
-// テーマ切替 UI + 挙動。新しい見た目のページでは絵だけ、ブログでは文字だけを CSS で出す。
+// テーマ切替 UI + 挙動。見えるのは絵だけで、名前は読み上げに使う。
 // ボタンの押下状態を localStorage と同期し、
 // 明示選択時は theme-color も固定、Auto 時は OS 追従に戻す。
 interface Props {
@@ -11,15 +11,12 @@ const { label } = Astro.props;
 ---
 
 <p class="theme-switcher" role="group" aria-label={label}>
-  <span aria-hidden="true">Theme:</span>
   <button type="button" data-theme-value="light" aria-pressed="false">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.25" /><path d="M10 2v2.25M10 15.75V18M2 10h2.25M15.75 10H18M4.35 4.35l1.6 1.6M14.05 14.05l1.6 1.6M4.35 15.65l1.6-1.6M14.05 5.95l1.6-1.6" /></svg><span>Light</span>
   </button>
-  <span aria-hidden="true">·</span>
   <button type="button" data-theme-value="dark" aria-pressed="false">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.1A7 7 0 0 1 7.9 3.5a7 7 0 1 0 8.6 8.6Z" /></svg><span>Dark</span>
   </button>
-  <span aria-hidden="true">·</span>
   <button type="button" data-theme-value="system" aria-pressed="true">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor" /></svg><span>Auto</span>
   </button>

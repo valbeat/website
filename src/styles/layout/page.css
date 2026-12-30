@@ -1,0 +1,18 @@
+/* 馬を置かないページ。ブログの一覧と記事 */
+.kj-page {
+  padding-block: var(--space-4) var(--space-5);
+  padding-inline: max(var(--space-4), 4vw);
+}
+
+.kj-page > header { max-inline-size: var(--measure-tall); }
+.kj-page > main { margin-block-start: var(--space-5); }
+.kj-article { max-inline-size: var(--measure-tall); }
+
+@media (max-width: 56.25em) {
+  .kj-page {
+    padding-block-start: var(--space-3);
+    padding-inline: var(--space-3);
+  }
+
+  .kj-page > main { margin-block-start: var(--space-4); }
+}

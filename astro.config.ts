@@ -1,4 +1,8 @@
+import { satteri } from "@astrojs/markdown-satteri";
 import { defineConfig } from "astro/config";
+import { newTabLinks } from "./src/markdown/new-tab-links.ts";
+
+const site = "https://kajitack.com";
 
 // 素の HTML/CSS からの移行。JavaScript が無くても全部読める静的 HTML を配る。
 // - site: canonical / OGP url / 将来の sitemap を絶対 URL で生成するため
@@ -7,10 +11,20 @@ import { defineConfig } from "astro/config";
 //   フッターの言語/テーマスイッチャーの描画を現行とピクセル一致させる
 //   （VRT の据え置きベースラインを緑にするため）
 export default defineConfig({
-  site: "https://kajitack.com",
+  site,
   trailingSlash: "always",
   compressHTML: false,
   build: {
     format: "directory",
+  },
+  image: {
+    service: { entrypoint: "./src/image-service.ts" },
+  },
+  markdown: {
+    syntaxHighlight: false,
+    processor: satteri({
+      features: { smartPunctuation: false },
+      hastPlugins: [newTabLinks(site)],
+    }),
   },
 });

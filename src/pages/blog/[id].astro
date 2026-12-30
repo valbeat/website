@@ -1,0 +1,38 @@
+---
+import { render } from "astro:content";
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import SiteMeta from "../../components/SiteMeta.astro";
+import { type BlogPost, getPosts, isoDay, readableDay } from "../../data/blog";
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { title, description, date, updated } = post.data;
+const { Content } = await render(post);
+---
+
+<BlogLayout title={`${title} - Takuma Kajikawa`} description={description}>
+  <SiteMeta
+    slot="head"
+    path={`/blog/${post.id}/`}
+    ogTitle={title}
+    ogDescription={description}
+    article={{ published: isoDay(date), modified: updated && isoDay(updated) }}
+  />
+  <article class="kj-article">
+    <h1>{title}</h1>
+    <p class="kj-date">
+      <time datetime={isoDay(date)}>{readableDay(date)}</time>
+      {updated && <Fragment>（<time datetime={isoDay(updated)}>{readableDay(updated)}</time>に更新）</Fragment>}
+    </p>
+    <div class="kj-prose">
+      <Content />
+    </div>
+  </article>
+</BlogLayout>

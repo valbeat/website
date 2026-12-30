@@ -8,8 +8,6 @@
   margin-inline: 0 -13px;
 }
 
-.theme-switcher > [aria-hidden] { display: none; }
-
 .theme-switcher button {
   position: relative;
   display: grid;

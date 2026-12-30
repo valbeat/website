@@ -1,28 +1,37 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ThemeSwitcher from '../../components/ThemeSwitcher.astro';
-import { posts } from '../../data/blog';
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import SiteMeta from "../../components/SiteMeta.astro";
+import { getPosts, isoDay } from "../../data/blog";
 
 // 公開する記事が1件も無い間は、一覧のページも作らない（/blog/ は 404 になる）
-export function getStaticPaths() {
-  return posts.length > 0 ? [{ params: { index: undefined } }] : [];
+export async function getStaticPaths() {
+  return (await getPosts()).length > 0 ? [{ params: { index: undefined } }] : [];
 }
 
-const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const posts = await getPosts();
+const years = [...new Set(posts.map((post) => isoDay(post.data.date).slice(0, 4)))].map((year) => ({
+  year,
+  posts: posts.filter((post) => isoDay(post.data.date).startsWith(year)),
+}));
+const description = "梶川琢馬のブログの記事の一覧。";
 ---
-<BaseLayout lang="ja" title="ブログ | Takuma Kajikawa" description="梶川琢馬のブログ記事一覧。">
-  <Fragment slot="head">
-    <link rel="canonical" href="https://kajitack.com/blog/" />
-    <meta property="og:title" content="ブログ | Takuma Kajikawa" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://kajitack.com/blog/" />
-  </Fragment>
-  <main class="blog">
-    <nav aria-label="パンくずリスト"><a href="/">ホーム</a></nav>
-    <header><h1>ブログ</h1></header>
-    <ol class="post-list">
-      {sorted.map((post) => <li><time datetime={post.date}>{post.date.slice(0, 10)}</time><a href={`/blog/${post.key}/`}>{post.title}</a></li>)}
-    </ol>
-    <footer><ThemeSwitcher label="テーマ" /></footer>
-  </main>
-</BaseLayout>
+
+<BlogLayout title="Blog - Takuma Kajikawa" description={description} index>
+  <SiteMeta slot="head" path="/blog/" ogTitle="Blog - Takuma Kajikawa" ogDescription={description} />
+  <h1 class="kj-head">ブログ</h1>
+  {years.map(({ year, posts }) => (
+    <section class="kj-year">
+      <h2>{year}年</h2>
+      <ol class="kj-posts" role="list">
+        {posts.map(({ id, data }) => (
+          <li>
+            <a href={`/blog/${id}/`}>
+              <b>{data.title}</b>
+              <time datetime={isoDay(data.date)}>{isoDay(data.date).slice(5).replace("-", "/")}</time>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</BlogLayout>
