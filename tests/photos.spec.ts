@@ -1,4 +1,6 @@
 // 記事の写真。続けて書くと横に並び、空の行で分けると1枚ずつ中央に出る。押すと画面いっぱいに開く。
+import { readdirSync } from "node:fs";
+
 import { type Locator, expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 
@@ -9,6 +11,11 @@ test.use({
   locale: "ja-JP",
   contextOptions: { reducedMotion: "reduce" },
 });
+
+/** 公開する記事のうち、写真がある物 */
+const articles = readdirSync("src/content/posts", { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && readdirSync(`src/content/posts/${entry.name}`).includes("images"))
+  .map((entry) => entry.name);
 
 const boxes = (images: Locator) =>
   images.evaluateAll((els) =>
@@ -102,3 +109,20 @@ test("axe: 写真を開いた時", async ({ page }) => {
   const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze();
   expect(violations.map(({ id, nodes }) => ({ id, html: nodes.map((node) => node.html) }))).toEqual([]);
 });
+
+for (const id of articles) {
+  test(`${id}: 写真が読み込まれ、横にはみ出さない`, async ({ page }, testInfo) => {
+    await page.goto(`http://localhost:8000/posts/${id}/`);
+    const photos = page.locator(".kj-photos");
+    for (const image of await photos.locator(".kj-photo > button img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    await photos.first().evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.screenshot({ path: `current-screenshots/photos-${id}-${testInfo.project.name}.png` });
+  });
+}
