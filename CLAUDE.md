@@ -11,7 +11,7 @@ pnpm dev          # http://localhost:4321
 pnpm check        # 型とコードと CSS の検査
 pnpm build        # dist/ を作る
 pnpm test:visual  # ブラウザでの確認（ビルドも行う）
-pnpm og:generate  # tools/og/template.html から og.png を作る（macOS で実行）
+pnpm og:generate  # tools/og/template.html から og.png を作る
 ```
 
 ## 守ること
