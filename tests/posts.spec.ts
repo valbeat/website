@@ -125,7 +125,7 @@ for (const [width, height] of [
   [1920, 1080],
   [2560, 1300],
 ]) {
-  test(`記事は画面の真ん中に置き、名前とメニューは一覧と同じ所に置く ${width}x${height}`, async ({ page }, testInfo) => {
+  test(`記事と一覧は画面の真ん中に置き、名前とメニューは同じ所に置く ${width}x${height}`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "大きさは自分で決めるので1回でよい");
     await page.setViewportSize({ width, height });
     const place = (selector: string) =>
@@ -135,16 +135,21 @@ for (const [width, height] of [
       });
     const header = async () => [await place(".kj-name"), await place(".kj-menu"), await place(".theme-switcher")];
 
+    const column = () =>
+      page.locator("main").evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return [box.left, document.documentElement.clientWidth - box.right];
+      });
+
     await page.goto("/posts/");
+    await page.evaluate(() => document.fonts.ready);
     const first = await header();
+    const list = await column();
+    expect(Math.abs(list[0] - list[1])).toBeLessThanOrEqual(1);
     await page.goto(ARTICLE);
     await page.evaluate(() => document.fonts.ready);
     expect(await header()).toEqual(first);
-    const [left, right] = await page.locator(".kj-article").evaluate((el) => {
-      const box = el.getBoundingClientRect();
-      return [box.left, document.documentElement.clientWidth - box.right];
-    });
-    expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
+    expect(await column()).toEqual(list);
     await page.screenshot({ path: `current-screenshots/article-${width}x${height}.png` });
   });
 }
