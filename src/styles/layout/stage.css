@@ -5,13 +5,37 @@
 }
 
 .kj-horse {
+  /* 光の広さと中心 */
+  --sun: 56% 84% at 103% 18%;
+
   position: sticky;
   top: 0;
   height: 100svh;
   margin-bottom: -100svh;
   overflow: hidden;
-  background: var(--ink);
+  /* 馬の後ろの空。光の中心は右の端。文字の列には、地に近い色しかかからない */
+  background:
+    radial-gradient(
+      var(--sun) in oklab,
+      var(--dawn-5) 8%,
+      var(--dawn-4) 30%,
+      var(--dawn-3) 48%,
+      var(--dawn-2) 66%,
+      color-mix(in oklab, var(--dawn-1) 80%, transparent) 84%,
+      transparent
+    ),
+    radial-gradient(30% 46% at 104% 108% in oklab, var(--dawn-4), var(--dawn-3) 34%, var(--dawn-2) 66%, transparent),
+    radial-gradient(
+      40% 64% at 76% 52% in oklab,
+      color-mix(in oklab, var(--dawn-2) 75%, transparent),
+      color-mix(in oklab, var(--dawn-1) 80%, transparent) 55%,
+      transparent
+    ),
+    var(--ink);
 }
+
+/* 404 の馬の静止画は、地の色まで描いてある */
+[data-horse-view="broken"] .kj-horse { background: var(--ink); }
 
 .kj-horse img,
 .kj-horse canvas {
@@ -35,6 +59,9 @@
 
 .kj-horse canvas.on { opacity: 1; }
 
+/* 馬の周りは透けているので、動く馬が出たら静止画を隠す */
+.kj-horse:has(canvas.on:not([hidden])) img { visibility: hidden; }
+
 /* 残した枠には全部の角度の静止画があるので、今のページの物だけを出す */
 .kj-horse picture { display: none; }
 
@@ -52,6 +79,8 @@ html:not([data-theme-to])::view-transition-new(*) { animation: none !important; 
 
 @media (max-aspect-ratio: 1249/1000) {
   .kj-horse {
+    --sun: 96% 78% at 112% 4%;
+
     height: 56svh;
     margin-bottom: -56svh;
   }

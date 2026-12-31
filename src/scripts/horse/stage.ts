@@ -158,7 +158,6 @@ async function start() {
       hit: document.documentElement,
       level: 0,
       top: 0.3,
-      dof: true,
       radius: 0.5,
       soft: 0.26,
       lift: 0.085,

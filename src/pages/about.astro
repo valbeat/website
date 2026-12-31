@@ -2,9 +2,8 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteMeta from "../components/SiteMeta.astro";
 import SiteLinks from "../components/SiteLinks.astro";
-import SiteMenu from "../components/SiteMenu.astro";
+import SiteBar from "../components/SiteBar.astro";
 import FactList from "../components/FactList.astro";
-import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 import { newTab } from "../data/new-tab";
 
 const awards = [
@@ -95,11 +94,7 @@ const exhibitions = [
 
   <article class="kj-section kj-lead" data-horse-view="side" data-horse-light="rim">
     <div class="kj-panel">
-      <div class="kj-who">
-        <h1><a href="/">梶川 琢馬</a></h1>
-        <ThemeSwitcher label="テーマ" />
-      </div>
-      <SiteMenu current="/about/" />
+      <SiteBar current="/about/" heading />
       <p class="kj-role">TechBowl VP of Technology</p>
       <SiteLinks />
 

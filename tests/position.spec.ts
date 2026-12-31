@@ -8,7 +8,7 @@ const pages = ["/", "/about/", "/talks/", "/posts/"];
 
 /** 名前、メニュー、明暗の切り替えの位置 */
 const places = () =>
-  [".kj-who > :first-child", ".kj-menu", ".theme-switcher"].map((selector) => {
+  [".kj-name", ".kj-menu", ".theme-switcher"].map((selector) => {
     const { x, y } = document.querySelector(selector)!.getBoundingClientRect();
     return { selector, x: Math.round(x), y: Math.round(y) };
   });
@@ -26,6 +26,8 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height });
     await page.goto(pages[0]);
     const first = await page.evaluate(places);
+    // 名前とメニューと切り替えは、画面の上の1行に並ぶ
+    for (const { y, selector } of first) expect(y, selector).toBeLessThan(48);
     for (const path of pages) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
@@ -56,7 +58,7 @@ test("肩書と外部のリンクの列は、Profile だけに置く", async ({ 
 test("画面に出る名前は旧字の琢（U+FA4A）で書く", async ({ page }) => {
   for (const path of pages) {
     await page.goto(path);
-    await expect(page.locator(".kj-who > :first-child"), path).toHaveText("梶川 \u{FA4A}馬");
+    await expect(page.locator(".kj-name"), path).toHaveText("梶川 \u{FA4A}馬");
     expect(await page.locator("body").innerText(), path).not.toContain("\u7422");
   }
 });

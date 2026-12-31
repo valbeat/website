@@ -18,6 +18,11 @@
   --p-dark-spectral-5: #2ecbe8;
   --p-dark-spectral-6: #6a5cff;
   --p-dark-spectral-7: #c44dff;
+  --p-dark-dawn-1: #0e1330;
+  --p-dark-dawn-2: #2b2a6b;
+  --p-dark-dawn-3: #8a3b7a;
+  --p-dark-dawn-4: #f0652f;
+  --p-dark-dawn-5: #ffc07a;
   --p-light-ink: #f2f0ea; /** ページ地。温かい白 */
   --p-light-carbon: #e8e5dd; /** サーフェス・カード */
   --p-light-panel: #ece9e2; /** 部品タイルの地 */
@@ -26,5 +31,10 @@
   --p-light-muted: #5f5f68; /** 二次テキスト */
   --p-light-faint: #6a6a72; /** システムラベル・三次情報。テキストとしては --p-light-ink 地専用 */
   --p-light-signature: #b84a00; /** フォーカスの枠。白い地で読めるように濃くした橙 */
+  --p-light-dawn-1: #f7ddc9;
+  --p-light-dawn-2: #f5b79a;
+  --p-light-dawn-3: #d59ac2;
+  --p-light-dawn-4: #9a92da;
+  --p-light-dawn-5: #6f86d8;
   --font-family-mono: 'JetBrains Mono', monospace; /** System / Telemetry。機械の声＝等幅（確定）。Display / Body は未定 */
 }
