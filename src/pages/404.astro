@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import SiteMenu from "../components/SiteMenu.astro";
 ---
 
 <SiteLayout
@@ -11,9 +12,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   <article class="kj-top">
     <div class="kj-panel">
       <h1 class="kj-head">ページが見つかりません</h1>
-      <ul class="kj-links" role="list">
-        <li><a href="/">トップに戻る</a></li>
-      </ul>
+      <SiteMenu />
     </div>
   </article>
 </SiteLayout>
