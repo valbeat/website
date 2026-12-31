@@ -14,4 +14,5 @@
   --glow-3: light-dark(var(--p-light-dawn-5), var(--p-dark-dawn-5));
   --glow: linear-gradient(100deg in oklab, var(--glow-1), var(--glow-2) 40%, var(--glow-3));
   --on-glow: var(--p-dark-ink);
+  --box: center / 100% var(--box-size) no-repeat linear-gradient(var(--ink), var(--ink));
 }

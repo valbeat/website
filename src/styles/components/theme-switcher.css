@@ -2,6 +2,7 @@
   display: flex;
   margin-block: -12px;
   margin-inline: 0 -13px;
+  background: var(--box);
 }
 
 .theme-switcher button {
@@ -16,6 +17,8 @@
   color: var(--paper);
   cursor: pointer;
 }
+
+.theme-switcher button:focus-visible { outline-offset: -7px; }
 
 .theme-switcher svg {
   inline-size: 18px;
@@ -43,4 +46,8 @@
   block-size: 1px;
   background: currentColor;
   content: "";
+}
+
+@media (forced-colors: active) {
+  .theme-switcher { background: none; }
 }

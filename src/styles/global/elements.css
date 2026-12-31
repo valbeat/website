@@ -28,13 +28,13 @@
 :where(a, .kj-posts span) {
   margin-inline: -4px;
   padding-inline: 4px;
-  background: no-repeat 0 50% / 0 1.65em;
+  background: no-repeat 0 50% / 0 var(--fill, 1.65em);
   transition: background-size 0.25s ease-out;
 }
 
 :where(a:is(:active, :focus-visible), .kj-posts a:is(:active, :focus-visible) span) {
   background-image: var(--glow);
-  background-size: 100% 1.65em;
+  background-size: 100% var(--fill, 1.65em);
   color: var(--on-glow);
   text-decoration-color: transparent;
 }
@@ -42,7 +42,7 @@
 @media (hover: hover) {
   :where(a:hover, .kj-posts a:hover span) {
     background-image: var(--glow);
-    background-size: 100% 1.65em;
+    background-size: 100% var(--fill, 1.65em);
     color: var(--on-glow);
     text-decoration-color: transparent;
   }
