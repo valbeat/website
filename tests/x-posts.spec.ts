@@ -79,7 +79,7 @@ test("X を読み込めない時は、リンクのまま残る", async ({ page }
   await expect(link(page)).toBeVisible();
 });
 
-test("最初のポストの前に、送られる情報と止め方の説明が1つ出る", async ({ page }) => {
+test("最初のポストの前に、送られる情報と止め方の説明が1つ出る", async ({ page }, testInfo) => {
   await serve(page);
   await page.goto(ARTICLE);
   const notice = page.locator(".kj-x-notice");
@@ -98,6 +98,8 @@ test("最初のポストの前に、送られる情報と止め方の説明が1�
     (el) => el.getBoundingClientRect().bottom <= document.querySelector(".kj-x-post")!.getBoundingClientRect().top,
   );
   expect(above).toBe(true);
+  await notice.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `current-screenshots/x-notice-${testInfo.project.name}.png` });
 });
 
 test("ポストの無いページでは、X につながない", async ({ page }) => {
