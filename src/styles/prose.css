@@ -42,4 +42,12 @@
   block-size: auto;
 }
 
+.kj-prose .kj-person img {
+  display: inline-block;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-inline: 0.15em 0.3em;
+  vertical-align: -0.25em;
+}
+
 .kj-prose pre { overflow-x: auto; }

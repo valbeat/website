@@ -11,6 +11,7 @@ description: "画面テストだけで使う見本の記事。公開するサイ
 
 - サイトの中のページへのリンク: [Talks](/talks/)
 - 別のサイトへのリンク: [example.com](https://example.com/)
+- 人のページへのリンク: GitHubの[見本さん](https://github.com/example)と、Xの[見本さん](https://x.com/example)
 - **太い字**と、"引用符"と、2つの記号 -- を、書いたとおりに出す
 
 ### 番号の付いたリスト
