@@ -5,8 +5,7 @@
   padding-inline: var(--edge);
 }
 
-/* 記事は、文字の列を画面の真ん中に置く */
-.kj-article {
+.kj-page > main {
   max-inline-size: var(--measure-tall);
   margin-inline: auto;
 }

@@ -1,7 +1,6 @@
 .kj-year {
   display: grid;
   grid-template-columns: 6rem minmax(0, 1fr);
-  max-inline-size: var(--measure-list);
 }
 
 .kj-year + .kj-year { margin-block-start: var(--space-5); }

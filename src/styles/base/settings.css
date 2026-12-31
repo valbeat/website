@@ -33,7 +33,6 @@
   --tap-size: 44px;
   --measure: 35rem;
   --measure-tall: 40rem;
-  --measure-list: 46rem;
 
   /* 横長の画面で、上の名前とメニューのために空ける高さ */
   --bar-space: max(150px, 9rem);
