@@ -314,5 +314,38 @@
       "name": "サポーターズCoLab勉強会",
       "url": "https://supporterz-seminar.connpass.com/event/61437/"
     }
+  },
+  {
+    "date": "2015-03-28",
+    "title": "T-chan!",
+    "event": {
+      "name": "Hack U KOSEN 2014",
+      "url": "https://hacku.yahoo.co.jp/kosen2014/"
+    },
+    "slides": "https://www.slideshare.net/slideshow/tchan/46394063"
+  },
+  {
+    "date": "2014-09-20",
+    "title": "校舎を再現したFPSの制作!!!",
+    "event": {
+      "name": "HCCC 学生作品展示会"
+    },
+    "slides": "https://www.slideshare.net/slideshow/hccc-fps/39324090"
+  },
+  {
+    "date": "2013-12",
+    "title": "金沢散策",
+    "event": {
+      "name": "KANAZAWA スマホアプリコンテスト2013"
+    },
+    "slides": "https://www.slideshare.net/slideshow/ss-28949712/28949712"
+  },
+  {
+    "date": "2012-10-13",
+    "title": "Care+ きになる雰囲気をセンサーで擬人化",
+    "event": {
+      "name": "全国高専プログラミングコンテスト 第23回"
+    },
+    "slides": "https://www.slideshare.net/slideshow/23-17062370/17062370"
   }
 ]

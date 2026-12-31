@@ -1,16 +1,23 @@
 // 手で足す登壇の記録（talks.json）の書き間違いと、Talks の行の確認
 import { expect, test } from "@playwright/test";
+import { shortDate } from "../src/data/record-date.ts";
 import { talks } from "../src/data/talks.ts";
 
 test.describe("記録", () => {
   test.skip(({ isMobile }) => isMobile, "画面を使わないので1回でよい");
 
-  test("every date is a real YYYY-MM-DD", () => {
+  test("every date is a real YYYY-MM-DD or YYYY-MM", () => {
     const wrong = talks.filter(({ date }) => {
-      const time = Date.parse(`${date}T00:00:00Z`);
-      return Number.isNaN(time) || new Date(time).toISOString().slice(0, 10) !== date;
+      const day = date.length === 7 ? `${date}-01` : date;
+      const time = Date.parse(`${day}T00:00:00Z`);
+      return Number.isNaN(time) || new Date(time).toISOString().slice(0, 10) !== day;
     });
     expect(wrong).toEqual([]);
+  });
+
+  test("日の分からない記録は、月だけを出す", () => {
+    expect(shortDate("2026-12-05")).toBe("12/05");
+    expect(shortDate("2013-09")).toBe("9月");
   });
 
   test("every talk has a title and an event", () => {

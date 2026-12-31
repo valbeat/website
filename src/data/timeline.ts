@@ -1,30 +1,17 @@
 import { getPosts, isoDay } from "./posts";
 import { parseNoteRss } from "./note-rss";
+import { placeOf } from "./places";
 import { talks } from "./talks";
 import records from "./timeline.json";
 
 export interface TimelineEntry {
-  /** YYYY-MM-DD */
+  /** YYYY-MM-DD。日の分からない物は YYYY-MM */
   date: string;
   title: string;
   url: string;
   place: string;
   /** このサイトの中のページ */
   own?: true;
-}
-
-const places: Record<string, string> = {
-  "speakerdeck.com": "Speaker Deck",
-  "zenn.dev": "Zenn",
-  "qiita.com": "Qiita",
-  "note.com": "note",
-};
-
-function placeOf(url: string): string {
-  const { hostname } = new URL(url);
-  const place = places[hostname];
-  if (!place) throw new Error(`timeline: 置き場所の名前が無い: ${hostname}`);
-  return place;
 }
 
 const isNote = ({ url }: { url: string }) => new URL(url).hostname === "note.com";

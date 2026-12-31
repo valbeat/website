@@ -2,6 +2,8 @@
 // 登壇の1年分。1行は日付、題名、催し、動画。題名はスライドへ、催しの名前は催しのページへつなぐ。
 import RecordTitle from "./RecordTitle.astro";
 import { newTab } from "../data/new-tab";
+import { placeOf } from "../data/places";
+import { shortDate } from "../data/record-date";
 import type { Talk } from "../data/talks";
 
 interface Props {
@@ -18,9 +20,9 @@ const { year, entries } = Astro.props;
     {
       entries.map(({ date, title, event, slides, video }) => (
         <li>
-          <time datetime={date}>{date.slice(5).replace("-", "/")}</time>
+          <time datetime={date}>{shortDate(date)}</time>
           <div>
-            {slides ? <RecordTitle title={title} url={slides} place="Speaker Deck" /> : title}
+            {slides ? <RecordTitle title={title} url={slides} place={placeOf(slides)} /> : title}
             <small>
               {event.url ? <a href={event.url} {...newTab}>{event.name}</a> : event.name}
               {video && <a href={video} {...newTab} aria-label={`${event.name}の動画`}>動画</a>}
