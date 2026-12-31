@@ -10,6 +10,13 @@
 .kj-menu li,
 .kj-links li { display: flex; }
 
+.kj-menu { --fill: var(--box-size); }
+
+.kj-menu li {
+  margin-inline: -8px;
+  background: var(--box);
+}
+
 @media (min-width: 1200px) and (min-aspect-ratio: 5/4) {
   .kj-links {
     inline-size: calc(100% + 80px);
@@ -26,14 +33,26 @@
 }
 
 .kj-menu a,
+.kj-menu span,
 .kj-links a {
   min-inline-size: calc(var(--tap-size) + 16px);
-  margin-inline: -8px;
   padding-inline: 8px;
+}
+
+.kj-menu a { margin-inline: 0; }
+.kj-links a { margin-inline: -8px; }
+
+.kj-menu a:focus-visible {
+  outline-color: var(--on-glow);
+  outline-offset: -7px;
 }
 
 .kj-menu a[aria-current] { text-decoration: none; }
 .kj-menu span { color: var(--muted); }
+
+@media (forced-colors: active) {
+  .kj-menu li { background: none; }
+}
 
 .kj-fav {
   inline-size: 16px;

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import sharp from "sharp";
 
 const LINKS = [
   ["/", ".kj-title"],
@@ -65,3 +66,46 @@ for (const colorScheme of ["dark", "light"] as const) {
     expect(lowest).toBeGreaterThanOrEqual(4.5);
   });
 }
+
+for (const colorScheme of ["dark", "light"] as const) {
+  for (const path of ["/", "/about/", "/talks/"]) {
+    test(`メニューと切り替えの後ろは、地の色だけ ${colorScheme} ${path}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const boxes = await page.locator(".kj-menu a, .theme-switcher svg").evaluateAll((els) =>
+        els.map((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const { x, y, width, height } = (el.matches("svg") ? el : range).getBoundingClientRect();
+          return { x: Math.ceil(x), y: Math.ceil(y), width: Math.floor(width) - 1, height: Math.floor(height) - 1 };
+        }));
+      expect(boxes).toHaveLength(7);
+      await page.addStyleTag({
+        content: ".kj-bar * { color: transparent !important; text-decoration: none !important; }",
+      });
+      for (const clip of boxes) {
+        const { channels } = await sharp(await page.screenshot({ clip })).removeAlpha().stats();
+        expect(channels.map(({ min, max }) => max - min)).toEqual([0, 0, 0]);
+      }
+    });
+  }
+}
+
+test("キーボードで選んだ枠は、箱の中に出る", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/about/");
+  await page.keyboard.press("Tab");
+  for (const selector of [".kj-menu a", ".theme-switcher button"]) {
+    const target = page.locator(selector).first();
+    await target.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
+    const { offset, width } = await target.evaluate((el) => {
+      const { outlineOffset, outlineWidth } = getComputedStyle(el);
+      return { offset: Number.parseFloat(outlineOffset), width: Number.parseFloat(outlineWidth) };
+    });
+    expect(width).toBe(2);
+    expect(offset + width).toBeLessThanOrEqual(-5);
+  }
+});
