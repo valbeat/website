@@ -15,7 +15,7 @@ const service: LocalImageService = {
       options.width = width;
       options.height = Math.round((width * src.height) / src.width);
       options.widths = WIDTHS.filter((size) => size < width).concat(width);
-      options.sizes = SIZES;
+      options.sizes ??= SIZES;
     }
     return sharpService.validateOptions?.(options, ...rest) ?? options;
   },
