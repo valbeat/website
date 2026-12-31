@@ -77,7 +77,10 @@ for (const javaScriptEnabled of [true, false]) {
     await open.click();
     await expect(zoom).toBeVisible();
     const { width, height } = page.viewportSize()!;
-    expect(await zoom.boundingBox()).toEqual({ x: 0, y: 0, width, height });
+    const box = (await zoom.boundingBox())!;
+    expect(box).toMatchObject({ x: 0, y: 0, height });
+    // スクロールバーの幅は空けておく。ページが横にずれない
+    expect(width - box.width).toBeLessThan(20);
     await expect(zoom.getByRole("button", { name: "閉じる" })).toBeFocused();
     await page.screenshot({ path: `current-screenshots/photo-zoom-${testInfo.project.name}.png` });
     await zoom.getByRole("button", { name: "閉じる" }).click();

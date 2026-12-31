@@ -81,6 +81,11 @@
   font-size: 0.8125rem;
 }
 
+/* popover に対応していないブラウザでは、大きい写真を本文に出さない */
+@supports not selector(:popover-open) {
+  .kj-zoom { display: none; }
+}
+
 /* 開いている間は、後ろのページを動かさない */
 :root:has(.kj-zoom:popover-open) {
   overflow: hidden;
