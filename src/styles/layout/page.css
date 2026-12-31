@@ -6,7 +6,12 @@
 
 .kj-page > header { max-inline-size: var(--column); }
 .kj-page > main { margin-block-start: var(--space-5); }
-.kj-article { max-inline-size: var(--measure-tall); }
+
+/* 記事は、文字の列を画面の真ん中に置く */
+.kj-article {
+  max-inline-size: var(--measure-tall);
+  margin-inline: auto;
+}
 
 @media (max-aspect-ratio: 1249/1000) {
   .kj-page {

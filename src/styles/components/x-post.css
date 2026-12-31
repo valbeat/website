@@ -14,4 +14,5 @@
   inline-size: 100%;
 }
 
-.kj-x-post .twitter-tweet { margin-block: 0 !important; }
+/* X の表示は550pxより広がらないので、記事の列の真ん中に置く */
+.kj-x-post .twitter-tweet { margin: 0 auto !important; }
