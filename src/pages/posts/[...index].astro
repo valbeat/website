@@ -3,7 +3,6 @@ import PostsLayout from "../../layouts/PostsLayout.astro";
 import SiteMeta from "../../components/SiteMeta.astro";
 import { getPosts, isoDay } from "../../data/posts";
 
-// 公開する記事が1件も無い間は、一覧のページも作らない（/posts/ は 404 になる）
 export async function getStaticPaths() {
   return (await getPosts()).length > 0 ? [{ params: { index: undefined } }] : [];
 }

@@ -40,7 +40,6 @@
 
 .kj-log time { white-space: nowrap; }
 
-/* 題名の前に、行き先の印の幅を空ける。印の無い行も、題名の左端がそろう */
 .kj-log li > div {
   position: relative;
   padding-inline-start: 1.5rem;
@@ -53,7 +52,6 @@
   line-height: 1.6;
 }
 
-/* 催しと動画のリンクは同じ形が続くので、下線を普段は薄くする */
 .kj-log small a {
   padding-block: 2px;
   text-decoration-color: var(--line);
@@ -72,7 +70,6 @@
 .kj-title:hover,
 .kj-title:focus-visible { text-decoration: underline 1px; }
 
-/* 同じ印が続くので普段は薄くし、選んだ行だけ元の濃さに戻す */
 .kj-log .kj-fav {
   position: absolute;
   inset-block-start: calc((1lh - 16px) / 2);

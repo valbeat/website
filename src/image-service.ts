@@ -1,11 +1,9 @@
 import type { ImageTransform, LocalImageService } from "astro";
 import sharpService from "astro/assets/services/sharp";
 
-/** 記事の文章の幅（40rem）の2倍まで。それより大きい画像は縮める */
 const WIDTHS = [640, 1280];
 const SIZES = "(min-width: 45rem) 40rem, 100vw";
 
-/** 記事の画像を、画面の広さに合わせて選べる大きさで出す */
 const service: LocalImageService = {
   ...sharpService,
   validateOptions(options: ImageTransform, ...rest) {

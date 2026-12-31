@@ -1,11 +1,9 @@
-/* 記事の写真。src/markdown/photos.ts が、画像だけの段落から作る */
 .kj-prose > .kj-photos {
   display: grid;
   gap: var(--space-2);
   margin-block: var(--space-3);
 }
 
-/* 列の中の写真は、幅を縦横の比で分けて、高さをそろえる。元の画像より大きくはしない */
 .kj-photo-row {
   --photo-height: min(60svh, 36rem, var(--limit));
 
@@ -17,7 +15,6 @@
 }
 
 .kj-photo {
-  /* 足して1より小さいと余りが出るので、100倍して分ける */
   flex: calc(var(--ratio) * 100) 1 0;
   margin: 0;
 }
@@ -47,7 +44,6 @@
   text-align: center;
 }
 
-/* 写真を押した時に、画面いっぱいに出す面。写真のどこを押しても閉じる */
 .kj-zoom {
   position: fixed;
   inset: 0;
@@ -81,17 +77,14 @@
   font-size: 0.8125rem;
 }
 
-/* popover に対応していないブラウザでは、大きい写真を本文に出さない */
 @supports not selector(:popover-open) {
   .kj-zoom { display: none; }
 }
 
-/* 開いている間は、後ろのページを動かさない */
 :root:has(.kj-zoom:popover-open) {
   overflow: hidden;
   scrollbar-gutter: stable;
 }
 
-/* Tab で、写真に隠れた後ろのリンクへ移らないようにする */
 :root:has(.kj-zoom:popover-open) body { visibility: hidden; }
 .kj-zoom:popover-open { visibility: visible; }

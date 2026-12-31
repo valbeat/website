@@ -1,4 +1,3 @@
-/** 記録の行き先の名前。鍵は URL のホスト名 */
 const places: Record<string, string> = {
   "speakerdeck.com": "Speaker Deck",
   "www.slideshare.net": "SlideShare",

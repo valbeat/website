@@ -1,3 +1,2 @@
-/* 明暗で片方だけ出す画像。馬の picture は stage.css が決める */
 img.kj-on-dark { display: var(--on-dark); }
 img.kj-on-light { display: var(--on-light); }

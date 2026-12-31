@@ -1,6 +1,5 @@
 import { darkIconUrl, imageType, pickIconUrl } from "./icon-link";
 
-/** ビルドの時に favicon を取りに行くサイト。鍵は記録やリンクに書く URL のホスト名 */
 const sites: Record<string, { name: string; page: string; hasDark?: true }> = {
   "github.com": { name: "github", page: "https://github.com/", hasDark: true },
   "twitter.com": { name: "x", page: "https://x.com/" },
@@ -12,7 +11,6 @@ const sites: Record<string, { name: string; page: string; hasDark?: true }> = {
 };
 
 interface Icon {
-  /** /favicons/ の下での名前 */
   file: string;
   body: ArrayBuffer;
 }
@@ -20,7 +18,6 @@ interface Icon {
 export interface Favicon {
   host: string;
   icon: Icon;
-  /** 暗い画面用が別にあるサイトだけ */
   dark?: Icon;
 }
 
@@ -43,7 +40,6 @@ async function load(
   { name, page, hasDark }: (typeof sites)[string],
 ): Promise<Favicon | undefined> {
   try {
-    // トップのページを見せてくれないサイトでも、標準の置き場所なら取れることがある
     const html = await get(page).then((response) => response.text(), () => "");
     const url = pickIconUrl(html, page);
     const [icon, dark] = await Promise.all([
@@ -57,7 +53,6 @@ async function load(
   }
 }
 
-/** 取れた favicon。取れなかったサイトは入らない */
 export const favicons: Favicon[] = (
   await Promise.all(Object.entries(sites).map(([host, site]) => load(host, site)))
 ).filter((icon) => icon !== undefined);

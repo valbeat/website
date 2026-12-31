@@ -1,11 +1,9 @@
-/* 馬を置かないページ。記事とその一覧。名前とメニューの位置は、馬のあるページと同じにする */
 .kj-page {
   position: relative;
   padding-block: var(--bar-space) var(--space-5);
   padding-inline: var(--edge);
 }
 
-/* 記事は、文字の列を画面の真ん中に置く */
 .kj-article {
   max-inline-size: var(--measure-tall);
   margin-inline: auto;

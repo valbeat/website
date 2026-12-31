@@ -1,4 +1,3 @@
-// ブラウザの設定で、文字の大きさを 16px から 24px に変えた人の画面を確かめる。
 import { expect, test } from "@playwright/test";
 
 const SCALE = 24 / 16;
@@ -18,7 +17,6 @@ for (const path of ["/", "/about/", "/talks/", "/404.html"]) {
     await client.send("Page.setFontSizes", { fontSizes: { standard: 24 } });
     await expect.poll(async () => Math.min(...(await sizes()))).toBeGreaterThan(Math.min(...before));
 
-    // 細い画面用の並びに変わると、名前と文章だけ 17px 相当から 16px 相当になる
     const after = await sizes();
     after.forEach((size, i) => {
       expect(size).toBeGreaterThanOrEqual(before[i] * SCALE * (16 / 17) - 0.1);
@@ -31,7 +29,6 @@ for (const path of ["/", "/about/", "/talks/", "/404.html"]) {
     );
     expect(overflow).toBeLessThanOrEqual(0);
 
-    // 枠の中で切れている文字が無い
     const cut = await page.locator("main .kj-panel *").evaluateAll((els) =>
       els
         .filter((el) => !el.closest(".theme-switcher"))

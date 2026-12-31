@@ -1,6 +1,3 @@
-// tokens.json の色ペアが WCAG 2.1 のコントラスト基準を満たすか検証する。
-// 失敗があれば exit 1（生成パイプラインと同様、CI / pre-commit で回す前提）。
-// 基準: テキスト AA = 4.5 / 大きいテキスト・UI 部品・グラフィック (1.4.11) = 3.0
 import { readFileSync } from 'node:fs';
 
 type Tokens = { [key: string]: Tokens } & { $value?: string };
@@ -28,7 +25,6 @@ const ratio = (fg: string, bg: string) => {
 
 const cssName = (path: string) => `--p-${path.replace(/^color\./, 'dark.').replaceAll('.', '-')}`;
 
-// [前景, 背景, 要求比, 用途]
 const PAIRS: [fg: string, bg: string, need: number, usage: string][] = [
   ['color.paper', 'color.ink', 4.5, '本文テキスト'],
   ['color.paper', 'color.carbon', 4.5, '本文テキスト（カード上）'],

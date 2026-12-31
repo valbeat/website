@@ -1,15 +1,10 @@
 ---
-// SEO / OGP メタ。canonical・OGP・Twitter Card・JSON-LD を出力する。
 import { profiles } from "../data/profiles";
 
 interface Props {
-  /** OGP 用の短い説明（本文用 description とは別文言） */
   ogDescription: string;
-  /** サイト内の場所（例: /about/）。省くとトップ */
   path?: string;
-  /** OGP の題。省くとサイト名 */
   ogTitle?: string;
-  /** 記事の日付。書くと、記事のページとして出す */
   article?: { published: string; modified?: string };
 }
 

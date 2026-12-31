@@ -1,13 +1,5 @@
 name: zizmor
 
-# Static analysis for GitHub Actions workflows. Catches things like:
-#   - unpinned action references
-#   - template-injection via ${{ }} into shell
-#   - excessive GITHUB_TOKEN permissions
-#   - artifact poisoning patterns
-# Same tool CodeRabbit already runs internally; running it ourselves makes
-# the failure mode visible in CI rather than as a review-time comment.
-
 on:
   pull_request:
     paths:
@@ -27,11 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      # zizmor-action は結果を SARIF として Code Scanning にアップロードするため
-      # security-events: write が必要（無いと upload-sarif が
-      # "Resource not accessible by integration" で失敗する）
       security-events: write
-      # upload-sarif がワークフロー実行情報を読むのに必要
       actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -1,4 +1,3 @@
-// サイトマップ、Atom、年ごとの記録に、公開しているページと記事がそろうかの確認。
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
@@ -6,7 +5,6 @@ test.skip(({ isMobile }) => isMobile, "画面の広さで変わらないので1�
 
 const SAMPLE = "http://localhost:8001";
 
-/** 組み立てたページのうち、検索に出す物の canonical */
 function canonicals(dist: string): string[] {
   return readdirSync(dist, { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith(".html"))
@@ -59,7 +57,6 @@ test("Atom に、RFC 4287 で必ず要る物がそろう", async ({ page }) => {
   }, href!);
 
   const list = "https://kajitack.com/posts/";
-  // 住所を変えても、id は変えない
   const name = "https://kajitack.com/blog/";
   expect(feed).toMatchObject({
     broken: null,
@@ -98,7 +95,6 @@ test("src/content/posts の記事が、全部ページになり、一覧と Atom
     (entry) => entry.match(/<link [^>]*href="https:\/\/kajitack\.com([^"]+)"/)?.[1] ?? "link が無い",
   );
   expect(links.toSorted()).toEqual(names.toSorted());
-  // id は、住所を変える前の形のまま
   const ids = entries.map(
     (entry) => entry.match(/<id>https:\/\/kajitack\.com([^<]+)<\/id>/)?.[1] ?? "id が無い",
   );

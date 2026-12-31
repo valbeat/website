@@ -1,29 +1,21 @@
-// 馬の舞台。先に出ている静止画の上に、動かせる環境でだけ canvas を重ねる。
-// - 普段は描き直さない。触れた時、スクロールした時、ページを移る時だけ動く
-// - 動きを減らす設定、WebGL2 か GPU が無い環境では何もしない（静止画のまま）
-// - 馬のデータと描画は大きいので、必要になってから読み込む
 import { CAMERAS, NEAR_GAP, NEAR_REACH } from "./cameras.ts";
 import { SCENE_SCROLL, sceneStarts } from "./scroll.ts";
 import type { Camera, Horse, LightName } from "./engine.ts";
 import type { Vec3 } from "./mesh.ts";
 
-/** 光が広がり始める、目のブロックの位置 */
 const EYE: Vec3 = [0, -1.21, 2.28];
-/** ページを移る時に、次の角度へ回る長さ（ミリ秒） */
 const TURN_MS = 900;
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const wideScreen = matchMedia("(min-aspect-ratio: 3/2)");
 const lightScheme = matchMedia("(prefers-color-scheme: light)");
 
-/** 動く馬。静止画だけの間は無い */
 let live: { horse: Horse; mix: typeof import("./engine.ts").mix } | null = null;
 let turning: { camera: Camera; light: number; progress: number } | null = null;
 let starting = false;
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
-/** 今のページの場面。<main> の中の data-horse-view と data-horse-light を上から並べる */
 const scenes = () =>
   [...document.querySelectorAll<HTMLElement>("main [data-horse-view]")].map((el) => ({
     el,
@@ -31,7 +23,6 @@ const scenes = () =>
     light: (el.dataset.horseLight || "studio") as LightName,
   }));
 
-/** 地の色。枠の背景色から読む。--ink を直接読むと、選ばれた色ではなく式の文字が返る */
 function ground(): Vec3 {
   const stage = document.querySelector("[data-horse-stage]");
   const value = stage ? getComputedStyle(stage).backgroundColor : "";
@@ -39,11 +30,9 @@ function ground(): Vec3 {
   return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : [10, 10, 11];
 }
 
-/** 明るい画面で使う光。ここに無い光は、明暗のどちらでも同じ */
 const ON_LIGHT: Partial<Record<LightName, LightName>> = { studio: "day", rim: "studio" };
 const fitLight = (light: LightName) => (ground()[0] > 127 && ON_LIGHT[light]) || light;
 
-/** near の馬を、文字の右に空いた幅まで大きくする。静止画の大きさ（stage.css）と同じ計算 */
 function fillWidth(h: number, el: HTMLElement): Camera {
   const { near, nearWide } = CAMERAS;
   const panel = el.querySelector(".kj-panel");
@@ -60,14 +49,12 @@ function fillWidth(h: number, el: HTMLElement): Camera {
   };
 }
 
-/** 縦長の枠では、スマホ用のカメラにする */
 function cameraFor(horse: Horse, { view, el }: { view: string; el: HTMLElement }) {
   const { clientWidth: w, clientHeight: h } = horse.cv;
   if (view === "near" && wideScreen.matches) return fillWidth(h, el);
   return (w / h < 1.1 && CAMERAS[`${view}Phone`]) || CAMERAS[view];
 }
 
-/** カメラを馬のまわりの弧に沿って動かす。まっすぐ動かすと途中で近づきすぎ、文字に重なる */
 function arc(camera: Camera, from: Camera, to: Camera, t: number): Camera {
   const offset = (c: Camera) => c.eye.map((x, i) => x - c.tgt[i]);
   const a = offset(from);
@@ -80,7 +67,6 @@ function arc(camera: Camera, from: Camera, to: Camera, t: number): Camera {
   return { ...camera, eye: [along(0), along(1), along(2)] };
 }
 
-/** スクロールの位置から、カメラと光を決める。ページを移っている途中なら、そこへ向かう途中を見せる */
 function update() {
   if (!live) return;
   const { horse, mix } = live;
@@ -114,7 +100,6 @@ function update() {
   horse.light(t > 0.5 ? nextLight : light, [turning.light, eased]);
 }
 
-/** ページを移った直後に呼ぶ。今の姿から、光を広げながら次のページの角度へ回る */
 function turn() {
   if (!live) return;
   const [a, b, t] = live.horse.lt;
@@ -132,7 +117,6 @@ function turn() {
   requestAnimationFrame(step);
 }
 
-/** icon の光を使うページでだけ、凹凸と明暗の画像を読み込む */
 async function loadIcon() {
   if (!scenes().some(({ light }) => light === "icon")) return;
   await import("./icon.ts");
@@ -147,7 +131,6 @@ async function start() {
   canvas.setAttribute("aria-hidden", "true");
   try {
     const engine = await import("./engine.ts");
-    // 読み込みを待つ間に、動きを減らす設定へ変わることがある
     if (reducedMotion.matches) return;
     stage.append(canvas);
     const first = scenes().at(0);
@@ -168,7 +151,6 @@ async function start() {
     update();
     await loadIcon();
   } catch {
-    // WebGL2 や GPU が無い時など。静止画のままにする
     canvas.remove();
     live = null;
   } finally {

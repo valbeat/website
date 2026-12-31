@@ -1,4 +1,3 @@
-/* 明暗を替える時の動き（src/scripts/theme-motion.ts）。動かすのは明るい方だけで、暗い方は後ろで止めておく */
 html[data-theme-to]::view-transition-old(root),
 html[data-theme-to]::view-transition-new(root) {
   animation: none;

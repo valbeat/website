@@ -1,19 +1,10 @@
-# pnpm の設定置き場（ワークスペース運用はしていない）。
-# 新規公開された依存は 72 時間（4320 分）経過してからインストールする。
 minimumReleaseAge: 4320
 
-# ビルドスクリプトを持つ推移的依存は、
-# .npmrc の ignore-scripts=true の方針どおり実行を「拒否」する。
-# 明示しないと pnpm 11 はインストールを ERR_PNPM_IGNORED_BUILDS で失敗させる。
-# workerd は optionalDependencies からバイナリを取得する。
-# style-dictionary とその推移的依存 @bundled-es-modules/glob も同方針で拒否
-# （どちらもビルドスクリプト無しで動作することを tokens:build の実行で確認済み）。
 allowBuilds:
   '@bundled-es-modules/glob': false
   sharp: false
   style-dictionary: false
   workerd: false
-# 推移的依存を更新版以上に揃える。
 overrides:
   undici@>=7.0.0 <7.30.1: ^7.30.1
   undici@>=8.0.0 <8.12.2: ^8.12.2

@@ -1,9 +1,3 @@
-// Functional tests for the theme switcher's interaction with the two
-// <meta name="theme-color"> tags. The site renders correctly via CSS in all
-// modes, but the meta tags drive the browser chrome (address bar, status
-// bar) color. We need the meta values to stay consistent with what the user
-// will actually see — even when the OS theme changes mid-session while the
-// switcher is on "Auto".
 import { expect, test, type Page } from "@playwright/test";
 
 function readMetas(page: Page) {
@@ -28,8 +22,6 @@ test.describe("theme-color meta tracking", () => {
       { media: "(prefers-color-scheme: dark)", content: "#0a0a0b" },
     ]);
 
-    // The OS flips to dark. The browser will switch to the dark-media meta;
-    // its content must already be the dark color.
     await page.emulateMedia({ colorScheme: "dark" });
     expect(await readMetas(page)).toEqual([
       { media: "(prefers-color-scheme: light)", content: "#f2f0ea" },
@@ -139,7 +131,6 @@ test.describe("theme-color meta tracking", () => {
   });
 });
 
-// 馬の描画は、枠の背景色を rgb(r, g, b) の形で読む（src/scripts/horse/stage.ts の ground）。
 test.describe("明暗と色", () => {
   const light = "rgb(242, 240, 234)";
   const dark = "rgb(10, 10, 11)";
@@ -166,7 +157,6 @@ test.describe("明暗と色", () => {
   }
 });
 
-/** ボタンを押し、動きの途中（丸が画面の3分の1ほどの所）で止める。動いた疑似要素の名前を返す */
 const pressAndHold = (page: Page, value: string) =>
   page.evaluate(async (theme) => {
     const moving = () =>

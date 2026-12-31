@@ -1,5 +1,4 @@
 export interface NoteArticle {
-  /** YYYY-MM-DD（日本時間） */
   date: string;
   title: string;
   url: string;
@@ -20,11 +19,9 @@ function text(xml: string, tag: string): string {
     .trim();
 }
 
-/** note の RSS から記事を取り出す。RSS に載るのは公開中の記事だけ */
 export function parseNoteRss(xml: string): NoteArticle[] {
   if (!/<rss[\s>]/.test(xml) || !xml.includes("</rss>")) throw new Error("RSS ではない応答");
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item = ""]) => {
-    // 本文に入ったタグを題名や URL と取り違えないように、先に外す
     const head = item.replace(/<description>[\s\S]*?<\/description>/, "");
     const [title, url, pubDate] = [text(head, "title"), text(head, "link"), text(head, "pubDate")];
     const time = new Date(pubDate);

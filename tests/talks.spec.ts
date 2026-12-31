@@ -1,4 +1,3 @@
-// 手で足す登壇の記録（talks.json）の書き間違いと、Talks の行の確認
 import { expect, test } from "@playwright/test";
 import { shortDate } from "../src/data/record-date.ts";
 import { talks } from "../src/data/talks.ts";

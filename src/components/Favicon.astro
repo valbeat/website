@@ -1,13 +1,8 @@
 ---
-// 外のサイトへのリンクに添える、行き先の印。画像は全部このサイトから配る。
-// ビルドの時に各サイトから取った favicon を使い、取れない時だけ public/images/favicons/ の控えを出す。
-// SlideShare はビルドの環境から画像を取れないので、いつも控えを出す。
-// 印の無いサイトでは何も出さない。
 import { favicons } from "../data/favicons";
 
 interface Props {
   href: string;
-  /** 読み上げる名前。隣に名前の文字がある所では渡さない */
   name?: string;
 }
 

@@ -1,22 +1,16 @@
 ---
-// 全ページ共通の HTML シェル。head の必須 meta・favicon・スタイル・
-// FOUC 防止スクリプトをまとめる。ページ固有の meta（OGP /
-// canonical / JSON-LD）は `head` 名前付きスロットで渡す。
 import "../styles/site.css";
 
 interface Props {
   lang: string;
   title: string;
   description: string;
-  /** 404 など検索対象外にするページで true */
   noindex?: boolean;
-  /** 静止画の馬の角度。CSS がこの値を見て1枚だけ出す */
   horseView?: string;
 }
 
 const { lang, title, description, noindex = false, horseView } = Astro.props;
 
-// ブラウザの枠の色。tokens の --ink に合わせる。スクリプトは meta の data-light / data-dark を見る
 const chrome = { light: "#f2f0ea", dark: "#0a0a0b" };
 ---
 
@@ -37,10 +31,6 @@ const chrome = { light: "#f2f0ea", dark: "#0a0a0b" };
     <slot name="head" />
 
     <script is:inline>
-      // FOUC 防止: localStorage のテーマを本文描画前に反映する。
-      // is:inline でバンドル/defer を抑止し、現行と同じ即時実行を保つ。
-      // ClientRouter でページを移ると <html> の属性が次のページの物に替わるので、
-      // 入れ替えの直後（描画の前）にもう一度付ける。
       (function () {
         function apply() {
           try {

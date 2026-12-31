@@ -1,9 +1,5 @@
 ---
-// テーマ切替 UI + 挙動。見えるのは絵だけで、名前は読み上げに使う。
-// ボタンの押下状態を localStorage と同期し、
-// 明示選択時は theme-color も固定、Auto 時は OS 追従に戻す。
 interface Props {
-  /** グループの aria-label（"テーマ" / "Theme"） */
   label: string;
 }
 
@@ -25,11 +21,9 @@ const { label } = Astro.props;
 <script>
   import { switchTheme } from "../scripts/theme-motion.ts";
 
-  // ページを移っても効くように、document で受ける。
   const buttons = () =>
     document.querySelectorAll<HTMLButtonElement>(".theme-switcher [data-theme-value]");
 
-  /** 押されたボタン。明暗が動いている間は、どこを押しても <html> に届くので、位置で探す */
   function pressed({ target, clientX: x, clientY: y }: MouseEvent) {
     if (target === document.documentElement && "themeTo" in document.documentElement.dataset) {
       return [...buttons()].find((btn) => {
@@ -49,9 +43,6 @@ const { label } = Astro.props;
   }
 
   function sync(value: string) {
-    // For an explicit Light/Dark choice, force both meta theme-color
-    // tags to the chosen color. For Auto (system), restore each meta's
-    // media-gated default so the browser can keep tracking OS changes.
     document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
       const own = m.media.includes("dark") ? "dark" : "light";
       const theme = value === "system" ? own : value;

@@ -1,5 +1,3 @@
-// Generate public/images/og.png (1200x630, 8-bit sRGB) from tools/og/template.html.
-// Usage: pnpm og:generate
 import { chromium } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 import path from "node:path";

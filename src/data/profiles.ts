@@ -1,4 +1,3 @@
-/** 本人の外部アカウント。リンクの列と JSON-LD の sameAs で使う */
 export const profiles = [
   { name: "Speaker Deck", url: "https://speakerdeck.com/kajitack" },
   { name: "Zenn", url: "https://zenn.dev/kajitack" },

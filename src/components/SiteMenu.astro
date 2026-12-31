@@ -1,10 +1,7 @@
 ---
-// サイト内のページの行き来。今いるページはリンクにしない。
-// Posts は記事が1つも無い間、押せない「準備中」にする。
 import { getPosts } from "../data/posts";
 
 interface Props {
-  /** 今いるページ。記事と 404 では書かない */
   current?: "/" | "/about/" | "/talks/" | "/posts/";
 }
 
