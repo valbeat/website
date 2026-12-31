@@ -8,6 +8,15 @@
 :where(html:lang(ja)) {
   word-break: auto-phrase;
   line-break: strict;
+  /* 和文と英数字の間を空け、行の先頭のかっこを左端にそろえる */
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+}
+
+/* コードは桁をそろえるため、空けも詰めもしない */
+:where(pre, code) {
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
 }
 
 :where(p) { text-wrap: pretty; }
