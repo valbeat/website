@@ -9,19 +9,23 @@
 }
 
 .kj-log li,
+.kj-records li,
 .kj-facts > ol > li {
   display: grid;
   gap: 0 var(--space-2);
   align-items: baseline;
 }
 
-.kj-log li {
+.kj-log li,
+.kj-records li {
   grid-template-columns: 3.4rem minmax(0, 1fr);
   padding-block: 9px;
   padding-inline: 0;
   font-size: 0.9375rem;
   line-height: 1.65;
 }
+
+.kj-records li { grid-template-columns: minmax(0, 1fr) auto; }
 
 .kj-facts > ol > li {
   grid-template-columns: 6.6rem minmax(0, 1fr);
@@ -30,6 +34,7 @@
 }
 
 .kj-log time,
+.kj-records time,
 .kj-when,
 .kj-log small,
 .kj-facts small {
@@ -38,9 +43,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-.kj-log time { white-space: nowrap; }
+.kj-log time,
+.kj-records time { white-space: nowrap; }
 
-.kj-log li > div {
+.kj-records time { font-size: 0.8125rem; }
+
+.kj-log li > div,
+.kj-records li > div {
   position: relative;
   padding-inline-start: 1.5rem;
   overflow-wrap: anywhere;
@@ -64,7 +73,8 @@
   text-decoration: none;
 }
 
-.kj-log .kj-fav {
+.kj-log .kj-fav,
+.kj-records .kj-fav {
   position: absolute;
   inset-block-start: calc((1lh - 16px) / 2);
   inset-inline-start: 0;

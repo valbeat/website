@@ -1,19 +1,10 @@
-.kj-year {
-  display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-}
-
-.kj-year + .kj-year { margin-block-start: var(--space-5); }
-
-.kj-year h2 {
-  padding-block-start: var(--space-2);
-  font: 500 1.25rem/1.5 var(--font-sans);
-}
-
 .kj-posts li { border-block-start: 1px solid var(--line); }
 
 .kj-posts a {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-2);
+  align-items: baseline;
   margin-inline: 0;
   padding: var(--space-2) 0;
   background: none;
@@ -22,7 +13,6 @@
 }
 
 .kj-posts b {
-  display: block;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -39,7 +29,5 @@
 .kj-date { margin-block-start: var(--space-1); }
 
 @media (max-width: 56.25em) {
-  .kj-year { display: block; }
-  .kj-year h2 { padding-block: 0 var(--space-2); }
   .kj-article h1 { font-size: 1.625rem; }
 }

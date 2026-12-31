@@ -44,7 +44,7 @@ test("canvas is drawn over the still image without errors", async ({ page }, tes
   await patient(canvas(page)).toHaveClass(/on/);
   await page.screenshot({ path: `current-screenshots/live-top-${testInfo.project.name}.png` });
 
-  await page.getByRole("region", { name: "年ごとの記録", exact: true }).scrollIntoViewIfNeeded();
+  await page.getByRole("region", { name: /^\d{4}年の記録$/ }).scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 900);
   await page.waitForTimeout(500);
   await page.screenshot({ path: `current-screenshots/live-scroll-${testInfo.project.name}.png` });
@@ -90,7 +90,7 @@ test("the horse stays while moving between top and about", async ({ page }, test
 
   await page.goBack();
   await patient(page).toHaveURL(/\/$/);
-  await patient(page.getByRole("heading", { name: "2026年" })).toBeVisible();
+  await patient(page.getByRole("region", { name: /^\d{4}年の記録$/ })).toBeVisible();
   await patient(canvas(page)).toHaveAttribute("data-probe", "same");
   expect(errors).toEqual([]);
 });

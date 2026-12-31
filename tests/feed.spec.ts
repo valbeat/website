@@ -101,15 +101,15 @@ test("src/content/posts の記事が、全部ページになり、一覧と Atom
   expect(ids.toSorted()).toEqual(names.map((path) => path.replace("/posts/", "/blog/")).toSorted());
 });
 
-test("年ごとの記録に、記事が日付の順で混ざる", async ({ page }) => {
+test("Home の記録に、記事が日付の順で混ざる", async ({ page }) => {
   await page.goto(`${SAMPLE}/`);
-  const row = page.locator(".kj-log li", { hasText: "見本の記事 長い題名" });
-  await expect(row.locator("time")).toHaveText("01/03");
+  const row = page.locator(".kj-records li", { hasText: "見本の記事 長い題名" });
+  await expect(row.locator("time")).toHaveText("2026/01");
   await expect(row.locator("a")).toHaveAttribute("href", "/posts/sample-article/");
   await expect(row.locator("a")).not.toHaveAttribute("target");
   await expect(row.locator("img")).toHaveCount(0);
   const dates = await page
-    .locator(".kj-log time")
+    .locator(".kj-records time")
     .evaluateAll((els) => els.map((el) => el.getAttribute("datetime") ?? ""));
   expect(dates).toEqual(dates.toSorted().toReversed());
 

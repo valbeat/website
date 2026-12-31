@@ -9,9 +9,14 @@ test.use({
   contextOptions: { reducedMotion: "reduce" },
 });
 
-test("一覧は新しい順で、年ごとに分かれる", async ({ page }) => {
+test("一覧は新しい順で、日付を年と月で出す", async ({ page }) => {
   await page.goto("/posts/");
-  await expect(page.locator("main h2")).toHaveText(["2026年", "2025年"]);
+  await expect(page.locator("main h2")).toHaveCount(0);
+  const dates = page.locator(".kj-posts time");
+  const months = await dates.evaluateAll((els) => els.map((el) => (el.getAttribute("datetime") ?? "").slice(0, 7).replace("-", "/")));
+  expect(months.length).toBeGreaterThan(1);
+  expect(months).toEqual(months.toSorted().toReversed());
+  await expect(dates).toHaveText(months);
   await expect(page.locator("main time")).toHaveText(["01/03", "05/28"]);
   await page.getByRole("link", { name: /見本の記事 長い題名/ }).click();
   await expect(page).toHaveURL(ARTICLE);

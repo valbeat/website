@@ -48,7 +48,7 @@ function byYear<T extends { date: string }>(list: T[]) {
   }));
 }
 
-export async function getYears() {
+export async function getTimeline() {
   const posts = (await getPosts()).map(({ id, data }) => ({
     date: isoDay(data.date),
     title: data.title,
@@ -56,7 +56,13 @@ export async function getYears() {
     place: "Posts",
     own: true as const,
   }));
-  return byYear([...outside, ...posts].toSorted((a, b) => b.date.localeCompare(a.date)));
+  const entries = [...outside, ...posts].toSorted((a, b) => b.date.localeCompare(a.date));
+  const year = entries[0].date.slice(0, 4);
+  return {
+    year,
+    latest: entries.filter(({ date }) => date.startsWith(year)),
+    older: entries.filter(({ date }) => !date.startsWith(year)),
+  };
 }
 
 export const talkYears = byYear(talks);
