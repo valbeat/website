@@ -45,6 +45,7 @@
 .kj-log li > div {
   position: relative;
   padding-inline-start: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
 .kj-log small,
