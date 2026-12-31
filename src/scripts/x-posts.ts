@@ -102,3 +102,5 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>(".kj-prose > p >
 const follow = () => shown.forEach((_, paragraph) => void show(paragraph));
 new MutationObserver(follow).observe(document.documentElement, { attributeFilter: ["data-theme"] });
 darkScheme.addEventListener("change", follow);
+
+export {};
