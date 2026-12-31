@@ -89,6 +89,7 @@ for (const javaScriptEnabled of [true, false]) {
     expect(width - box.width).toBeLessThan(20);
     await expect(zoom.getByRole("button", { name: "閉じる" })).toBeFocused();
     // 後ろのリンクやボタンへは移らない
+    await expect(page.locator(".kj-photo > button:visible")).toHaveCount(0);
     for (const key of ["Tab", "Shift+Tab"]) {
       await page.keyboard.press(key);
       const outside = await page
