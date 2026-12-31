@@ -1,5 +1,21 @@
 [
   {
+    "date": "2027-01-16",
+    "title": "設計の良し悪しを結合バランスで考えてみる",
+    "event": {
+      "name": "PHPカンファレンス関西2026",
+      "url": "https://fortee.jp/phpcon-kansai2026/proposal/84217ca1-3de3-4ecf-ad30-684dc01fdcc7"
+    }
+  },
+  {
+    "date": "2027-01-09",
+    "title": "代数的データ型って何が嬉しいの？",
+    "event": {
+      "name": "BuriKaigi 2027",
+      "url": "https://fortee.jp/burikaigi-2027/proposal/d26e7a8c-25df-4ac7-86ff-881947aa613d"
+    }
+  },
+  {
     "date": "2026-12-17",
     "title": "続かなかった社内読書会をリブートした",
     "event": {

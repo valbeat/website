@@ -50,8 +50,9 @@ test("スライドの無い登壇は、題名をリンクにしない", async ({
   await page.goto("/talks/");
   const slides = talks.filter((talk) => talk.slides);
   await expect(page.locator(".kj-title")).toHaveCount(slides.length);
-  for (const { title } of talks.filter((talk) => !talk.slides)) {
-    await expect(page.getByText(title)).toBeVisible();
-    await expect(page.getByRole("link", { name: title })).toHaveCount(0);
+  for (const { date, title } of talks.filter((talk) => !talk.slides)) {
+    const row = page.locator(".kj-log li").filter({ hasText: title }).filter({ has: page.locator(`time[datetime="${date}"]`) });
+    await expect(row).toBeVisible();
+    await expect(row.getByRole("link", { name: title })).toHaveCount(0);
   }
 });
