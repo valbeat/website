@@ -55,11 +55,16 @@ test("Home の記録は年で区切らず、日付を右端にそろえる", asy
   const rows = await page.locator(".kj-records li").evaluateAll((els) =>
     els.map((el) => {
       const time = el.querySelector("time")!;
-      const { right } = time.getBoundingClientRect();
+      const row = el.getBoundingClientRect();
       const expected = time.dateTime.slice(0, 7).replace("-", "/");
-      return { gap: Math.round(el.getBoundingClientRect().right - right), same: time.textContent === expected, y: el.getBoundingClientRect().y };
+      return {
+        gap: Math.round(row.right - time.getBoundingClientRect().right),
+        same: time.textContent === expected,
+        top: row.top,
+        bottom: row.bottom,
+      };
     }));
   expect(rows.filter(({ gap, same }) => gap !== 0 || !same)).toEqual([]);
-  const steps = rows.slice(1).map(({ y }, i) => y - rows[i].y);
-  expect(Math.max(...steps)).toBeLessThan(140);
+  const spaces = rows.slice(1).map(({ top }, i) => Math.round(top - rows[i].bottom));
+  expect(spaces.filter((space) => space !== 0)).toEqual([]);
 });
