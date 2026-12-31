@@ -291,7 +291,7 @@ test.describe("screen sizes", () => {
           `${path} が横にはみ出している`,
         ).toBe(true);
         await expect(page.locator("h1")).toBeInViewport({ ratio: 1 });
-        await expect(page.getByRole("link", { name: "note", exact: true })).toBeInViewport({
+        await expect(page.getByRole("link", { name: "Facebook", exact: true })).toBeInViewport({
           ratio: 1,
         });
         const name = path === "/" ? "top" : path.replaceAll("/", "");
