@@ -46,11 +46,11 @@ test("each scene keeps enough scroll to finish changing", () => {
   expect(SCENE_SCROLL).toBeLessThan(1);
 });
 
-test("肩書と外部のリンクの列は、Profile だけに置く", async ({ page }) => {
+test("アイコンと今の仕事、外部のリンクの列は、Profile だけに置く", async ({ page }) => {
   for (const path of pages) {
     await page.goto(path);
     const count = path === "/about/" ? 1 : 0;
-    await expect(page.locator(".kj-role"), path).toHaveCount(count);
+    await expect(page.locator(".kj-lead-in"), path).toHaveCount(count);
     await expect(page.locator(".kj-links"), path).toHaveCount(count);
   }
 });
