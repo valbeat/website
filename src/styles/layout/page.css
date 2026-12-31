@@ -4,7 +4,7 @@
   padding-inline: var(--edge);
 }
 
-.kj-article {
+.kj-page > main {
   max-inline-size: var(--measure-tall);
   margin-inline: auto;
 }

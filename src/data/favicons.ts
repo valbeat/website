@@ -8,6 +8,7 @@ const sites: Record<string, { name: string; page: string; hasDark?: true }> = {
   "zenn.dev": { name: "zenn", page: "https://zenn.dev/" },
   "qiita.com": { name: "qiita", page: "https://qiita.com/" },
   "note.com": { name: "note", page: "https://note.com/" },
+  "kjktk.hateblo.jp": { name: "hatena", page: "https://kjktk.hateblo.jp/" },
 };
 
 interface Icon {
