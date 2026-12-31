@@ -19,8 +19,8 @@ for (const [path, selector] of LINKS) {
     const link = page.locator(selector).first();
     const painted = selector === ".kj-posts a" ? link.locator("span") : link;
     const look = () => painted.evaluate((el) => {
-      const { backgroundImage, backgroundSize } = getComputedStyle(el);
-      return { colored: backgroundImage !== "none", width: backgroundSize.split(" ")[0] };
+      const { backgroundImage, color } = getComputedStyle(el);
+      return { colored: backgroundImage !== "none", white: color === "rgb(255, 255, 255)" };
     });
     const place = () => link.evaluate((el) => {
       const { x, y, width, height } = el.getBoundingClientRect();
@@ -28,10 +28,10 @@ for (const [path, selector] of LINKS) {
     });
 
     const before = await place();
-    expect(await look()).toEqual({ colored: false, width: "0px" });
+    expect(await look()).toEqual({ colored: false, white: false });
     await page.keyboard.press("Tab");
     await link.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
-    expect(await look()).toEqual({ colored: true, width: "100%" });
+    expect(await look()).toEqual({ colored: true, white: true });
     expect(await place()).toEqual(before);
   });
 }
@@ -82,16 +82,52 @@ for (const colorScheme of ["dark", "light"] as const) {
           return { x: Math.ceil(x), y: Math.ceil(y), width: Math.floor(width) - 1, height: Math.floor(height) - 1 };
         }));
       expect(boxes).toHaveLength(7);
+      const ink = colorScheme === "dark" ? [10, 10, 11] : [242, 240, 234];
       await page.addStyleTag({
         content: ".kj-bar * { color: transparent !important; text-decoration: none !important; }",
       });
       for (const clip of boxes) {
         const { channels } = await sharp(await page.screenshot({ clip })).removeAlpha().stats();
-        expect(channels.map(({ min, max }) => max - min)).toEqual([0, 0, 0]);
+        expect(channels.map(({ min }) => min)).toEqual(ink);
+        expect(channels.map(({ max }) => max)).toEqual(ink);
       }
     });
   }
 }
+
+test("改行したリンクは、同じ横の位置なら同じ色になる", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await page.keyboard.press("Tab");
+  const link = page.locator(".kj-title", { hasText: "疎結合とは何か" });
+  await link.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
+  const lines = await link.evaluate((el) => [...el.getClientRects()].map(({ x, y, height }) => ({ x, y, height })));
+  const [first, second] = lines.slice(0, 2);
+  expect(second.y).toBeGreaterThan(first.y);
+  expect(second.x).toBe(first.x);
+  const colorAt = async ({ x, y, height }: typeof first) => {
+    const clip = { x: Math.ceil(x) + 1, y: Math.round(y + height / 2), width: 2, height: 2 };
+    const { channels } = await sharp(await page.screenshot({ clip })).removeAlpha().stats();
+    return channels.map(({ mean }) => mean);
+  };
+  const [a, b] = [await colorAt(first), await colorAt(second)];
+  a.forEach((value, i) => expect(Math.abs(value - b[i])).toBeLessThanOrEqual(3));
+  expect(a[0]).toBeGreaterThan(100);
+});
+
+test("文字を2倍にしても、メニューの箱は文字より高い", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/about/");
+  await page.addStyleTag({ content: "html { font-size: 32px; }" });
+  const { box, text } = await page.locator(".kj-menu a").first().evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return { box: el.clientHeight, text: range.getBoundingClientRect().height };
+  });
+  expect(box).toBeGreaterThanOrEqual(text);
+});
 
 test("キーボードで選んだ枠は、箱の中に出る", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

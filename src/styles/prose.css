@@ -32,7 +32,7 @@
 
 .kj-prose li::marker { color: var(--muted); }
 
-.kj-prose a { padding-block: 6px; }
+.kj-prose a { border-block: 6px solid transparent; }
 
 .kj-prose img {
   display: block;

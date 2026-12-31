@@ -4,10 +4,10 @@
   --paper: light-dark(var(--p-light-paper), var(--p-dark-paper));
   --muted: light-dark(var(--p-light-muted), var(--p-dark-muted));
   --signature: light-dark(var(--p-light-signature), var(--p-dark-signature));
-  --glow-1: light-dark(var(--p-light-dawn-2), color-mix(in oklab, var(--p-dark-dawn-3) 35%, var(--p-dark-dawn-4)));
-  --glow-2: light-dark(var(--p-light-dawn-3), var(--p-dark-dawn-4));
-  --glow-3: light-dark(var(--p-light-dawn-5), var(--p-dark-dawn-5));
-  --glow: linear-gradient(100deg in oklab, var(--glow-1), var(--glow-2) 40%, var(--glow-3));
-  --on-glow: var(--p-dark-ink);
+  --glow-1: light-dark(var(--p-light-glow-1), var(--p-dark-glow-1));
+  --glow-2: light-dark(var(--p-light-glow-2), var(--p-dark-glow-2));
+  --glow-3: light-dark(var(--p-light-glow-3), var(--p-dark-glow-3));
+  --glow: linear-gradient(100deg in oklab, var(--glow-1) 5%, var(--glow-2) 45%, var(--glow-3) 90%);
+  --on-glow: var(--p-dark-glow-text);
   --box: center / 100% var(--box-size) no-repeat linear-gradient(var(--ink), var(--ink));
 }
