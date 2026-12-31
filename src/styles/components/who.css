@@ -11,8 +11,6 @@
   font: 500 var(--text-size)/1.9 var(--font-sans);
 }
 
-.kj-who p { color: var(--muted); }
-
 .kj-who a {
   padding-block: 10px;
   text-decoration: none;

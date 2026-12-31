@@ -1,7 +1,6 @@
 ---
 // 記事とその一覧の土台。馬は置かず、文字だけにする。
 import BaseLayout from "./BaseLayout.astro";
-import SiteLinks from "../components/SiteLinks.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 
@@ -23,12 +22,10 @@ const { index = false, ...base } = Astro.props;
   <div class="kj-page">
     <header>
       <div class="kj-who">
-        <div class="kj-name"><a href="/">梶川 琢馬</a></div>
-        <p>TechBowl VP of Technology</p>
+        <div class="kj-name"><a href="/">梶川 琢馬</a></div>
         <ThemeSwitcher label="テーマ" />
       </div>
       <SiteMenu current={index ? "/posts/" : undefined} />
-      {index && <SiteLinks />}
     </header>
     <main>
       <slot />
