@@ -16,6 +16,7 @@ export interface TimelineEntry {
 const places: Record<string, string> = {
   "speakerdeck.com": "Speaker Deck",
   "zenn.dev": "Zenn",
+  "qiita.com": "Qiita",
   "note.com": "note",
 };
 
@@ -52,7 +53,7 @@ async function noteArticles() {
 /** スライドを公開した登壇 */
 const slides = talks.flatMap(({ date, title, slides: url }) => (url ? [{ date, title, url }] : []));
 
-/** ほかのサイトに置いた物。Zenn は timeline.json に手で足す。公開済みの物だけを入れる */
+/** ほかのサイトに置いた物。Zenn と Qiita は timeline.json に手で足す。公開済みの物だけを入れる */
 const outside: TimelineEntry[] = [
   ...slides,
   ...records.filter((record) => !isNote(record)),

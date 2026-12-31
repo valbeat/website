@@ -30,7 +30,7 @@ pnpm og:generate  # tools/og/template.html から og.png を作る（macOS で�
 - 記事のほかにページを足した時は `src/pages/sitemap.xml.ts` にも足す
 - 記事は `src/content/posts/<名前>/index.md` に置く。名前がそのまま住所になる。書きかけは置かない
 - 記事の写真は `![代わりの文](./images/名前.jpg "一言")` と書く。続けて書くと横に並び、空の行で分けると1枚ずつ中央に出る
-- Zenn は `src/data/timeline.json` に手で足す。note はビルドの時に取るので足さない
+- Zenn と Qiita は `src/data/timeline.json` に手で足す。note はビルドの時に取るので足さない
 - 登壇は終わった物だけを `src/data/talks.json` に手で足す。日付は話した日にする
 
 ## 見た目の比較画像
