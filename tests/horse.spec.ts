@@ -208,7 +208,7 @@ test("the menu marks the current page and links the others", async ({ page }) =>
 });
 
 test("links to other sites open in a new tab", async ({ page }) => {
-  for (const path of ["/", "/about/", "/talks/"]) {
+  for (const path of ["/", "/about/", "/talks/", "/posts/"]) {
     await page.goto(path);
     const links = await page.locator("a[href]").evaluateAll((elements: HTMLAnchorElement[]) =>
       elements.map((element) => ({
