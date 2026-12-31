@@ -100,16 +100,6 @@
     "url": "https://qiita.com/kajitack/items/328b35d54446a0462895"
   },
   {
-    "date": "2019-06-06",
-    "title": "iTerm2のアップデート時にzshの動作が遅くなった時の解決策",
-    "url": "https://qiita.com/kajitack/items/eb4abe7505308c22a43e"
-  },
-  {
-    "date": "2018-12-10",
-    "title": "Mojaveにアップデートしたらalfredのクリップボードが使えなくなったときの対策",
-    "url": "https://qiita.com/kajitack/items/1aaa9c86ceefdc206ca7"
-  },
-  {
     "date": "2018-12-05",
     "title": "GKEの快適なオペレーション",
     "url": "https://qiita.com/kajitack/items/5af6a838bff34724a639"
@@ -150,16 +140,6 @@
     "url": "https://qiita.com/kajitack/items/bab5cb649fe0cf6756d4"
   },
   {
-    "date": "2015-11-21",
-    "title": "マウスカーソルが表示されない",
-    "url": "https://qiita.com/kajitack/items/b32c93f472d4c750dfa8"
-  },
-  {
-    "date": "2015-09-14",
-    "title": "GetComponent<Rigidbody>().velocityと書くのが面倒な時",
-    "url": "https://qiita.com/kajitack/items/d5d9656467a58f6455a0"
-  },
-  {
     "date": "2015-08-25",
     "title": "MATLAB 基礎Tips",
     "url": "https://qiita.com/kajitack/items/6979d7c3ec4421cb4fce"
@@ -168,11 +148,6 @@
     "date": "2015-08-03",
     "title": "オープンデータのレベル",
     "url": "https://qiita.com/kajitack/items/c224bc47841e2a4ec150"
-  },
-  {
-    "date": "2015-07-31",
-    "title": "FinderからカレントディレクトリでTerminalやiTermを立ち上げる",
-    "url": "https://qiita.com/kajitack/items/f8b7ab2c49817f26c9d7"
   },
   {
     "date": "2015-07-31",
