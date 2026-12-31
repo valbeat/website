@@ -214,7 +214,7 @@ test("the 404 page links to every page in the menu", async ({ page }) => {
 });
 
 test("links to other sites open in a new tab", async ({ page }) => {
-  for (const path of ["/", "/about/", "/talks/"]) {
+  for (const path of ["/", "/about/", "/talks/", "/posts/"]) {
     await page.goto(path);
     const links = await page.locator("a[href]").evaluateAll((elements: HTMLAnchorElement[]) =>
       elements.map((element) => ({

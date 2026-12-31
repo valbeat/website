@@ -43,3 +43,13 @@ test("each scene keeps enough scroll to finish changing", () => {
   expect(sceneStarts([0, 900, 2200], 1000)).toEqual([0, 900, 2200]);
   expect(SCENE_SCROLL).toBeLessThan(1);
 });
+
+test("メニューの4ページで、名前の下の行と外部のリンクが同じ", async ({ page }) => {
+  const header = () => [".kj-who p", ".kj-links"].map((selector) => document.querySelector(selector)?.textContent);
+  await page.goto(pages[0]);
+  const first = await page.evaluate(header);
+  for (const path of pages) {
+    await page.goto(path);
+    expect(await page.evaluate(header), path).toEqual(first);
+  }
+});
