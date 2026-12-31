@@ -165,11 +165,6 @@
     "url": "https://qiita.com/kajitack/items/6979d7c3ec4421cb4fce"
   },
   {
-    "date": "2015-08-16",
-    "title": "webページは見ることができるのにpingやsshが通らない時",
-    "url": "https://qiita.com/kajitack/items/6befa31ff32a7437c1d2"
-  },
-  {
     "date": "2015-08-03",
     "title": "オープンデータのレベル",
     "url": "https://qiita.com/kajitack/items/c224bc47841e2a4ec150"
@@ -200,43 +195,13 @@
     "url": "https://qiita.com/kajitack/items/e2c228f1a8242787c3c3"
   },
   {
-    "date": "2015-06-28",
-    "title": "MIN_FLOATとMAX_FLOATを使う",
-    "url": "https://qiita.com/kajitack/items/3ecf5591971ab74d6f8c"
-  },
-  {
-    "date": "2015-06-28",
-    "title": "Unity5からRender Settingsの場所が変わった",
-    "url": "https://qiita.com/kajitack/items/8c2f1db499a701446eab"
-  },
-  {
     "date": "2015-06-25",
     "title": "Rの変数操作と型",
     "url": "https://qiita.com/kajitack/items/113ed98bdfdb935ca94e"
   },
   {
-    "date": "2015-06-14",
-    "title": "クリックしたオブジェクトの名前を取得",
-    "url": "https://qiita.com/kajitack/items/799a18da3174a6af0b89"
-  },
-  {
-    "date": "2015-03-27",
-    "title": "PHPで「Fatal error: Class 'mysqli' not found」と出た時の対処法",
-    "url": "https://qiita.com/kajitack/items/1cc0075af808b6703691"
-  },
-  {
     "date": "2015-03-23",
     "title": "CentOS 6.5 (64bit)でDockerを使う",
     "url": "https://qiita.com/kajitack/items/776437138630d2f4d763"
-  },
-  {
-    "date": "2015-03-10",
-    "title": "バブルソート",
-    "url": "https://qiita.com/kajitack/items/13a36add30f4922eff4b"
-  },
-  {
-    "date": "2015-02-28",
-    "title": "都道府県と市町村区を分割し、配列に格納する。",
-    "url": "https://qiita.com/kajitack/items/d457fb4a811ddc53952a"
   }
 ]
