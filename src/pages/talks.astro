@@ -1,9 +1,8 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteMeta from "../components/SiteMeta.astro";
-import SiteMenu from "../components/SiteMenu.astro";
+import SiteBar from "../components/SiteBar.astro";
 import TalkYear from "../components/TalkYear.astro";
-import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 import { talkYears } from "../data/timeline";
 ---
 
@@ -17,11 +16,7 @@ import { talkYears } from "../data/timeline";
 
   <article class="kj-section kj-lead" data-horse-view="side" data-horse-light="rim">
     <div class="kj-panel">
-      <div class="kj-who">
-        <h1><a href="/">梶川 琢馬</a></h1>
-        <ThemeSwitcher label="テーマ" />
-      </div>
-      <SiteMenu current="/talks/" />
+      <SiteBar current="/talks/" heading />
       {talkYears.map((year) => <TalkYear {...year} />)}
     </div>
   </article>

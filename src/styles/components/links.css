@@ -1,9 +1,6 @@
 .kj-menu { margin-block-start: var(--space-2); }
 
-.kj-role {
-  margin-block-start: var(--space-2);
-  color: var(--muted);
-}
+.kj-role { color: var(--muted); }
 
 .kj-menu ul,
 .kj-links {
@@ -42,3 +39,7 @@
 }
 
 .kj-links .kj-fav { margin-inline-end: 7px; }
+
+@media (max-aspect-ratio: 1249/1000) {
+  .kj-role { margin-block-start: var(--space-2); }
+}

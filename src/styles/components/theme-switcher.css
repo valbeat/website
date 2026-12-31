@@ -1,8 +1,5 @@
 .theme-switcher {
   display: flex;
-  grid-row: 1;
-  grid-column: 2;
-  align-self: center;
   /* 押せる広さは変えず、行の高さは名前に合わせ、右端は絵の端でそろえる */
   margin-block: -12px;
   margin-inline: 0 -13px;
@@ -17,7 +14,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--muted);
+  color: var(--paper);
   cursor: pointer;
 }
 
@@ -40,9 +37,6 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-.theme-switcher button:hover,
-.theme-switcher button[aria-pressed="true"] { color: var(--paper); }
 
 .theme-switcher button[aria-pressed="true"]::after {
   position: absolute;

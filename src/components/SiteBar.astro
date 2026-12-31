@@ -1,0 +1,21 @@
+---
+// 名前、メニュー、明暗の切り替え。どのページでも同じ所に置く。
+import SiteMenu from "./SiteMenu.astro";
+import ThemeSwitcher from "./ThemeSwitcher.astro";
+
+interface Props {
+  /** 今いるページ。記事では書かない */
+  current?: "/" | "/about/" | "/talks/" | "/posts/";
+  /** 名前をページの見出しにする。題名が別にあるページでは付けない */
+  heading?: boolean;
+}
+
+const { current, heading = false } = Astro.props;
+const Name = heading ? "h1" : "div";
+---
+
+<div class="kj-bar">
+  <Name class="kj-name">{current === "/" ? "梶川 琢馬" : <a href="/">梶川 琢馬</a>}</Name>
+  <SiteMenu current={current} />
+  <ThemeSwitcher label="テーマ" />
+</div>
