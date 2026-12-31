@@ -5,6 +5,7 @@ const places: Record<string, string> = {
   "zenn.dev": "Zenn",
   "qiita.com": "Qiita",
   "note.com": "note",
+  "kjktk.hateblo.jp": "はてなブログ",
 };
 
 export function placeOf(url: string): string {
