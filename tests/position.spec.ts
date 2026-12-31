@@ -38,6 +38,19 @@ for (const [width, height] of [
   });
 }
 
+test("幅320pxの横長の画面でも、名前とメニューが文章に重ならない", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 240 });
+  for (const path of pages) {
+    await page.goto(path);
+    const bar = (await page.locator(".kj-bar").boundingBox())!;
+    const space = await page.evaluate(() => {
+      const box = document.querySelector(".kj-lead .kj-panel, .kj-page")!;
+      return Number.parseFloat(getComputedStyle(box).paddingTop);
+    });
+    expect(bar.y + bar.height, path).toBeLessThanOrEqual(space);
+  }
+});
+
 test("each scene keeps enough scroll to finish changing", () => {
   // 最初の章が短くても、開いた時は最初の場面だけになる
   expect(sceneStarts([0, 200, 1500], 1000)).toEqual([0, 850, 1700]);
