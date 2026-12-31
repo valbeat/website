@@ -42,5 +42,4 @@
   block-size: auto;
 }
 
-.kj-prose p:has(> img:only-child) { margin-block: var(--space-3); }
 .kj-prose pre { overflow-x: auto; }

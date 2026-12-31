@@ -26,6 +26,22 @@ description: "画面テストだけで使う見本の記事。公開するサイ
 
 ![2つの灰色の丸](./images/small.png)
 
+![縦に並んだ灰色の丸](./images/tall.png "縦長が1枚")
+
+続けて書いた写真は、横に並ぶ。
+
+![横長の灰色の丸](./images/dots.png "横長")
+![縦長の灰色の丸](./images/tall.png "縦長")
+
+![1枚め](./images/tall.png "1枚め")
+![2枚め](./images/tall.png "2枚め")
+![3枚め](./images/tall.png "3枚め")
+
+![4枚の1](./images/tall.png)
+![4枚の2](./images/dots.png)
+![4枚の3](./images/dots.png)
+![4枚の4](./images/tall.png)
+
 画像の後の文章。長い住所も画面からはみ出さない。 https://example.com/a/very/long/path/that/does/not/have/any/space/in/it/and/keeps/going/on/and/on/index.html
 
 ## Xのポスト
