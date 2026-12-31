@@ -30,7 +30,7 @@ test("GitHub と X の人のページへのリンクには、アイコンが付�
   await expect(page.locator(".kj-person")).toHaveCount(2);
 });
 
-test("メニューの Posts がリンクになり、一覧では今いるページになる", async ({ page }) => {
+test("メニューの Posts がリンクになり、一覧では今いるページの印が付く", async ({ page }) => {
   const menu = page.getByRole("navigation", { name: "メニュー" });
   for (const path of ["/", ARTICLE]) {
     await page.goto(path);
@@ -39,6 +39,7 @@ test("メニューの Posts がリンクになり、一覧では今いるペー�
   }
   await page.goto("/posts/");
   await expect(menu.locator('[aria-current="page"]')).toHaveText("Posts");
+  await expect(menu.locator('[aria-current="page"]')).toHaveAttribute("href", "/posts/");
 });
 
 test("記事の題名、日付、説明が、画面と head に出る", async ({ page }) => {
