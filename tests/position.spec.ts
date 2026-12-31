@@ -53,3 +53,11 @@ test("メニューの4ページで、名前の下の行と外部のリンクが�
     expect(await page.evaluate(header), path).toEqual(first);
   }
 });
+
+test("画面に出る名前は旧字の琢（U+FA4A）で書く", async ({ page }) => {
+  for (const path of pages) {
+    await page.goto(path);
+    await expect(page.locator(".kj-who > :first-child"), path).toHaveText("梶川 \u{FA4A}馬");
+    expect(await page.locator("body").innerText(), path).not.toContain("\u7422");
+  }
+});
