@@ -44,13 +44,12 @@ test("each scene keeps enough scroll to finish changing", () => {
   expect(SCENE_SCROLL).toBeLessThan(1);
 });
 
-test("メニューの4ページで、名前の下の行と外部のリンクが同じ", async ({ page }) => {
-  const header = () => [".kj-who p", ".kj-links"].map((selector) => document.querySelector(selector)?.textContent);
-  await page.goto(pages[0]);
-  const first = await page.evaluate(header);
+test("肩書と外部のリンクの列は、Profile だけに置く", async ({ page }) => {
   for (const path of pages) {
     await page.goto(path);
-    expect(await page.evaluate(header), path).toEqual(first);
+    const count = path === "/about/" ? 1 : 0;
+    await expect(page.locator(".kj-role"), path).toHaveCount(count);
+    await expect(page.locator(".kj-links"), path).toHaveCount(count);
   }
 });
 

@@ -223,7 +223,8 @@ test("links to other sites open in a new tab", async ({ page }) => {
         described: Boolean(document.getElementById(element.getAttribute("aria-describedby") ?? "")),
       })),
     );
-    expect(links.some(({ external }) => external), path).toBe(true);
+    // 外部のリンクの列は Profile だけ。Posts には外部へのリンクが無い
+    expect(links.some(({ external }) => external), path).toBe(path !== "/posts/");
     for (const { external, target, described } of links) {
       expect({ path, target, described }).toEqual({
         path,
@@ -263,7 +264,7 @@ test.describe("reduced motion", () => {
   });
 });
 
-// 決めた大きさで、横にはみ出さず、名前とリンクがスクロールなしで見えること
+// 決めた大きさで、横にはみ出さず、名前とメニューがスクロールなしで見えること。Profile は外部のリンクも
 const sizes = [
   [360, 740],
   [390, 800],
@@ -291,9 +292,12 @@ test.describe("screen sizes", () => {
           `${path} が横にはみ出している`,
         ).toBe(true);
         await expect(page.locator("h1")).toBeInViewport({ ratio: 1 });
-        await expect(page.getByRole("link", { name: "Facebook", exact: true })).toBeInViewport({
-          ratio: 1,
-        });
+        await expect(page.getByRole("navigation", { name: "メニュー" })).toBeInViewport({ ratio: 1 });
+        if (path === "/about/") {
+          await expect(page.getByRole("link", { name: "Facebook", exact: true })).toBeInViewport({
+            ratio: 1,
+          });
+        }
         const name = path === "/" ? "top" : path.replaceAll("/", "");
         await page.screenshot({
           path: `current-screenshots/size-${name}-${width}x${height}.png`,
