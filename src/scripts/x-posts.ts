@@ -1,7 +1,3 @@
-// 記事の中で、X のポストへのリンクだけの段落を、X の公式の表示に替える。
-// 読み込めない時や、ポストが消えている時は、リンクのまま残す。
-// https://docs.x.com/x-for-websites/javascript-api/guides/scripting-factory-functions
-
 interface Widgets {
   createTweet(
     id: string,
@@ -25,7 +21,6 @@ let loading: Promise<Widgets> | undefined;
 
 function load(): Promise<Widgets> {
   loading ??= new Promise((resolve, reject) => {
-    // widgets.js は、読み込まれた時に _e に並んだ関数を呼ぶ
     const queue: Ready[] = [];
     window.twttr = { _e: queue, ready: (f) => void queue.push(f) };
     queue.push(({ widgets }) => resolve(widgets));
@@ -44,7 +39,6 @@ function theme(): "dark" | "light" {
   return darkScheme.matches ? "dark" : "light";
 }
 
-/** 段落の代わりに出す箱。明暗が替わった時は、新しい表示ができてから入れ替える */
 const shown = new Map<HTMLElement, { id: string; box: HTMLElement; theme?: string }>();
 
 async function show(paragraph: HTMLElement) {
@@ -73,7 +67,6 @@ async function show(paragraph: HTMLElement) {
   }
 }
 
-// 画面に近づいた物から読み込む
 const near = new IntersectionObserver(
   (entries) => {
     for (const { isIntersecting, target } of entries) {

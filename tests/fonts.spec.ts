@@ -1,5 +1,3 @@
-// 画面の文字が全部、サイトの書体（KJ Sans）で描かれているかの確認。
-// 書体にはページに出る文字だけを入れるので、足りない文字があると、そこだけ端末の書体になる。
 import { readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
@@ -31,7 +29,6 @@ for (const path of [
     const { root } = await client.send("DOM.getDocument");
     const { nodeIds } = await client.send("DOM.querySelectorAll", {
       nodeId: root.nodeId,
-      // ボタンの中の名前は読み上げだけに使い、画面には出ない
       selector:
         "body :is(h1, h2, h3, p, li, a, b, strong, span, small, time, .kj-name):not(button *)",
     });
@@ -57,7 +54,6 @@ test("a post page adds only the characters the shared font lacks", async ({ page
     .locator("head style")
     .evaluateAll((els) => els.map((el) => el.textContent ?? "").join(""));
   expect(ranges).toContain("U+9C24");
-  // かなは共通の書体に入っている
   expect(ranges.match(/font-weight:400[^}]*/)?.[0]).not.toContain("U+304");
   await page.goto("/");
   await expect(page.locator("head style", { hasText: "@font-face" })).toHaveCount(0);

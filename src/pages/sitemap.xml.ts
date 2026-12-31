@@ -2,7 +2,6 @@ import type { APIRoute } from "astro";
 import { getPosts, isoDay } from "../data/posts";
 import { escapeXml } from "../data/xml";
 
-/** 記事のほかのページ。直した日は確かに分からないので書かない */
 const pages = ["/", "/about/", "/talks/"];
 
 export const GET: APIRoute = async ({ site }) => {

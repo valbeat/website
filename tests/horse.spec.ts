@@ -1,16 +1,11 @@
-// 動く馬の確認。描画の見た目は環境で少し変わるので、画像の比較はせず、
-// 動き方だけを確かめて、画面は PR コメント用に current-screenshots/ へ残す。
 import { expect, test, type Page } from "@playwright/test";
 
 test.use({
   locale: "ja-JP",
   colorScheme: "dark",
-  // CI には GPU が無いので、WebGL2 をソフトウェアで動かす（動く馬を確かめるテストだけで使う）
-  // GPU のある手元でも同じ条件になるよう、描画装置を決めておく
   launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
 });
 
-/** サイトは GPU の無い環境では静止画のままにする。動く馬を確かめるテストだけ、その条件を外す */
 const allowSoftwareRendering = (page: Page) =>
   page.addInitScript(() => {
     const { getContext } = HTMLCanvasElement.prototype;
@@ -28,13 +23,8 @@ const allowSoftwareRendering = (page: Page) =>
     };
   });
 
-/**
- * CPU で描くと1枚に1秒近くかかることがあり、その間はページの操作も待たされる。
- * 動く馬のテストは速さではなく動き方を見るので、長めに待つ
- */
 const patient = expect.configure({ timeout: 30_000 });
 
-/** 画面の例外と console.error を集める */
 function collectErrors(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
@@ -68,7 +58,6 @@ test("the horse on the top page keeps clear of the text", async ({ page }, testI
     await page.goto("/");
     const image = page.locator('[data-horse-stage] picture[data-view="near"].kj-on-dark img');
     await expect(image).toBeVisible();
-    // 静止画の左の端には、馬の左に少し余白がある（横幅の5.7%）
     const box = await image.evaluate((element) => element.getBoundingClientRect().toJSON());
     const text = await page.locator(".kj-lead .kj-panel").evaluate((element) => element.getBoundingClientRect().right);
     expect(box.x + box.width * 0.057, `${width}x${height}`).toBeGreaterThan(text + 30);
@@ -80,7 +69,6 @@ test("the horse on the top page keeps clear of the text", async ({ page }, testI
 });
 
 test("the horse stays while moving between top and about", async ({ page }, testInfo) => {
-  // 角度を変える間は何十枚も続けて描くので、CPU では2分を超えることがある
   test.setTimeout(240_000);
   const errors = collectErrors(page);
   await allowSoftwareRendering(page);
@@ -139,7 +127,6 @@ test("the live horse changes with the theme", async ({ page }, testInfo) => {
 
 test("the canvas follows changes of the reduced motion setting", async ({ page }) => {
   test.setTimeout(120_000);
-  // 見た目は確かめないので、描く面積を小さくして軽くする
   await page.setViewportSize({ width: 480, height: 480 });
   const errors = collectErrors(page);
   await allowSoftwareRendering(page);
@@ -224,7 +211,6 @@ test("links to other sites open in a new tab", async ({ page }) => {
         described: Boolean(document.getElementById(element.getAttribute("aria-describedby") ?? "")),
       })),
     );
-    // 外部のリンクの列は Profile だけ。Posts には外部へのリンクが無い
     expect(links.some(({ external }) => external), path).toBe(path !== "/posts/");
     for (const { external, target, described } of links) {
       expect({ path, target, described }).toEqual({
@@ -265,7 +251,6 @@ test.describe("reduced motion", () => {
   });
 });
 
-// 決めた大きさで、横にはみ出さず、名前とメニューがスクロールなしで見えること。Profile は外部のリンクも
 const sizes = [
   [360, 740],
   [390, 800],

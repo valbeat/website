@@ -1,4 +1,3 @@
-/* 馬を置かないページ。記事とその一覧。名前とメニューの位置は、馬のあるページと同じにする */
 .kj-page {
   position: relative;
   padding-block: var(--bar-space) var(--space-5);

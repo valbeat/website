@@ -1,12 +1,10 @@
 ---
-// 記事とその一覧の土台。馬は置かず、文字だけにする。
 import BaseLayout from "./BaseLayout.astro";
 import SiteBar from "../components/SiteBar.astro";
 
 interface Props {
   title: string;
   description: string;
-  /** 一覧のページで true */
   index?: boolean;
 }
 

@@ -1,4 +1,3 @@
-// 記事の中の X のポスト。X にはつながず、代わりのスクリプトで、呼び方と替わり方を確かめる。
 import { type Page, expect, test } from "@playwright/test";
 
 test.use({
@@ -10,13 +9,11 @@ test.use({
 const ARTICLE = "/posts/sample-article/";
 const SCRIPT = "https://platform.x.com/widgets.js";
 
-/** 頼まれた内容をそのまま書いた箱を出す。exists が false の時は、消えたポストのように何も出さない */
 const widgets = (exists: boolean) => `
   const x = { widgets: { async createTweet(id, target, options) {
     if (!${exists}) return undefined;
     const el = document.createElement("div");
     el.className = "twitter-tweet";
-    // 本物と同じ大きさの決まり方にする
     el.style.cssText = "display:flex;max-width:550px;width:100%;margin-top:10px;margin-bottom:10px";
     el.textContent = JSON.stringify({ id, ...options });
     target.append(el);

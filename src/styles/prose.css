@@ -1,11 +1,9 @@
-/* 記事の本文。Markdown から作る HTML にはクラスが付かないので、ここだけ要素の名前で書く */
 .kj-prose {
   margin-block-start: var(--space-4);
   line-height: 1.9;
   overflow-wrap: anywhere;
 }
 
-/* 続く文章は、文節で折り返すと行の右側が不ぞろいに空くので、行の端まで詰める */
 .kj-prose :is(p, li) { word-break: normal; }
 
 .kj-prose > * + * { margin-block-start: 1.2em; }

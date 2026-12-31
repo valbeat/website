@@ -1,4 +1,3 @@
-// 読みやすさと使いやすさの自動の検査（axe）。明るい画面と暗い画面の両方で、WCAG 2.2 の A と AA を見る。
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 

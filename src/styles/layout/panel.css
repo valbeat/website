@@ -5,7 +5,6 @@
   overflow: hidden;
 }
 
-/* 文字が少ないページ（404）。画面の縦の真ん中に置く */
 .kj-top {
   align-items: center;
   min-height: 84svh;
@@ -14,14 +13,11 @@
 .kj-section { align-items: flex-start; }
 .kj-section .kj-panel { padding-top: 0; }
 
-/* 名前とメニューのある、ページの最初の章 */
 .kj-section.kj-lead .kj-panel { padding-top: var(--bar-space); }
 
 @media (min-aspect-ratio: 5/4) {
-  /* 名前とメニューを、列ではなく画面の端に合わせて置く */
   .kj-lead .kj-panel { position: static; }
 
-  /* トップは年ごとの記録が別の章なので、間を Talks と同じにする */
   .kj-lead:has(+ .kj-section) .kj-panel { padding-bottom: 0; }
 }
 
@@ -32,7 +28,6 @@
   padding: var(--space-5) 0;
 }
 
-/* 縦横比が5:4より縦の画面。馬が上、文字が下 */
 @media (max-aspect-ratio: 1249/1000) {
   .kj-top,
   .kj-section {
@@ -51,7 +46,6 @@
     background: var(--ink);
   }
 
-  /* 馬との境目だけ、地の色になじませる */
   .kj-top .kj-panel,
   .kj-section.kj-lead .kj-panel {
     margin-top: -64px;

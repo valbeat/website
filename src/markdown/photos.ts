@@ -18,13 +18,10 @@ interface Image {
 
 interface Photo extends Image {
   id: string;
-  /** 横 ÷ 縦 */
   ratio: number;
-  /** 元の画像の縦の長さ（px） */
   height: number;
 }
 
-/** 記事の文章の幅と、写真の高さの上限（rem）。CSS の --measure-tall と --photo-height と同じ */
 const COLUMN = 40;
 const HEIGHT = 36;
 
@@ -38,7 +35,6 @@ function element(
   return { type: "element", tagName, properties, children };
 }
 
-/** 3枚までを1列にする。4枚は2枚ずつ、5枚は3枚と2枚に分ける */
 export function rowsOf<T>(items: T[]): T[][] {
   const rows: T[][] = [];
   for (let rest = items; rest.length > 0; rest = rest.slice(rows.at(-1)!.length)) {
@@ -47,7 +43,6 @@ export function rowsOf<T>(items: T[]): T[][] {
   return rows;
 }
 
-/** 画像だけの段落なら、その画像を返す。サイトの中に置いた画像だけを扱う */
 function imagesOf(paragraph: Element): Image[] {
   const images: Image[] = [];
   for (const child of paragraph.children) {
@@ -92,12 +87,7 @@ function figure({ id, src, alt, caption, ratio }: Photo, share: number): Element
   ]);
 }
 
-/**
- * 画像だけの段落を、写真の並びにする。
- * 続けて書いた画像は横に並べ、空の行で分けた画像は1枚ずつ中央に置く。
- */
 export function photos(): HastPlugins[number] {
-  // 番号は記事ごとに1から付ける
   return () => {
     let count = 0;
     return {

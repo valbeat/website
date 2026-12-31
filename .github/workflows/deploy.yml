@@ -1,18 +1,13 @@
 name: Deploy
 
-# Deploys the site to Cloudflare Workers (static assets) on every push to
-# main. Astro builds the static files, and cf deploys only dist/.
 on:
   push:
     branches: [main]
-  # Allow manual re-deploys (e.g. after rotating the API token).
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Never cancel an in-flight deploy; queue instead so uploads don't get
-# interrupted halfway.
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -27,7 +22,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # No later step touches git; don't leave the token on disk.
           persist-credentials: false
 
       - name: Setup pnpm

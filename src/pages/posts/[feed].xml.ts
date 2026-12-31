@@ -2,20 +2,16 @@ import type { APIRoute } from "astro";
 import { type Post, getPosts, isoDay } from "../../data/posts";
 import { escapeXml } from "../../data/xml";
 
-/** 記事が1件も無い間は作らない */
 export async function getStaticPaths() {
   return (await getPosts()).length > 0 ? [{ params: { feed: "atom" } }] : [];
 }
 
-/** 記事の日付は時刻を持たないので、日本時間の0時にする */
 const time = (date: Date) => `${isoDay(date)}T00:00:00+09:00`;
 const modified = ({ data }: Post) => data.updated ?? data.date;
 
-/** 新着の一覧（Atom、RFC 4287）。id は、公開したあとに変えない */
 export const GET: APIRoute = async ({ site }) => {
   const posts = await getPosts();
   const list = new URL("/posts/", site).href;
-  // id は住所ではなく、記事を見分ける名札。住所を /blog/ から変えたあとも、公開した時のまま使う
   const name = new URL("/blog/", site).href;
   const latest = new Date(Math.max(...posts.map((post) => modified(post).getTime())));
 

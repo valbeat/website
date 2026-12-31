@@ -1,4 +1,3 @@
-// 年ごとの記録の行の見え方の確認
 import { expect, test } from "@playwright/test";
 
 test.use({ locale: "ja-JP", contextOptions: { reducedMotion: "reduce" } });
@@ -16,9 +15,7 @@ for (const path of ["/", "/talks/"]) {
     const wrong = await links.evaluateAll((els) =>
       els.flatMap((a) => {
         const icon = Array.from(a.querySelectorAll("img")).find((img) => img.checkVisibility());
-        // このサイトの記事には印を付けない
         if (a.getAttribute("target") !== "_blank") return icon ? [a.textContent] : [];
-        // 題名の最初の1字
         const start = document.createRange();
         start.setStart(a.firstChild!, 0);
         start.setEnd(a.firstChild!, 1);
@@ -35,7 +32,6 @@ for (const path of ["/", "/talks/"]) {
     );
     expect(wrong).toEqual([]);
 
-    // 印の無い行も、題名の左端がそろう
     const lefts = await page.locator(".kj-log li > div").evaluateAll((els) =>
       els.map((el) => {
         const range = document.createRange();

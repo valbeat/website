@@ -1,5 +1,4 @@
 ---
-// トップ、about、Talks、404 の土台。馬の舞台を1つだけ置き、文字はその上を流れる。
 import { ClientRouter } from "astro:transitions";
 import BaseLayout from "./BaseLayout.astro";
 import HorseStage from "../components/HorseStage.astro";
@@ -8,7 +7,6 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
-  /** 静止画の馬の角度。broken は 404 用で、動かさない */
   view: "near" | "side" | "broken";
 }
 

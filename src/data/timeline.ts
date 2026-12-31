@@ -5,21 +5,15 @@ import { talks } from "./talks";
 import records from "./timeline.json";
 
 export interface TimelineEntry {
-  /** YYYY-MM-DD。日の分からない物は YYYY-MM */
   date: string;
   title: string;
   url: string;
   place: string;
-  /** このサイトの中のページ */
   own?: true;
 }
 
 const isNote = ({ url }: { url: string }) => new URL(url).hostname === "note.com";
 
-/**
- * 公開中の note の記事を、ビルドの時に RSS から取る。取れない時は timeline.json に控えてある分を使う。
- * 画面テストでは絵が変わらないように、NOTE_RSS=off で控えだけを使う。
- */
 async function noteArticles() {
   const saved = records.filter(isNote);
   if (import.meta.env.NOTE_RSS === "off") return saved;
@@ -37,10 +31,8 @@ async function noteArticles() {
   }
 }
 
-/** スライドを公開した登壇 */
 const slides = talks.flatMap(({ date, title, slides: url }) => (url ? [{ date, title, url }] : []));
 
-/** ほかのサイトに置いた物。Zenn と Qiita は timeline.json に手で足す。公開済みの物だけを入れる */
 const outside: TimelineEntry[] = [
   ...slides,
   ...records.filter((record) => !isNote(record)),
@@ -56,7 +48,6 @@ function byYear<T extends { date: string }>(list: T[]) {
   }));
 }
 
-/** 年ごとの記録。記事も混ぜる */
 export async function getYears() {
   const posts = (await getPosts()).map(({ id, data }) => ({
     date: isoDay(data.date),
@@ -68,5 +59,4 @@ export async function getYears() {
   return byYear([...outside, ...posts].toSorted((a, b) => b.date.localeCompare(a.date)));
 }
 
-/** 登壇だけの一覧。スライドの無い登壇も入れる */
 export const talkYears = byYear(talks);

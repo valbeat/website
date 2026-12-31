@@ -1,4 +1,3 @@
-// 名前とメニューが、どのページでも同じ所にあること。
 import { expect, test } from "@playwright/test";
 import { SCENE_SCROLL, sceneStarts } from "../src/scripts/horse/scroll.ts";
 
@@ -6,7 +5,6 @@ test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 const pages = ["/", "/about/", "/talks/", "/posts/"];
 
-/** 名前、メニュー、明暗の切り替えの位置 */
 const places = () =>
   [".kj-name", ".kj-menu", ".theme-switcher"].map((selector) => {
     const { x, y } = document.querySelector(selector)!.getBoundingClientRect();
@@ -26,7 +24,6 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height });
     await page.goto(pages[0]);
     const first = await page.evaluate(places);
-    // 名前とメニューと切り替えは、画面の上の1行に並ぶ
     for (const { y, selector } of first) expect(y, selector).toBeLessThan(48);
     for (const path of pages) {
       await page.goto(path);
@@ -52,9 +49,7 @@ test("幅320pxの横長の画面でも、名前とメニューが文章に重な
 });
 
 test("each scene keeps enough scroll to finish changing", () => {
-  // 最初の章が短くても、開いた時は最初の場面だけになる
   expect(sceneStarts([0, 200, 1500], 1000)).toEqual([0, 850, 1700]);
-  // 章が長ければ、章の始まりに合わせる
   expect(sceneStarts([0, 900, 2200], 1000)).toEqual([0, 900, 2200]);
   expect(SCENE_SCROLL).toBeLessThan(1);
 });

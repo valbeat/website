@@ -1,17 +1,11 @@
 ---
-// 主役の馬。静止画を先に出し、動かせる環境では canvas を重ねる（src/scripts/horse/stage.ts）。
-// ページを移っても作り直さないよう transition:persist で残す。残した枠の中身は前のページの物なので、
-// 使う静止画を全部置き、<html data-horse-view> に合わせて CSS で1枚だけ見せる。
-// 隠れている画像は loading="lazy" なので読み込まれない。
 interface Props {
-  /** false にすると静止画だけになる（404） */
   live?: boolean;
 }
 
 const { live = true } = Astro.props;
 
 const dir = "/images/horse";
-// 角度ごとの静止画の名前。light は明るい画面用
 const views = live
   ? [
       { view: "near", dark: "", light: "-light" },
@@ -19,8 +13,6 @@ const views = live
     ]
   : [{ view: "broken", dark: "", light: "-light" }];
 
-// 馬の枠の縦横比に近い画像を選ぶ。細い画面は縦長、タブレットは4:3、それ以外は横長
-// 横に広い画面の near だけは、枠に合わせず、空いた幅に合わせて大きさを変える（stage.css）
 const wide = { shape: "-wide", media: "(min-aspect-ratio: 3/2)" };
 const shapes = [
   { shape: "-phone", media: "(max-aspect-ratio: 8/13)" },

@@ -1,4 +1,3 @@
-/* 名前、メニュー、明暗の切り替え。横長の画面では、画面の上に1行で置く */
 .kj-bar {
   display: flex;
   flex-wrap: wrap;
@@ -30,7 +29,6 @@
   .kj-bar .kj-menu { margin-block-start: 0; }
 }
 
-/* 縦長の画面では、メニューを名前の下の行に置く */
 @media (max-aspect-ratio: 1249/1000) {
   .kj-bar .kj-menu {
     flex-basis: 100%;

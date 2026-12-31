@@ -1,4 +1,3 @@
-// 記事の写真。続けて書くと横に並び、空の行で分けると1枚ずつ中央に出る。押すと画面いっぱいに開く。
 import { readdirSync } from "node:fs";
 import { type Locator, expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
@@ -11,7 +10,6 @@ test.use({
   contextOptions: { reducedMotion: "reduce" },
 });
 
-/** 公開する記事のうち、写真がある物 */
 const articles = readdirSync("src/content/posts", { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && readdirSync(`src/content/posts/${entry.name}`).includes("images"))
   .map((entry) => entry.name);
@@ -85,10 +83,8 @@ for (const javaScriptEnabled of [true, false]) {
     const { width, height } = page.viewportSize()!;
     const box = (await zoom.boundingBox())!;
     expect(box).toMatchObject({ x: 0, y: 0, height });
-    // スクロールバーの幅は空けておく。ページが横にずれない
     expect(width - box.width).toBeLessThan(20);
     await expect(zoom.getByRole("button", { name: "閉じる" })).toBeFocused();
-    // 後ろのリンクやボタンへは移らない
     await expect(page.locator(".kj-photo > button:visible")).toHaveCount(0);
     for (const key of ["Tab", "Shift+Tab"]) {
       await page.keyboard.press(key);

@@ -1,11 +1,6 @@
 name: Visual Regression
 
 on:
-  # Runs on every PR (no paths filter) so this check is always reported and can
-  # safely be a required status check. When the PR touches none of the visually
-  # relevant paths, the job exits early as a success (see "Detect relevant
-  # changes" below) instead of being skipped — a skipped required check would
-  # block the PR forever.
   pull_request:
 
 permissions:
@@ -18,7 +13,6 @@ concurrency:
 
 jobs:
   visual:
-    # Forks cannot push to visual-results branch nor comment. Skip cleanly.
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -34,7 +28,6 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
-          # Three-dot diff: changes on the PR head since it diverged from base.
           if git diff --name-only "${BASE_SHA}...HEAD" \
             | grep -qE '\.(html|css|ts|astro)$|^src/|^public/|^astro\.config\.|^tests/|^playwright\.config\.|^package\.json$|^pnpm-lock\.yaml$|^pnpm-workspace\.yaml$|^\.npmrc$|^\.github/workflows/visual-regression\.yml$|^\.github/scripts/build-visual-comment\.ts$'; then
             echo "relevant=true" >> "$GITHUB_OUTPUT"
@@ -81,8 +74,6 @@ jobs:
           fi
 
           if [ -d test-results ]; then
-            # Flatten Playwright's nested test-results paths into a single dir
-            # so the comment script can reference them with stable names.
             while IFS= read -r -d '' f; do
               rel="${f#test-results/}"
               flat="${rel//\//__}"
@@ -111,14 +102,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Use a separate worktree so the main checkout (containing
-          # build-visual-comment.ts, playwright reports, etc.) is preserved
-          # for subsequent steps.
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
             git fetch origin "$BRANCH:$BRANCH"
             git worktree add "$WORKTREE" "$BRANCH"
           else
-            # Create orphan branch via a detached worktree, portable across git versions.
             git worktree add --detach "$WORKTREE"
             (
               cd "$WORKTREE"

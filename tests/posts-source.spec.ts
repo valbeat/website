@@ -1,4 +1,3 @@
-// 記事の原稿の確認。元の画像も公開リポジトリから読めるので、中の情報まで見る。
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";

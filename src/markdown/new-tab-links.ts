@@ -3,7 +3,6 @@ import { newTab } from "../data/new-tab.ts";
 
 type HastPlugins = NonNullable<SatteriProcessorOptions["hastPlugins"]>;
 
-/** 記事の中の、ほかのサイトへのリンクを新しいタブで開く */
 export function newTabLinks(site: string): HastPlugins[number] {
   return {
     name: "new-tab-links",

@@ -10,7 +10,6 @@
 .kj-menu li,
 .kj-links li { display: flex; }
 
-/* 広い画面では、リンクの列だけ文章の幅から少しはみ出してよい。1つだけ次の行に落ちるのを防ぐ */
 @media (min-width: 1200px) and (min-aspect-ratio: 5/4) {
   .kj-links {
     inline-size: calc(100% + 80px);

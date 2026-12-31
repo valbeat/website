@@ -7,8 +7,6 @@ const themes = [
 
 for (const theme of themes) {
   test.describe(`theme=${theme.name}`, () => {
-    // 動きを減らす設定にして、馬は静止画を撮る。canvas の描画は環境で少し変わるため、
-    // 動く馬は tests/horse.spec.ts で確かめる。
     test.use({
       colorScheme: theme.colorScheme,
       locale: "ja-JP",
@@ -20,9 +18,6 @@ for (const theme of themes) {
       await page.waitForLoadState("networkidle");
       await page.evaluate(() => document.fonts.ready);
 
-      // Playwright auto-suffixes toHaveScreenshot with -{project}-{platform},
-      // so keep the explicit name short and add the project to the current
-      // screenshot path manually to keep desktop/mobile separate.
       const baseName = `top-${theme.name}`;
       await page.screenshot({
         path: `current-screenshots/${baseName}-${testInfo.project.name}.png`,

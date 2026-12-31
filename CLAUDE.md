@@ -23,10 +23,13 @@ pnpm og:generate  # tools/og/template.html から og.png を作る
 - 日本語の1段落は、ソースでも改行せずに書く。改行すると、表示に余分な空白が入る
 - 「・」の前後に空白を入れない
 - コミットと PR には変えた事だけを書く。意図と理由は書かない
+- コードにも設定にもコメントを書かない。残すのは、Dependabot が読むアクションの版（`# v1.2.3`）だけ。コードだけでは分からない事は `valbeat/website-studio` の `code-notes.md` に書く
 
 ## 忘れやすい作業
 
 - 馬の静止画を出し分ける条件は、`HorseStage.astro` と `src/styles/layout/stage.css` の両方を直す
+- `cameras.ts` の `NEAR_REACH` と `stage.css` の `--reach`、`photos.ts` の幅と高さの上限と CSS の `--measure-tall` と `--photo-height` は、同じ値にする
+- 記事の新着の一覧（`[feed].xml.ts`）の id は、公開したあとに変えない
 - 記事のほかにページを足した時は `src/pages/sitemap.xml.ts` にも足す
 - 記事は `src/content/posts/<名前>/index.md` に置く。名前がそのまま住所になる。書きかけは置かない
 - 記事で X のポストを見せる時は、ポストへのリンクだけの段落を書く。リンクの文字は、表示できない時に残る
@@ -44,4 +47,4 @@ gh workflow run "Update Visual Snapshots" --ref <PRのブランチ>
 
 ## このファイルに書くこと
 
-読まないと間違える事だけを書く。コードや設定を読めば分かる事、理由、過去の経緯は書かない。細かい説明は、そのコードのコメントに書く。
+読まないと間違える事だけを書く。コードや設定を読めば分かる事、理由、過去の経緯は書かない。

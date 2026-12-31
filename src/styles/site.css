@@ -1,9 +1,3 @@
-/*
- * 全部のページの見た目。
- * クラス名の kj- は valbeat/website-studio の design-system/ に合わせている。
- *
- * 後ろの層が勝つ。このファイルには層の順番と読み込みだけを書き、指定は必ずどれかの層のファイルに書く。
- */
 @layer base, global, layout, prose, components, utilities, theme;
 
 @import "../../tokens/build/tokens.css" layer(base.tokens);

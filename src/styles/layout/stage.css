@@ -1,11 +1,9 @@
-/* 舞台。馬の枠を1つだけ画面に留め、文字をその上に流す。向きに意味があるので left や top のまま書く */
 .kj-flow {
   position: relative;
   background: var(--ink);
 }
 
 .kj-horse {
-  /* 光の広さと中心 */
   --sun: 56% 84% at 103% 18%;
 
   position: sticky;
@@ -13,7 +11,6 @@
   height: 100svh;
   margin-bottom: -100svh;
   overflow: hidden;
-  /* 馬の後ろの空。光の中心は右の端。文字の列には、地に近い色しかかからない */
   background:
     radial-gradient(
       var(--sun) in oklab,
@@ -34,7 +31,6 @@
     var(--ink);
 }
 
-/* 404 の馬の静止画は、地の色まで描いてある */
 [data-horse-view="broken"] .kj-horse { background: var(--ink); }
 
 .kj-horse img,
@@ -51,7 +47,6 @@
   object-position: 100% 50%;
 }
 
-/* 最初の1枚が描けるまでは静止画を見せておく */
 .kj-horse canvas {
   opacity: 0;
   touch-action: pan-y;
@@ -59,10 +54,8 @@
 
 .kj-horse canvas.on { opacity: 1; }
 
-/* 馬の周りは透けているので、動く馬が出たら静止画を隠す */
 .kj-horse:has(canvas.on:not([hidden])) img { visibility: hidden; }
 
-/* 残した枠には全部の角度の静止画があるので、今のページの物だけを出す */
 .kj-horse picture { display: none; }
 
 [data-horse-view="near"] .kj-horse [data-view="near"],
@@ -72,7 +65,6 @@
 .kj-horse picture.kj-on-dark img { display: var(--on-dark); }
 .kj-horse picture.kj-on-light img { display: var(--on-light); }
 
-/* 馬は、動きを自分で持つ。ページを移る時は、ブラウザの既定の切り替えを使わない */
 html:not([data-theme-to])::view-transition-group(*),
 html:not([data-theme-to])::view-transition-old(*),
 html:not([data-theme-to])::view-transition-new(*) { animation: none !important; }
@@ -86,13 +78,10 @@ html:not([data-theme-to])::view-transition-new(*) { animation: none !important; 
   }
 }
 
-/* 枠の縦横比に合わせた静止画がある画面では、枠いっぱいに置く（HorseStage.astro の shapes と同じ条件） */
 @media (max-aspect-ratio: 4/5), (min-aspect-ratio: 5/4) and (max-aspect-ratio: 17/12) {
   .kj-horse img { object-fit: cover; }
 }
 
-/* 近い馬は、文字の列の右に空いた幅まで大きくする。--reach は馬の左端から画面の右端まで。
-   上下の限りは cameras.ts の NEAR_REACH、係数は near と nearWide のカメラの間を直線でつないだ値 */
 @media (min-aspect-ratio: 3/2) {
   .kj-horse [data-view="near"] img {
     --reach: clamp(68.5svh, 100vw - var(--edge) - var(--column) - 40px, 117.9svh);

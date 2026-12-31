@@ -1,12 +1,9 @@
 ---
-// 名前、メニュー、明暗の切り替え。どのページでも同じ所に置く。
 import SiteMenu from "./SiteMenu.astro";
 import ThemeSwitcher from "./ThemeSwitcher.astro";
 
 interface Props {
-  /** 今いるページ。記事では書かない */
   current?: "/" | "/about/" | "/talks/" | "/posts/";
-  /** 名前をページの見出しにする。題名が別にあるページでは付けない */
   heading?: boolean;
 }
 

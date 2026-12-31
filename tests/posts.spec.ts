@@ -1,4 +1,3 @@
-// 記事とその一覧。記事の数に左右されないように、見本（tests/posts/）で組み立てた物を見る。
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 

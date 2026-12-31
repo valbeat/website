@@ -1,6 +1,5 @@
 .theme-switcher {
   display: flex;
-  /* 押せる広さは変えず、行の高さは名前に合わせ、右端は絵の端でそろえる */
   margin-block: -12px;
   margin-inline: 0 -13px;
 }
@@ -28,7 +27,6 @@
   stroke-linejoin: round;
 }
 
-/* 名前は読み上げだけに使う */
 .theme-switcher button span {
   position: absolute;
   inline-size: 1px;

@@ -1,4 +1,3 @@
-// 手で足す年ごとの記録（timeline.json）の書き間違いの確認
 import { expect, test } from "@playwright/test";
 import records from "../src/data/timeline.json" with { type: "json" };
 

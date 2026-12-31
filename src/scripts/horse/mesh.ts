@@ -1,7 +1,5 @@
-/* glitch-horse.glb の7体を重ねた馬 + 目のブロック3つ。縦横比はアイコンに合わせて縦1.5倍 */
 export type Vec3 = [number, number, number];
 
-/** 馬の1段階。y は重なった層ごとの頂点の範囲と層の番号、g は体の部分ごとの面の数 */
 export interface Level {
   v: Vec3[];
   f: Vec3[];
@@ -15,7 +13,6 @@ export interface EyeBlocks {
   f: Vec3[];
 }
 
-/** icon の光で使う、カメラ、画像、貼り位置 */
 export interface IconMaps {
   e: number[];
   r: number[];

@@ -1,4 +1,3 @@
-// CSS の層の決まり。層に入らない指定は、どの層にも勝ってしまう。
 import { expect, test } from "@playwright/test";
 
 test("全部の指定が、どれかの層に入っている", async ({ page }) => {
@@ -11,7 +10,6 @@ test("全部の指定が、どれかの層に入っている", async ({ page }) 
         .flatMap((sheet) => [...sheet.cssRules])
         .filter((rule) => !(rule instanceof CSSLayerBlockRule || rule instanceof CSSLayerStatementRule))
         .map((rule) => rule.cssText)
-        // Astro の ClientRouter が自分で足す指定は数えない
         .filter((text) => !text.includes("astro")),
     };
   });

@@ -1,4 +1,3 @@
-// 日本語の字間の指定が、文章に効き、コードには効かない事を確かめる。
 import { expect, test } from "@playwright/test";
 
 const widths = (page: import("@playwright/test").Page, tag: "p" | "code") =>

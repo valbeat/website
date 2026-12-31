@@ -1,12 +1,3 @@
-// Builds the markdown body for the visual regression PR comment.
-// Reads:
-//   - current-screenshots/*.png  (always-produced "current" screenshots)
-//   - test-results/**/*.png      (Playwright diff/actual/expected on failure)
-// Env:
-//   PR_NUM, RUN_ID, GITHUB_REPOSITORY, TEST_STATUS ("success" | "failure")
-// Output:
-//   Writes comment.md, also prints to stdout.
-
 import fs from "node:fs";
 import path from "node:path";
 

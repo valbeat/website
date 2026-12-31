@@ -1,14 +1,5 @@
 name: Update Visual Snapshots
 
-# Manually re-generates the Playwright snapshot baselines for the branch this
-# workflow is dispatched on, and commits them back to that same branch.
-#
-#   gh workflow run "Update Visual Snapshots" --ref <pr-branch>
-#
-# The target branch is always the dispatch ref (github.ref) — there is no
-# separate input, so baselines can never be pushed to an unintended branch.
-# Run this from a PR branch when an intentional visual change is introduced.
-
 on:
   workflow_dispatch:
 
