@@ -7,6 +7,7 @@ const sites: Record<string, { name: string; page: string; hasDark?: true }> = {
   "www.facebook.com": { name: "facebook", page: "https://www.facebook.com/" },
   "speakerdeck.com": { name: "speakerdeck", page: "https://speakerdeck.com/" },
   "zenn.dev": { name: "zenn", page: "https://zenn.dev/" },
+  "qiita.com": { name: "qiita", page: "https://qiita.com/" },
   "note.com": { name: "note", page: "https://note.com/" },
 };
 
