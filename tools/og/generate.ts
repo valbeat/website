@@ -1,4 +1,4 @@
-// Generate images/og.png (1200x630, 8-bit sRGB) from tools/og/template.html.
+// Generate public/images/og.png (1200x630, 8-bit sRGB) from tools/og/template.html.
 // Usage: pnpm og:generate
 import { chromium } from "@playwright/test";
 import { fileURLToPath } from "node:url";
@@ -15,6 +15,7 @@ const page = await browser.newPage({
 });
 await page.goto(`file://${template}`);
 await page.waitForLoadState("networkidle");
+await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: out });
 await browser.close();
 console.log(`wrote ${path.relative(process.cwd(), out)}`);

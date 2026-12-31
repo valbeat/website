@@ -207,6 +207,12 @@ test("the menu marks the current page and links the others", async ({ page }) =>
   }
 });
 
+test("the 404 page links to every page in the menu", async ({ page }) => {
+  await page.goto("/404.html");
+  const menu = page.getByRole("navigation", { name: "メニュー" });
+  await expect(menu.getByRole("link")).toHaveText(["Home", "Profile", "Talks", "Posts"]);
+});
+
 test("links to other sites open in a new tab", async ({ page }) => {
   for (const path of ["/", "/about/", "/talks/", "/posts/"]) {
     await page.goto(path);
