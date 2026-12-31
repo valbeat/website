@@ -92,7 +92,7 @@ test("最初のポストの前に、送られる情報と止め方の説明が1�
   await expect(settings).toBeVisible();
   await expect(settings).toHaveAttribute("href", "https://help.x.com/ja/personalization-data-settings");
 
-  await link(page).scrollIntoViewIfNeeded();
+  // 説明を押すと最初のポストにも近づくので、リンクはもう公式の表示に替わっている
   await expect(post(page)).toHaveCount(1);
   const above = await notice.evaluate(
     (el) => el.getBoundingClientRect().bottom <= document.querySelector(".kj-x-post")!.getBoundingClientRect().top,
