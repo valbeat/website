@@ -61,7 +61,7 @@ test("記事の中の外部リンクだけが、新しいタブで開く", async
 
 test("画像は1280pxまでに縮め、元より大きくしない", async ({ page }) => {
   await page.goto(ARTICLE);
-  const [large, small] = await page.locator(".kj-prose img").all();
+  const [large, small] = await page.locator(".kj-photo > button img").all();
   await expect(large).toHaveAttribute("width", "1280");
   await expect(large).toHaveAttribute("height", "720");
   await expect(large).toHaveAttribute("srcset", /640w, .*1280w$/);
@@ -114,7 +114,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     ]) {
       test(`${name} page`, async ({ page }, testInfo) => {
         await page.goto(path);
-        for (const image of await page.locator("main img").all()) {
+        for (const image of await page.locator("main img:visible").all()) {
           await image.scrollIntoViewIfNeeded();
           await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete)).toBe(true);
         }
