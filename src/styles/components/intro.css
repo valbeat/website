@@ -1,3 +1,23 @@
+/* Profile の最初。アイコンと、今の仕事の2行 */
+.kj-lead-in {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+  font-size: var(--text-size);
+  line-height: 1.9;
+}
+
+/* アイコンの馬は黒いので、どちらの画面でも明るい地に置く */
+.kj-lead-in img {
+  flex: none;
+  inline-size: 72px;
+  block-size: 72px;
+  background: var(--p-light-carbon);
+}
+
+.kj-lead-in a { padding-block: 6px; }
+
 .kj-intro {
   max-inline-size: var(--measure);
   margin-block-start: var(--space-3);
@@ -19,5 +39,10 @@
 }
 
 @media (max-aspect-ratio: 1249/1000) {
+  .kj-lead-in {
+    margin-block: var(--space-1) 0;
+    line-height: 1.6;
+  }
+
   .kj-intro { max-inline-size: var(--measure-tall); }
 }
