@@ -18,6 +18,19 @@ test("一覧は新しい順で、年ごとに分かれる", async ({ page }) => 
   await expect(page).toHaveURL(ARTICLE);
 });
 
+test("GitHub と X の人のページへのリンクには、アイコンが付く", async ({ page }) => {
+  await page.goto(ARTICLE);
+  for (const [i, place] of ["github", "x"].entries()) {
+    const link = page.locator(".kj-person").nth(i);
+    await expect(link).toHaveText("見本さん");
+    const icon = link.locator("img");
+    await expect(icon).toHaveAttribute("src", `/people/${place}-example.webp`);
+    await icon.scrollIntoViewIfNeeded();
+    await expect.poll(() => icon.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(60);
+  }
+  await expect(page.locator(".kj-person")).toHaveCount(2);
+});
+
 test("メニューの Posts がリンクになり、一覧では今いるページになる", async ({ page }) => {
   const menu = page.getByRole("navigation", { name: "メニュー" });
   for (const path of ["/", ARTICLE]) {
