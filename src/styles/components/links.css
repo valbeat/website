@@ -1,7 +1,9 @@
-.kj-menu,
-.kj-links { margin-block-start: var(--space-2); }
+.kj-menu { margin-block-start: var(--space-2); }
 
-.kj-menu + .kj-links { margin-block-start: 0; }
+.kj-role {
+  margin-block-start: var(--space-2);
+  color: var(--muted);
+}
 
 .kj-menu ul,
 .kj-links {
