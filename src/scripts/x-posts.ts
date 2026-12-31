@@ -92,16 +92,9 @@ const near = new IntersectionObserver(
   { rootMargin: "600px 0px" },
 );
 
-let notice = document.querySelector<HTMLTemplateElement>("#x-post-notice");
-
 for (const link of document.querySelectorAll<HTMLAnchorElement>(".kj-prose > p > a:only-child")) {
   const paragraph = link.parentElement;
   if (POST.test(link.href) && paragraph?.textContent?.trim() === link.textContent?.trim()) {
-    // 最初のポストの前に、送られる情報の説明を出す
-    if (notice) {
-      paragraph!.before(notice.content);
-      notice = null;
-    }
     near.observe(paragraph!);
   }
 }
