@@ -207,8 +207,14 @@ test("the menu marks the current page and links the others", async ({ page }) =>
   }
 });
 
+test("the 404 page links to every page in the menu", async ({ page }) => {
+  await page.goto("/404.html");
+  const menu = page.getByRole("navigation", { name: "メニュー" });
+  await expect(menu.getByRole("link")).toHaveText(["Home", "Profile", "Talks", "Posts"]);
+});
+
 test("links to other sites open in a new tab", async ({ page }) => {
-  for (const path of ["/", "/about/", "/talks/"]) {
+  for (const path of ["/", "/about/", "/talks/", "/posts/"]) {
     await page.goto(path);
     const links = await page.locator("a[href]").evaluateAll((elements: HTMLAnchorElement[]) =>
       elements.map((element) => ({
@@ -285,7 +291,7 @@ test.describe("screen sizes", () => {
           `${path} が横にはみ出している`,
         ).toBe(true);
         await expect(page.locator("h1")).toBeInViewport({ ratio: 1 });
-        await expect(page.getByRole("link", { name: "note", exact: true })).toBeInViewport({
+        await expect(page.getByRole("link", { name: "Facebook", exact: true })).toBeInViewport({
           ratio: 1,
         });
         const name = path === "/" ? "top" : path.replaceAll("/", "");
