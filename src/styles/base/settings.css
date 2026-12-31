@@ -33,3 +33,7 @@
 @media (max-width: 56.25em) {
   :where(html) { --text-size: 1rem; }
 }
+
+@media (min-aspect-ratio: 5/4) and (max-width: 21em) {
+  :where(html) { --bar-space: 13rem; }
+}
