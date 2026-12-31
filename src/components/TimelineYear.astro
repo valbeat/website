@@ -1,6 +1,7 @@
 ---
 // 年ごとの記録の1年分。1行は日付、題名、置き場所の印だけ。
 import RecordTitle from "./RecordTitle.astro";
+import { shortDate } from "../data/record-date";
 import type { TimelineEntry } from "../data/timeline";
 
 interface Props {
@@ -17,7 +18,7 @@ const { year, entries } = Astro.props;
     {
       entries.map(({ date, title, url, place, own }) => (
         <li>
-          <time datetime={date}>{date.slice(5).replace("-", "/")}</time>
+          <time datetime={date}>{shortDate(date)}</time>
           <div>
             <RecordTitle title={title} url={url} place={place} own={own} />
           </div>

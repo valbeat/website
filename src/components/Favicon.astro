@@ -1,6 +1,7 @@
 ---
 // 外のサイトへのリンクに添える、行き先の印。画像は全部このサイトから配る。
 // ビルドの時に各サイトから取った favicon を使い、取れない時だけ public/images/favicons/ の控えを出す。
+// SlideShare はビルドの環境から画像を取れないので、いつも控えを出す。
 // 印の無いサイトでは何も出さない。
 import { favicons } from "../data/favicons";
 
@@ -15,6 +16,7 @@ const files: Record<string, { dark: string; light?: string }> = {
   "twitter.com": { dark: "x.svg", light: "x-light.svg" },
   "www.facebook.com": { dark: "facebook.svg" },
   "speakerdeck.com": { dark: "speakerdeck.svg" },
+  "www.slideshare.net": { dark: "slideshare.png" },
   "zenn.dev": { dark: "zenn.png" },
   "note.com": { dark: "note.svg", light: "note-light.svg" },
 };
