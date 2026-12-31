@@ -1,6 +1,5 @@
 // 記事の写真。続けて書くと横に並び、空の行で分けると1枚ずつ中央に出る。押すと画面いっぱいに開く。
 import { readdirSync } from "node:fs";
-
 import { type Locator, expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 
