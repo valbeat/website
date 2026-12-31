@@ -104,6 +104,38 @@ test("文字を大きくしても、横にはみ出さない", async ({ page }, 
   }
 });
 
+for (const [width, height] of [
+  [820, 1180],
+  [1024, 768],
+  [1280, 720],
+  [1512, 860],
+  [1920, 1080],
+  [2560, 1300],
+]) {
+  test(`記事は画面の真ん中に置き、名前とメニューは一覧と同じ所に置く ${width}x${height}`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "大きさは自分で決めるので1回でよい");
+    await page.setViewportSize({ width, height });
+    const place = (selector: string) =>
+      page.locator(selector).evaluate((el) => {
+        const { x, y } = el.getBoundingClientRect();
+        return [Math.round(x), Math.round(y)];
+      });
+    const header = async () => [await place(".kj-name"), await place(".kj-menu"), await place(".theme-switcher")];
+
+    await page.goto("/posts/");
+    const first = await header();
+    await page.goto(ARTICLE);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await header()).toEqual(first);
+    const [left, right] = await page.locator(".kj-article").evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return [box.left, document.documentElement.clientWidth - box.right];
+    });
+    expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: `current-screenshots/article-${width}x${height}.png` });
+  });
+}
+
 for (const colorScheme of ["light", "dark"] as const) {
   test.describe(`theme=${colorScheme}`, () => {
     test.use({ colorScheme });
