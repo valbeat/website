@@ -14,7 +14,10 @@
 
 .kj-posts a {
   display: block;
-  padding-block: var(--space-2);
+  margin-inline: 0;
+  padding: var(--space-2) 0;
+  background: none;
+  color: inherit;
   text-decoration: none;
 }
 
@@ -23,8 +26,6 @@
   font-weight: 500;
   line-height: 1.5;
 }
-
-.kj-posts a:is(:hover, :focus-visible) b { text-decoration: underline 1px; }
 
 .kj-posts time,
 .kj-date {

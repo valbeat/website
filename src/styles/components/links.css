@@ -25,6 +25,13 @@
   min-block-size: var(--tap-size);
 }
 
+.kj-menu a,
+.kj-links a {
+  min-inline-size: calc(var(--tap-size) + 16px);
+  margin-inline: -8px;
+  padding-inline: 8px;
+}
+
 .kj-menu span:not([aria-current]) { color: var(--muted); }
 
 .kj-fav {

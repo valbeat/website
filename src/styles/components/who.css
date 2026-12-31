@@ -15,8 +15,6 @@
   text-decoration: none;
 }
 
-.kj-name a:hover { text-decoration: underline 1px; }
-
 @media (min-aspect-ratio: 5/4) {
   .kj-bar {
     position: absolute;
