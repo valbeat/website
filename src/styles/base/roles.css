@@ -5,4 +5,9 @@
   --paper: light-dark(var(--p-light-paper), var(--p-dark-paper));
   --muted: light-dark(var(--p-light-muted), var(--p-dark-muted));
   --signature: light-dark(var(--p-light-signature), var(--p-dark-signature));
+  --dawn-1: light-dark(var(--p-light-dawn-1), var(--p-dark-dawn-1));
+  --dawn-2: light-dark(var(--p-light-dawn-2), var(--p-dark-dawn-2));
+  --dawn-3: light-dark(var(--p-light-dawn-3), var(--p-dark-dawn-3));
+  --dawn-4: light-dark(var(--p-light-dawn-4), var(--p-dark-dawn-4));
+  --dawn-5: light-dark(var(--p-light-dawn-5), var(--p-dark-dawn-5));
 }

@@ -80,7 +80,8 @@ test("the horse on the top page keeps clear of the text", async ({ page }, testI
 });
 
 test("the horse stays while moving between top and about", async ({ page }, testInfo) => {
-  test.setTimeout(120_000);
+  // 角度を変える間は何十枚も続けて描くので、CPU では2分を超えることがある
+  test.setTimeout(240_000);
   const errors = collectErrors(page);
   await allowSoftwareRendering(page);
   await page.goto("/");

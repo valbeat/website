@@ -16,6 +16,8 @@ const widgets = (exists: boolean) => `
     if (!${exists}) return undefined;
     const el = document.createElement("div");
     el.className = "twitter-tweet";
+    // 本物と同じ大きさの決まり方にする
+    el.style.cssText = "display:flex;max-width:550px;width:100%;margin-top:10px;margin-bottom:10px";
     el.textContent = JSON.stringify({ id, ...options });
     target.append(el);
     return el;
@@ -50,6 +52,19 @@ test("近づくと、リンクだけの段落が公式の表示に替わる", as
   await expect(link(page)).toBeHidden();
   await expect(page.getByRole("link", { name: "ポスト", exact: true })).toBeVisible();
   expect(count()).toBe(1);
+});
+
+test("ポストを、記事の列の真ん中に置く", async ({ page }) => {
+  await serve(page);
+  await page.goto(ARTICLE);
+  await link(page).scrollIntoViewIfNeeded();
+  await expect(post(page)).toHaveCount(1);
+  const gaps = await post(page).evaluate((el) => {
+    const outer = el.closest(".kj-article")!.getBoundingClientRect();
+    const { left, right } = el.getBoundingClientRect();
+    return [left - outer.left, outer.right - right];
+  });
+  expect(Math.abs(gaps[0] - gaps[1])).toBeLessThanOrEqual(1);
 });
 
 test("明暗を替えると、ポストの明暗も替わる", async ({ page }) => {

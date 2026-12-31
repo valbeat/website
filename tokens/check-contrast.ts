@@ -50,6 +50,10 @@ const PAIRS: [fg: string, bg: string, need: number, usage: string][] = [
   ['light.muted', 'light.panel', 4.5, '明るい画面: 二次テキスト（部品タイル上）'],
   ['light.faint', 'light.ink', 4.5, '明るい画面: システムラベル。テキストは --p-light-ink 地専用'],
   ['light.signature', 'light.ink', 3.0, '明るい画面: フォーカスリング'],
+  ['color.paper', 'color.dawn.1', 4.5, '本文テキスト（空の端の上）'],
+  ['color.muted', 'color.dawn.1', 4.5, '二次テキスト（空の端の上）'],
+  ['light.paper', 'light.dawn.1', 4.5, '明るい画面: 本文テキスト（空の端の上）'],
+  ['light.muted', 'light.dawn.1', 4.5, '明るい画面: 二次テキスト（空の端の上）'],
   ...Array.from({ length: 7 }, (_, i): [string, string, number, string] => [
     `color.spectral.${i + 1}`, 'color.ink', 3.0, `SpectralBar 帯 ${i + 1}（グラフィック 1.4.11）`,
   ]),

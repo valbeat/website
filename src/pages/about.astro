@@ -2,9 +2,8 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteMeta from "../components/SiteMeta.astro";
 import SiteLinks from "../components/SiteLinks.astro";
-import SiteMenu from "../components/SiteMenu.astro";
+import SiteBar from "../components/SiteBar.astro";
 import FactList from "../components/FactList.astro";
-import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 import { newTab } from "../data/new-tab";
 
 const awards = [
@@ -95,21 +94,19 @@ const exhibitions = [
 
   <article class="kj-section kj-lead" data-horse-view="side" data-horse-light="rim">
     <div class="kj-panel">
-      <div class="kj-who">
-        <h1><a href="/">梶川 琢馬</a></h1>
-        <ThemeSwitcher label="テーマ" />
+      <SiteBar current="/about/" heading />
+      <div class="kj-lead-in">
+        <img src="/images/avatar.webp" alt="" width="256" height="256" />
+        <p>東京のソフトウェアエンジニアで、<br /><a href="https://techbowl.co.jp/" {...newTab}>TechBowl</a>のVP&nbsp;of&nbsp;Technologyです。</p>
       </div>
-      <SiteMenu current="/about/" />
-      <p class="kj-role">TechBowl VP of Technology</p>
       <SiteLinks />
 
       {/* 日本語の本文は 1 段落 = 1 行で書く。ソース側で折り返すと、その改行が
           ブラウザで半角スペースとして描画され、句読点の後に不自然なアキが出る。 */}
       <div class="kj-intro">
-        <p>東京でソフトウェアエンジニアをしています。</p>
-        <p>石川高専の出身です。2016年にコロプラへ入社し、ゲーム開発や基盤開発に携わりました。その後、複数のスタートアップでSaaSやECなどの開発を経て、2023年に<a href="https://techbowl.co.jp/" {...newTab}>TechBowl</a>へ入社し、2025年にVP&nbsp;of&nbsp;Technologyになりました。</p>
         <p>学生のITスキル習得とキャリアづくりを支援する<a href="https://techtrain.dev/" {...newTab}>TechTrain</a>の開発を担当し、メンターも務めています。</p>
         <p>ソフトウェア設計やAgentic Codingをテーマに、カンファレンスや勉強会で登壇しています。</p>
+        <p>石川高専の出身です。2016年にコロプラへ入社し、ゲーム開発や基盤開発に携わりました。その後、複数のスタートアップでSaaSやECなどの開発を経て、2023年にTechBowlへ入社し、2025年にVP&nbsp;of&nbsp;Technologyになりました。</p>
       </div>
 
       <FactList heading="学歴" items={education} />

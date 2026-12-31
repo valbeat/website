@@ -30,14 +30,13 @@ type Rgb = [number, number, number];
 export interface HorseOptions {
   cam: Camera;
   light?: Light;
-  /** 地の色（0〜255） */
+  /** 地の色（0〜255）。塗らずに、明るい地か暗い地かを見る */
   bg?: Rgb;
   /** 触れた事を受け取る要素。省くと canvas */
   hit?: HTMLElement;
   /** 馬の細かさの段階（HORSE.levels の番号） */
   level?: number;
   top?: number;
-  dof?: boolean;
   /** 壊れる範囲、境目の幅、浮き上がる高さ、広がる速さ */
   radius?: number;
   soft?: number;
@@ -71,7 +70,7 @@ void main(){
 }`;
 const FS = `#version 300 es
 precision highp float;
-in vec3 W,N,FN,B,ON;in vec4 M,TG;in vec2 G,UV;in float K,Zv;out vec4 o;
+in vec3 W,N,FN,B,ON;in vec4 M,TG;in vec2 G,UV;in float K,Zv;layout(location=0)out vec4 o;layout(location=1)out vec4 cv;/*色とぼけ, 馬のある所なら1*/
 uniform vec3 uE,uR,uU,uD;uniform vec4 uF;uniform vec4 uL;/*rot, orange, pass, wireGain*/uniform vec3 uC;/*focus,dz,ap*/uniform vec4 uB;/*地の色, 明るい地なら1*/uniform vec3 uG;/*光, 次の光, 混ぜる割合*/uniform vec4 uS;/*次の光が広がり始める点, 一番遠い所までの距離。0なら全身が同時に替わる*/uniform vec3 uT[6];uniform sampler2D tI,tD,tN;/*完成画像を写した時のカメラ, 明るさ, 奥行き, 凹凸*/
 float gL;
 const vec3 OR=vec3(1.,.198,.0066);
@@ -135,7 +134,7 @@ float tp=gL<.5?uL.w:gL<1.5?.62:gL<2.5?0.:gL<3.5?.015:gL<4.5?.03:.06;
     else if(gL>1.5&&gL<2.5)c+=vec3(.5)*f*a;else if(gL>4.5)c+=OR*1.1*f*a;}
   return c;}
 void main(){
-  bool brk=K>.004;
+  cv=vec4(1.);bool brk=K>.004;
   if(uL.z<.5&&brk)discard;if(uL.z>.5&&!brk)discard;
   bool big=M.z>.1&&M.z<.5;uOrg=uL.y*(big?.65:1.);float fl=big?.12:.45;
   vec3 E=normalize(W-uE),n=normalize(normalize(N)*(1.-fl)+normalize(FN)*fl);if(dot(n,E)>0.)n=-n;
@@ -160,11 +159,11 @@ void main(){
 const QV = `#version 300 es
 void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}`;
 const QF = `#version 300 es
-precision highp float;uniform sampler2D t;uniform vec3 s;/*w,h,R*/out vec4 o;
-void main(){vec2 uv=gl_FragCoord.xy/s.xy;vec4 c=texture(t,uv);vec3 a=c.rgb;float w=1.;bool bg=c.a>.99;
- for(int i=0;i<96;i++){float r=sqrt((float(i)+.5)/96.),h=float(i)*2.39996;vec4 q=texture(t,uv+vec2(cos(h),sin(h))*r*s.z/s.xy);
-  float k=bg?q.a:min(q.a,c.a);float m=smoothstep(r-.08,r+.08,k);a+=q.rgb*m;w+=m;}
- o=vec4(a/w,1);}`;
+precision highp float;uniform sampler2D t,v;/*色とぼけ, 馬のある所*/uniform vec3 s;/*w,h,R*/out vec4 o;
+void main(){vec2 uv=gl_FragCoord.xy/s.xy;vec4 c=texture(t,uv),a=vec4(c.rgb,texture(v,uv).r);float w=1.;bool bg=c.a>.99;
+ for(int i=0;i<96;i++){float r=sqrt((float(i)+.5)/96.),h=float(i)*2.39996;vec2 p=uv+vec2(cos(h),sin(h))*r*s.z/s.xy;vec4 q=texture(t,p);
+  float k=bg?q.a:min(q.a,c.a);float m=smoothstep(r-.08,r+.08,k);w+=m;if(m>0.&&q.a<1.)a+=vec4(q.rgb,textureLod(v,p,0.).r)*m;/*透ける所は足す物が無い*/}
+ o=a/w;}`;
 const LIGHTS = { studio: 0, rim: 2, orange: 5, icon: 6, day: 7 };
 const lightNumber = (light: Light) => (typeof light === "number" ? light : LIGHTS[light]);
 /** 3つの成分を、番号から作る */
@@ -453,7 +452,7 @@ function isSoftware(gl: WebGL2RenderingContext) {
   const name = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
   return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 }
-const DEFAULTS = { radius: 9, lift: 0.1, soft: 0.35, speed: 2.2, level: 6, dof: false };
+const DEFAULTS = { radius: 9, lift: 0.1, soft: 0.35, speed: 2.2, level: 6 };
 class Horse {
   cv: HTMLCanvasElement;
   gl: WebGL2RenderingContext;
@@ -463,9 +462,9 @@ class Horse {
   lt: [number, number, number];
   /** 光を時間で替えている途中か */
   lg = false;
-  /** 描画の手順。Q はぼかし用で、使わない時は無い */
+  /** 描画の手順。Q はぼかし用 */
   P: Program;
-  Q?: Program;
+  Q: Program;
   M: Mesh[] = [];
   /** 今の段階と、次に見せたい段階 */
   lv: number;
@@ -489,7 +488,8 @@ class Horse {
   empty: WebGLVertexArrayObject;
   fb: WebGLFramebuffer | null = null;
   f2: WebGLFramebuffer | null = null;
-  tx: WebGLTexture | null = null;
+  /** 馬の色と、馬のある所 */
+  tx: WebGLTexture[] = [];
   /** icon の光の画像が、3枚それぞれ読めたか */
   it?: [boolean, boolean, boolean];
 
@@ -499,7 +499,6 @@ class Horse {
     const gl = cv.getContext("webgl2", {
       failIfMajorPerformanceCaveat: true,
       antialias: true,
-      alpha: false,
       powerPreference: "low-power",
     });
     if (!gl) throw Error("webgl2");
@@ -509,7 +508,7 @@ class Horse {
       throw Error("software rendering");
     }
     this.P = PR(gl, VS, FS);
-    if (this.o.dof) this.Q = PR(gl, QV, QF);
+    this.Q = PR(gl, QV, QF);
     this.empty = gl.createVertexArray();
     this.lv = this.o.level;
     this.cam = this.o.cam;
@@ -529,6 +528,7 @@ class Horse {
       (e) => {
         e.preventDefault();
         cv.style.visibility = "hidden";
+        cv.hidden = true;
       },
       { signal },
     );
@@ -807,12 +807,14 @@ class Horse {
       cv.height = h;
       this.fb = null;
     }
-    if (this.Q && !this.fb) {
+    const layers = [gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1];
+    if (!this.fb) {
       const S = Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
       this.fb = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
       [
-        [gl.RGBA8, gl.COLOR_ATTACHMENT0],
+        [gl.RGBA8, layers[0]],
+        [gl.RGBA8, layers[1]],
         [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT],
       ].forEach(([f, a]) => {
         const r = gl.createRenderbuffer();
@@ -822,26 +824,32 @@ class Horse {
       });
       this.f2 = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.f2);
-      this.tx = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, this.tx);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      [
-        [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
-        [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
-        [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
-        [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
-      ].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b));
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.tx, 0);
+      this.tx = layers.map((layer) => {
+        const t = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        [
+          [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+          [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+          [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+          [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+        ].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b));
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, layer, gl.TEXTURE_2D, t, 0);
+        return t;
+      });
     }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.Q ? this.fb : null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
+    gl.drawBuffers(layers);
     gl.viewport(0, 0, w, h);
     const g = this.o.bg || [10, 10, 11],
       lb = g[0] > 127 ? 1 : 0;
-    gl.clearColor(g[0] / 255, g[1] / 255, g[2] / 255, 1);
     gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true);
     gl.disable(gl.BLEND);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    /* 馬の無い所は塗らずに透かす。ぼけの大きさは一番大きくし、隣の馬の色がにじむようにする */
+    gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 1]);
+    gl.clearBufferfv(gl.COLOR, 1, [0, 0, 0, 0]);
+    gl.clearBufferfv(gl.DEPTH, 0, [1]);
     const c = this.cam,
       b = this.basis(),
       { p, u } = this.P,
@@ -864,36 +872,44 @@ class Horse {
         gl.uniform4f(u.uS, ...e, m.far);
       } else gl.uniform4f(u.uS, 0, 0, 0, 0);
     }
-    gl.uniform3f(u.uC, c.focus || 0, c.dz || 0, this.Q ? c.ap || 0 : 0);
+    gl.uniform3f(u.uC, c.focus || 0, c.dz || 0, c.ap || 0);
     this.icon(u, m);
     gl.uniform4f(u.uL, c.rot, c.org ?? 1, 0, this.o.top || 0);
     gl.drawArrays(gl.TRIANGLES, 0, m.n);
-    if (this.Q) {
-      gl.disable(gl.BLEND);
-      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.fb);
-      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.f2);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.fb);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.f2);
+    layers.forEach((layer, i) => {
+      gl.readBuffer(layer);
+      gl.drawBuffers(layers.map((_, k) => (k === i ? layer : gl.NONE)));
       gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.disable(gl.DEPTH_TEST);
-      gl.useProgram(this.Q.p);
-      gl.bindVertexArray(this.empty);
-      gl.bindTexture(gl.TEXTURE_2D, this.tx);
-      gl.uniform3f(this.Q.u.s, w, h, h * 0.03);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.enable(gl.DEPTH_TEST);
-      if (this.front > 0) {
-        gl.useProgram(p);
-        gl.bindVertexArray(m.vao);
-        gl.colorMask(false, false, false, false);
-        gl.drawArrays(gl.TRIANGLES, 0, m.n);
-        gl.colorMask(true, true, true, true);
-      }
+    });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(this.Q.p);
+    gl.bindVertexArray(this.empty);
+    [this.Q.u.t, this.Q.u.v].forEach((sampler, i) => {
+      const unit = i * 4; /* 1から3は icon の画像が使う */
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, this.tx[i]);
+      gl.uniform1i(sampler, unit);
+    });
+    gl.activeTexture(gl.TEXTURE0);
+    gl.uniform3f(this.Q.u.s, w, h, h * 0.03);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.DEPTH_TEST);
+    if (this.front > 0) {
+      gl.useProgram(p);
+      gl.bindVertexArray(m.vao);
+      gl.colorMask(false, false, false, false);
+      gl.drawArrays(gl.TRIANGLES, 0, m.n);
+      gl.colorMask(true, true, true, true);
     }
     if (this.front > 0) {
       gl.uniform4f(u.uL, c.rot, c.org ?? 1, 1, this.o.top || 0);
       gl.enable(gl.BLEND);
-      gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
       gl.drawArrays(gl.TRIANGLES, 0, m.n);
       gl.depthMask(true);

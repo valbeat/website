@@ -15,11 +15,14 @@
 .kj-section .kj-panel { padding-top: 0; }
 
 /* 名前とメニューのある、ページの最初の章 */
-.kj-section.kj-lead .kj-panel { padding-top: var(--space-5); }
+.kj-section.kj-lead .kj-panel { padding-top: var(--bar-space); }
 
-/* トップは年ごとの記録が別の章なので、間を Talks と同じにする */
 @media (min-aspect-ratio: 5/4) {
-  .kj-lead:has(+ .kj-section) .kj-panel { padding-bottom: var(--space-4); }
+  /* 名前とメニューを、列ではなく画面の端に合わせて置く */
+  .kj-lead .kj-panel { position: static; }
+
+  /* トップは年ごとの記録が別の章なので、間を Talks と同じにする */
+  .kj-lead:has(+ .kj-section) .kj-panel { padding-bottom: 0; }
 }
 
 .kj-panel {
