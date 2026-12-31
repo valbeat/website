@@ -88,6 +88,11 @@ for (const javaScriptEnabled of [true, false]) {
     // スクロールバーの幅は空けておく。ページが横にずれない
     expect(width - box.width).toBeLessThan(20);
     await expect(zoom.getByRole("button", { name: "閉じる" })).toBeFocused();
+    // 後ろのリンクやボタンへは移らない
+    for (const key of ["Tab", "Shift+Tab"]) {
+      await page.keyboard.press(key);
+      expect(await page.locator(":focus").evaluateAll((els) => els.every((el) => el.closest(".kj-zoom")))).toBe(true);
+    }
     await page.screenshot({ path: `current-screenshots/photo-zoom-${testInfo.project.name}.png` });
     await zoom.getByRole("button", { name: "閉じる" }).click();
     await expect(zoom).toBeHidden();

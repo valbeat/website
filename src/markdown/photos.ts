@@ -83,7 +83,7 @@ function figure({ id, src, alt, caption, ratio }: Photo, share: number): Element
       element("img", { src, alt, sizes: `min(${sizes.join(", ")})` }),
     ]),
     ...(caption ? [element("figcaption", {}, [{ type: "text", value: caption }])] : []),
-    element("div", { id, popover: "auto", role: "dialog", "aria-label": alt || caption, className: ["kj-zoom"] }, [
+    element("div", { id, popover: "auto", role: "dialog", "aria-label": alt || caption || "写真の拡大表示", className: ["kj-zoom"] }, [
       element("button", { type: "button", popovertarget: id, popovertargetaction: "hide", autofocus: true }, [
         element("img", { src, alt: "", sizes: `min(100vw, ${round(100 * ratio)}vh)` }),
         element("span", {}, [{ type: "text", value: "閉じる" }]),
