@@ -91,7 +91,10 @@ for (const javaScriptEnabled of [true, false]) {
     // 後ろのリンクやボタンへは移らない
     for (const key of ["Tab", "Shift+Tab"]) {
       await page.keyboard.press(key);
-      expect(await page.locator(":focus").evaluateAll((els) => els.every((el) => el.closest(".kj-zoom")))).toBe(true);
+      const outside = await page
+        .locator(":focus")
+        .evaluateAll((els) => els.filter((el) => !el.closest(".kj-zoom")).map((el) => el.outerHTML.slice(0, 200)));
+      expect(outside, key).toEqual([]);
     }
     await expect
       .poll(() => zoom.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth))
