@@ -4,34 +4,13 @@
 }
 
 .kj-horse {
-  --sun: 56% 84% at 103% 18%;
-
   position: sticky;
   top: 0;
   height: 100svh;
   margin-bottom: -100svh;
   overflow: hidden;
-  background:
-    radial-gradient(
-      var(--sun) in oklab,
-      var(--dawn-5) 8%,
-      var(--dawn-4) 30%,
-      var(--dawn-3) 48%,
-      var(--dawn-2) 66%,
-      color-mix(in oklab, var(--dawn-1) 80%, transparent) 84%,
-      transparent
-    ),
-    radial-gradient(30% 46% at 104% 108% in oklab, var(--dawn-4), var(--dawn-3) 34%, var(--dawn-2) 66%, transparent),
-    radial-gradient(
-      40% 64% at 76% 52% in oklab,
-      color-mix(in oklab, var(--dawn-2) 75%, transparent),
-      color-mix(in oklab, var(--dawn-1) 80%, transparent) 55%,
-      transparent
-    ),
-    var(--ink);
+  background: var(--ink);
 }
-
-[data-horse-view="broken"] .kj-horse { background: var(--ink); }
 
 .kj-horse img,
 .kj-horse canvas {
@@ -71,8 +50,6 @@ html:not([data-theme-to])::view-transition-new(*) { animation: none !important; 
 
 @media (max-aspect-ratio: 1249/1000) {
   .kj-horse {
-    --sun: 96% 78% at 112% 4%;
-
     height: 56svh;
     margin-bottom: -56svh;
   }
