@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import PostsLayout from "../../layouts/PostsLayout.astro";
 import SiteMeta from "../../components/SiteMeta.astro";
+import XPostNotice from "../../components/XPostNotice.astro";
 import { type Post, getPosts, isoDay, readableDay } from "../../data/posts";
 
 export async function getStaticPaths() {
@@ -35,6 +36,7 @@ const { Content } = await render(post);
       <Content />
     </div>
   </article>
+  <XPostNotice />
 </PostsLayout>
 
 <script>

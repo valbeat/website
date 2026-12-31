@@ -79,9 +79,31 @@ test("X を読み込めない時は、リンクのまま残る", async ({ page }
   await expect(link(page)).toBeVisible();
 });
 
+test("最初のポストの前に、送られる情報と止め方の説明が1つ出る", async ({ page }) => {
+  await serve(page);
+  await page.goto(ARTICLE);
+  const notice = page.locator(".kj-x-notice");
+  await expect(notice).toHaveCount(1);
+  const summary = notice.getByText("ポストの表示で、Xに閲覧の情報が送られます");
+  await expect(summary).toBeVisible();
+  const settings = notice.getByRole("link", { name: "Xの設定" });
+  await expect(settings).toBeHidden();
+  await summary.click();
+  await expect(settings).toBeVisible();
+  await expect(settings).toHaveAttribute("href", "https://help.x.com/ja/personalization-data-settings");
+
+  await link(page).scrollIntoViewIfNeeded();
+  await expect(post(page)).toHaveCount(1);
+  const above = await notice.evaluate(
+    (el) => el.getBoundingClientRect().bottom <= document.querySelector(".kj-x-post")!.getBoundingClientRect().top,
+  );
+  expect(above).toBe(true);
+});
+
 test("ポストの無いページでは、X につながない", async ({ page }) => {
   const count = await serve(page);
   await page.goto("/posts/");
   await page.waitForLoadState("networkidle");
   expect(count()).toBe(0);
+  await expect(page.locator(".kj-x-notice")).toHaveCount(0);
 });

@@ -15,3 +15,14 @@
 }
 
 .kj-x-post .twitter-tweet { margin-block: 0 !important; }
+
+.kj-x-notice {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.kj-x-notice summary {
+  inline-size: fit-content;
+  padding-block: 6px;
+  cursor: pointer;
+}
