@@ -32,7 +32,8 @@
   padding-inline: 8px;
 }
 
-.kj-menu span:not([aria-current]) { color: var(--muted); }
+.kj-menu a[aria-current] { text-decoration: none; }
+.kj-menu span { color: var(--muted); }
 
 .kj-fav {
   inline-size: 16px;

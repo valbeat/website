@@ -181,7 +181,7 @@ test("browsers set to English stay on the Japanese page", async ({ browser, base
   await context.close();
 });
 
-test("the menu marks the current page and links the others", async ({ page }) => {
+test("the menu links every page and marks the current one", async ({ page }) => {
   for (const [path, current] of [
     ["/", "Home"],
     ["/about/", "Profile"],
@@ -191,7 +191,25 @@ test("the menu marks the current page and links the others", async ({ page }) =>
     const menu = page.getByRole("navigation", { name: "メニュー" });
     await expect(menu.getByRole("listitem")).toHaveText(["Home", "Profile", "Talks", "Posts"]);
     await expect(menu.locator('[aria-current="page"]')).toHaveText(current);
-    await expect(menu.getByRole("link")).toHaveCount(3);
+    await expect(menu.getByRole("link")).toHaveCount(4);
+  }
+});
+
+test("choosing the current page in the menu goes back to its top", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [path, current] of [
+    ["/", "Home"],
+    ["/about/", "Profile"],
+    ["/talks/", "Talks"],
+  ]) {
+    await page.goto(path);
+    await page.evaluate(() => scrollTo(0, 600));
+    const entries = await page.evaluate(() => history.length);
+    await page.getByRole("link", { name: current, exact: true }).evaluate((link: HTMLElement) => link.click());
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    expect(new URL(page.url()).pathname).toBe(path);
+    expect(await page.evaluate(() => history.length)).toBe(entries);
+    await expect(page.locator('.kj-menu [aria-current="page"]')).toHaveText(current);
   }
 });
 
