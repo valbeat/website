@@ -1,0 +1,17 @@
+/* 記事の中の X のポスト。中身は X が出すので、間の空きと、後ろの色だけを決める */
+.kj-x-post:empty { display: none; }
+
+/* 暗い画面で、角の後ろに白い四角が出ないようにする */
+.kj-x-post {
+  position: relative;
+  color-scheme: light;
+}
+
+/* 明暗が替わる時、次の表示は、できるまで見せない */
+.kj-x-post > :not(:first-child) {
+  position: absolute;
+  visibility: hidden;
+  inline-size: 100%;
+}
+
+.kj-x-post .twitter-tweet { margin-block: 0 !important; }

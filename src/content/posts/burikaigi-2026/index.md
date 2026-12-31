@@ -26,8 +26,9 @@ description: "BuriKaigi2026に、登壇とTechTrainのスポンサーブース�
 
 ブース企画とスポンサーLTで初登壇をやり遂げたDevRelの Rai さん、さすがでした！
 
-- [スポンサーLTの資料（Raiさんのポスト）](https://x.com/hiraisoko_rai/status/2009971000323256696)
-- [スポンサーLTの様子（yusukebeさんのポスト）](https://x.com/yusukebe/status/2009890776755703812)
+[スポンサーLTの資料（Raiさんのポスト）](https://x.com/hiraisoko_rai/status/2009971000323256696)
+
+[スポンサーLTの様子（yusukebeさんのポスト）](https://x.com/yusukebe/status/2009890776755703812)
 
 ## BuriKaigiの雰囲気
 

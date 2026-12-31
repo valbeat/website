@@ -29,6 +29,7 @@ pnpm og:generate  # tools/og/template.html から og.png を作る（macOS で�
 - 馬の静止画を出し分ける条件は、`HorseStage.astro` と `src/styles/layout/stage.css` の両方を直す
 - 記事のほかにページを足した時は `src/pages/sitemap.xml.ts` にも足す
 - 記事は `src/content/posts/<名前>/index.md` に置く。名前がそのまま住所になる。書きかけは置かない
+- 記事で X のポストを見せる時は、ポストへのリンクだけの段落を書く。リンクの文字は、表示できない時に残る
 - Zenn は `src/data/timeline.json` に手で足す。note はビルドの時に取るので足さない
 - 登壇は終わった物だけを `src/data/talks.json` に手で足す。日付は話した日にする
 

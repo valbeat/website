@@ -22,5 +22,6 @@
 @import "./components/links.css" layer(components);
 @import "./components/records.css" layer(components);
 @import "./components/posts.css" layer(components);
+@import "./components/x-post.css" layer(components);
 @import "./utilities.css" layer(utilities);
 @import "./theme.css" layer(theme);
