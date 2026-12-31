@@ -43,3 +43,9 @@ description: "画面テストだけで使う見本の記事。公開するサイ
 ![4枚の4](./images/tall.png)
 
 画像の後の文章。長い住所も画面からはみ出さない。 https://example.com/a/very/long/path/that/does/not/have/any/space/in/it/and/keeps/going/on/and/on/index.html
+
+## Xのポスト
+
+[見本のポスト](https://x.com/example/status/1234567890)
+
+文の途中の[ポスト](https://x.com/example/status/1234567891)は、リンクのまま残る。

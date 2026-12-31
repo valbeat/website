@@ -17,6 +17,8 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,
     trace: "retain-on-failure",
+    // X の表示は中身が変わるので、つながない。tests/x-posts.spec.ts では代わりの物を返す
+    launchOptions: { args: ["--host-resolver-rules=MAP platform.x.com ~NOTFOUND"] },
   },
   webServer: {
     // Astro のビルド出力 (dist/) を配信する。Workers 本番と同じ静的ファイルを

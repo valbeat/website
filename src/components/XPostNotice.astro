@@ -1,0 +1,15 @@
+---
+// X のポストを見せる記事に出す説明。x-posts.ts が、最初のポストの前に置く
+import { newTab } from "../data/new-tab";
+---
+
+<template id="x-post-notice">
+  <details class="kj-x-notice">
+    <summary>ポストの表示で、Xに閲覧の情報が送られます</summary>
+    <p>
+      この記事のポストは、Xの公式の部品で表示しています。表示の時に、見たページ、IPアドレス、ブラウザやOSの種類、Cookieの情報がXに送られることがあります。Xでは、おすすめや広告の調整に使われることがありますが、このサイトでは、それに使わせない設定を付けています。<a
+        href="https://help.x.com/ja/personalization-data-settings"
+        {...newTab}>Xの設定</a>でも止められます。
+    </p>
+  </details>
+</template>
