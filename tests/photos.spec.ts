@@ -93,6 +93,9 @@ for (const javaScriptEnabled of [true, false]) {
       await page.keyboard.press(key);
       expect(await page.locator(":focus").evaluateAll((els) => els.every((el) => el.closest(".kj-zoom")))).toBe(true);
     }
+    await expect
+      .poll(() => zoom.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
     await page.screenshot({ path: `current-screenshots/photo-zoom-${testInfo.project.name}.png` });
     await zoom.getByRole("button", { name: "閉じる" }).click();
     await expect(zoom).toBeHidden();
