@@ -54,21 +54,15 @@
 
 .kj-log small a {
   padding-block: 2px;
-  text-decoration-color: var(--line);
+  --underline: var(--line);
 }
 
-.kj-log small a:hover,
-.kj-log small a:focus-visible { text-decoration-color: var(--muted); }
-
-.kj-log small a + a { margin-inline-start: var(--space-2); }
+.kj-log small a + a { margin-inline-start: calc(var(--space-2) - 4px); }
 
 .kj-title {
   padding-block: 6px;
   text-decoration: none;
 }
-
-.kj-title:hover,
-.kj-title:focus-visible { text-decoration: underline 1px; }
 
 .kj-log .kj-fav {
   position: absolute;

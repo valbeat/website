@@ -20,12 +20,37 @@
 
 :where(a) {
   color: inherit;
-  text-decoration-color: var(--muted);
+  text-decoration-color: var(--underline, var(--muted));
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
 
-:where(a:hover) { text-decoration-color: var(--paper); }
+:where(a, .kj-posts span) {
+  margin-inline: -4px;
+  padding-inline: 4px;
+  background: no-repeat 0 50% / 0 1.65em;
+  transition: background-size 0.25s ease-out;
+}
+
+:where(a:is(:active, :focus-visible), .kj-posts a:is(:active, :focus-visible) span) {
+  background-image: var(--glow);
+  background-size: 100% 1.65em;
+  color: var(--on-glow);
+  text-decoration-color: transparent;
+}
+
+@media (hover: hover) {
+  :where(a:hover, .kj-posts a:hover span) {
+    background-image: var(--glow);
+    background-size: 100% 1.65em;
+    color: var(--on-glow);
+    text-decoration-color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a, .kj-posts span) { background-image: none; }
+}
 
 :where(a, button):focus-visible {
   outline: 2px solid var(--signature);

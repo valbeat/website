@@ -25,7 +25,7 @@ const description = "梶川琢馬の記事の一覧。";
         {posts.map(({ id, data }) => (
           <li>
             <a href={`/posts/${id}/`}>
-              <b>{data.title}</b>
+              <b><span>{data.title}</span></b>
               <time datetime={isoDay(data.date)}>{isoDay(data.date).slice(5).replace("-", "/")}</time>
             </a>
           </li>
