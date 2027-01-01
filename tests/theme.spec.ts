@@ -150,6 +150,7 @@ test.describe("明暗と色", () => {
       const isLight = ground === light;
       await expect(page.locator("body")).toHaveCSS("background-color", ground);
       await expect(page.locator(".kj-horse")).toHaveCSS("background-color", ground);
+      await expect(page.locator(".kj-horse")).toHaveCSS("background-image", "none");
       await expect(page.locator("body")).toHaveCSS("color", isLight ? dark : light);
       await expect(page.locator(".kj-horse picture.kj-on-light[data-view=side] img")).toBeVisible({ visible: isLight });
       await expect(page.locator(".kj-horse picture.kj-on-dark[data-view=side] img")).toBeVisible({ visible: !isLight });
