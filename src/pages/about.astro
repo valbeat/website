@@ -53,9 +53,22 @@ const writing = [
     detail: "人が通ると映像が流れる 立体物への投影にも挑戦",
   },
 ];
+const staff = [
+  { year: "2026年", name: "Hono Conference in Tokyo 2026", note: "コアスタッフ" },
+  { year: "2026年", name: "Product Engineering Conference 2026", note: "当日スタッフ" },
+  { year: "2026年", name: "関数型まつり2026", note: "コアスタッフ" },
+  { year: "2026年", name: "きのこカンファレンス2026", note: "当日スタッフ" },
+  { year: "2026年", name: "EMConf JP 2026", note: "当日スタッフ" },
+  { year: "2026年", name: "React Tokyo フェス 2026", note: "当日スタッフ" },
+];
 const exhibitions = [
   { year: "2015年", name: "遊ぼう！夜の美術館＠21美「加賀リウム」", note: "金沢21世紀美術館" },
   { year: "2015年", name: "ハートアイランド イルミネーション", note: "クロスランドおやべ" },
+  {
+    year: "2014年",
+    name: "HCCC（北陸クリエイティブコンテンツシティ） 学生作品展示会",
+    note: "校舎を再現したFPS　iTower",
+  },
   {
     year: "2014年",
     name: "インタラクティブ・プロジェクションマッピング＠21美＆能美",
@@ -82,14 +95,14 @@ const exhibitions = [
 
 <SiteLayout
   title="Profile - Takuma Kajikawa"
-  description="梶川琢馬のプロフィール、学歴、寄稿、展示、受賞歴。"
+  description="梶川琢馬のプロフィール、学歴、寄稿、カンファレンスのスタッフ歴、展示、受賞歴。"
   view="side"
 >
   <SiteMeta
     slot="head"
     path="/about/"
     ogTitle="Profile - Takuma Kajikawa"
-    ogDescription="梶川琢馬のプロフィール、学歴、寄稿、展示、受賞歴。"
+    ogDescription="梶川琢馬のプロフィール、学歴、寄稿、カンファレンスのスタッフ歴、展示、受賞歴。"
   />
 
   <article class="kj-section kj-lead" data-horse-view="side" data-horse-light="rim">
@@ -109,6 +122,7 @@ const exhibitions = [
 
       <FactList heading="学歴" items={education} />
       <FactList heading="寄稿" items={writing} />
+      <FactList heading="カンファレンスのスタッフ" items={staff} />
       <FactList heading="展示" items={exhibitions} />
       <FactList heading="受賞歴" items={awards} />
 
