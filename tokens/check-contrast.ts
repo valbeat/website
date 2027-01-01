@@ -50,6 +50,9 @@ const PAIRS: [fg: string, bg: string, need: number, usage: string][] = [
   ['color.muted', 'color.dawn.1', 4.5, '二次テキスト（空の端の上）'],
   ['light.paper', 'light.dawn.1', 4.5, '明るい画面: 本文テキスト（空の端の上）'],
   ['light.muted', 'light.dawn.1', 4.5, '明るい画面: 二次テキスト（空の端の上）'],
+  ...['color', 'light'].flatMap((group) => [1, 2, 3].map((i): [string, string, number, string] => [
+    'color.glow.text', `${group}.glow.${i}`, 4.5, `選んだリンクの文字（${group} の色 ${i} の上）`,
+  ])),
   ...Array.from({ length: 7 }, (_, i): [string, string, number, string] => [
     `color.spectral.${i + 1}`, 'color.ink', 3.0, `SpectralBar 帯 ${i + 1}（グラフィック 1.4.11）`,
   ]),

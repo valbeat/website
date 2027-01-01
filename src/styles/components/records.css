@@ -53,14 +53,14 @@
 }
 
 .kj-log small a {
-  padding-block: 2px;
+  border-block: 2px solid transparent;
   --underline: var(--line);
 }
 
 .kj-log small a + a { margin-inline-start: calc(var(--space-2) - 4px); }
 
 .kj-title {
-  padding-block: 6px;
+  border-block: 6px solid transparent;
   text-decoration: none;
 }
 

@@ -10,12 +10,7 @@
 .kj-menu li,
 .kj-links li { display: flex; }
 
-.kj-menu { --fill: var(--box-size); }
-
-.kj-menu li {
-  margin-inline: -8px;
-  background: var(--box);
-}
+.kj-menu li { margin-inline: -8px; }
 
 @media (min-width: 1200px) and (min-aspect-ratio: 5/4) {
   .kj-links {
@@ -39,8 +34,16 @@
   padding-inline: 8px;
 }
 
-.kj-menu a { margin-inline: 0; }
-.kj-links a { margin-inline: -8px; }
+.kj-menu a {
+  margin-inline: 0;
+  border-block: calc((var(--tap-size) - var(--box-size)) / 2) solid transparent;
+  background-color: var(--ink);
+}
+
+.kj-links a {
+  margin-inline: -8px;
+  border-block: 8px solid transparent;
+}
 
 .kj-menu a:focus-visible {
   outline-color: var(--on-glow);
@@ -49,10 +52,6 @@
 
 .kj-menu a[aria-current] { text-decoration: none; }
 .kj-menu span { color: var(--muted); }
-
-@media (forced-colors: active) {
-  .kj-menu li { background: none; }
-}
 
 .kj-fav {
   inline-size: 16px;

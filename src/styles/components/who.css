@@ -11,7 +11,7 @@
 }
 
 .kj-name a {
-  padding-block: 10px;
+  border-block: 10px solid transparent;
   text-decoration: none;
 }
 
