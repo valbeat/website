@@ -2,10 +2,10 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteMeta from "../components/SiteMeta.astro";
 import SiteBar from "../components/SiteBar.astro";
-import TimelineYear from "../components/TimelineYear.astro";
-import { getYears } from "../data/timeline";
+import TimelineList from "../components/TimelineList.astro";
+import { getTimeline } from "../data/timeline";
 
-const [latest, ...older] = await getYears();
+const { year, latest, older } = await getTimeline();
 ---
 
 <SiteLayout
@@ -25,15 +25,15 @@ const [latest, ...older] = await getYears();
     </div>
   </header>
 
-  <section class="kj-section" aria-label="年ごとの記録" data-horse-view="whole" data-horse-light="orange">
+  <section class="kj-section" aria-label={`${year}年の記録`} data-horse-view="whole" data-horse-light="orange">
     <div class="kj-panel">
-      <TimelineYear {...latest} />
+      <TimelineList entries={latest} />
     </div>
   </section>
 
-  <section class="kj-section" aria-label={`${latest.year}年より前の記録`} data-horse-view="whole" data-horse-light="icon">
+  <section class="kj-section" aria-label={`${year}年より前の記録`} data-horse-view="whole" data-horse-light="icon">
     <div class="kj-panel">
-      {older.map((year) => <TimelineYear {...year} />)}
+      <TimelineList entries={older} />
     </div>
   </section>
 </SiteLayout>

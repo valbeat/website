@@ -14,6 +14,7 @@
 .kj-section .kj-panel { padding-top: 0; }
 
 .kj-section.kj-lead .kj-panel { padding-top: var(--bar-space); }
+.kj-section:not(.kj-lead):has(+ .kj-section) .kj-panel { padding-bottom: 0; }
 
 @media (min-aspect-ratio: 5/4) {
   .kj-lead .kj-panel { position: static; }

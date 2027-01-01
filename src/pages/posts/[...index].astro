@@ -2,35 +2,29 @@
 import PostsLayout from "../../layouts/PostsLayout.astro";
 import SiteMeta from "../../components/SiteMeta.astro";
 import { getPosts, isoDay } from "../../data/posts";
+import { yearMonth } from "../../data/record-date";
 
 export async function getStaticPaths() {
   return (await getPosts()).length > 0 ? [{ params: { index: undefined } }] : [];
 }
 
 const posts = await getPosts();
-const years = [...new Set(posts.map((post) => isoDay(post.data.date).slice(0, 4)))].map((year) => ({
-  year,
-  posts: posts.filter((post) => isoDay(post.data.date).startsWith(year)),
-}));
 const description = "梶川琢馬の記事の一覧。";
 ---
 
 <PostsLayout title="Posts - Takuma Kajikawa" description={description} index>
   <SiteMeta slot="head" path="/posts/" ogTitle="Posts - Takuma Kajikawa" ogDescription={description} />
   <h1 class="kj-head">記事</h1>
-  {years.map(({ year, posts }) => (
-    <section class="kj-year">
-      <h2>{year}年</h2>
-      <ol class="kj-posts" role="list">
-        {posts.map(({ id, data }) => (
-          <li>
-            <a href={`/posts/${id}/`}>
-              <b><span>{data.title}</span></b>
-              <time datetime={isoDay(data.date)}>{isoDay(data.date).slice(5).replace("-", "/")}</time>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </section>
-  ))}
+  <ol class="kj-posts" role="list">
+    {
+      posts.map(({ id, data }) => (
+        <li>
+          <a href={`/posts/${id}/`}>
+            <b><span>{data.title}</span></b>
+            <time datetime={isoDay(data.date)}>{yearMonth(isoDay(data.date))}</time>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
 </PostsLayout>

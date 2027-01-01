@@ -1,0 +1,24 @@
+---
+import RecordTitle from "./RecordTitle.astro";
+import { yearMonth } from "../data/record-date";
+import type { TimelineEntry } from "../data/timeline";
+
+interface Props {
+  entries: TimelineEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ol class="kj-records" role="list">
+  {
+    entries.map(({ date, title, url, place, own }) => (
+      <li>
+        <div>
+          <RecordTitle title={title} url={url} place={place} own={own} />
+        </div>
+        <time datetime={date}>{yearMonth(date)}</time>
+      </li>
+    ))
+  }
+</ol>
