@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openMenu } from "./menu.ts";
 import { AxeBuilder } from "@axe-core/playwright";
 
 const ARTICLE = "/posts/sample-article/";
@@ -38,10 +39,12 @@ test("メニューの Posts がリンクになり、一覧では今いるペー�
   const menu = page.getByRole("navigation", { name: "メニュー" });
   for (const path of ["/", ARTICLE]) {
     await page.goto(path);
+    await openMenu(page);
     await expect(menu.getByRole("listitem")).toHaveText(["Home", "Profile", "Talks", "Posts"]);
     await expect(menu.getByRole("link", { name: "Posts" })).toHaveAttribute("href", "/posts/");
   }
   await page.goto("/posts/");
+  await openMenu(page);
   await expect(menu.locator('[aria-current="page"]')).toHaveText("Posts");
   await expect(menu.locator('[aria-current="page"]')).toHaveAttribute("href", "/posts/");
 });

@@ -12,7 +12,25 @@ const Name = heading ? "h1" : "div";
 ---
 
 <div class="kj-bar">
-  <Name class="kj-name">{current === "/" ? "梶川 琢馬" : <a href="/">梶川 琢馬</a>}</Name>
-  <SiteMenu current={current} />
-  <ThemeSwitcher label="テーマ" />
+  <Name class="kj-name">{current === "/" ? "梶川 琢馬" : <a href="/">梶川 琢馬</a>}</Name>
+  <button class="kj-eye" type="button" popovertarget="site-menu" aria-label="メニューを開く"><i></i><i></i><i></i></button>
+  <div class="kj-drawer" id="site-menu" popover>
+    <i></i><i></i><i></i>
+    <div class="kj-drawer-top">
+      <span aria-hidden="true">梶川 琢馬</span>
+      <button class="kj-eye" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label="メニューを閉じる" autofocus><i></i><i></i><i></i></button>
+    </div>
+    <SiteMenu current={current} />
+    <ThemeSwitcher label="テーマ" />
+  </div>
 </div>
+
+<script>
+  const close = () => document.getElementById("site-menu")?.hidePopover?.();
+
+  document.addEventListener("click", ({ target }) => {
+    if (target instanceof Element && target.closest('.kj-drawer a[aria-current="page"]')) close();
+  });
+  matchMedia("(max-aspect-ratio: 1249/1000)").addEventListener("change", close);
+  addEventListener("pagehide", close);
+</script>

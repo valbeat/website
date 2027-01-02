@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import sharp from "sharp";
+import { openMenu } from "./menu.ts";
 
 const LINKS = [
   ["/", ".kj-title"],
@@ -16,6 +17,7 @@ for (const [path, selector] of LINKS) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
+    if (selector === ".kj-menu a") await openMenu(page);
     const link = page.locator(selector).first();
     const painted = selector === ".kj-posts a" ? link.locator("span") : link;
     const look = () => painted.evaluate((el) => {

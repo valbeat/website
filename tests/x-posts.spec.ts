@@ -1,4 +1,5 @@
 import { type Page, expect, test } from "@playwright/test";
+import { pickTheme } from "./menu.ts";
 
 test.use({
   baseURL: "http://localhost:8001",
@@ -69,7 +70,7 @@ test("明暗を替えると、ポストの明暗も替わる", async ({ page }) 
   await page.goto(ARTICLE);
   await link(page).scrollIntoViewIfNeeded();
   await expect(post(page)).toContainText('"theme":"light"');
-  await page.getByRole("button", { name: "Dark" }).click();
+  await pickTheme(page, "dark");
   await expect(post(page)).toContainText('"theme":"dark"');
   await expect(post(page)).toHaveCount(1);
 });

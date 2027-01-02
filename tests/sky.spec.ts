@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { goTo } from "./menu.ts";
 
 const motions = (page: Page) =>
   page.evaluate(() =>
@@ -21,7 +22,7 @@ for (const path of ["/", "/about/", "/talks/"]) {
 test("ページを移っても、もう一度は動かない", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  await page.getByRole("link", { name: "Profile", exact: true }).click();
+  await goTo(page, "Profile");
   await expect(page).toHaveURL(/\/about\/$/);
   await expect(page.locator(".kj-sky")).toHaveCount(1);
   expect(await motions(page)).toEqual([]);

@@ -1,0 +1,172 @@
+.kj-drawer {
+  display: contents;
+  color: var(--paper);
+}
+
+.kj-eye,
+.kj-drawer-top,
+.kj-drawer > i { display: none; }
+
+@media (max-aspect-ratio: 1249/1000) {
+  @supports selector(:popover-open) {
+    :where(html) { scroll-padding-block-start: 80px; }
+
+    .kj-page { padding-block-start: calc(72px + var(--space-2)); }
+    .kj-page > main { margin-block-start: 0; }
+
+    .kj-bar {
+      position: fixed;
+      z-index: 1;
+      inset: 0 0 auto;
+      flex-wrap: nowrap;
+      max-inline-size: none;
+      padding-block: 12px;
+      padding-inline: var(--space-3) 10px;
+      pointer-events: none;
+    }
+
+    .kj-bar > .kj-name,
+    .kj-drawer-top span {
+      margin-inline-start: -8px;
+      padding-inline: 8px;
+      background: var(--ink);
+      font: 500 var(--text-size)/1.9 var(--font-sans);
+      pointer-events: auto;
+    }
+
+    .kj-eye {
+      position: relative;
+      display: block;
+      flex: none;
+      inline-size: 48px;
+      block-size: 48px;
+      padding: 0;
+      border: 0;
+      background: var(--ink);
+      color: var(--paper);
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .kj-eye:focus-visible { outline-offset: -5px; }
+
+    .kj-eye i {
+      --step: 0;
+
+      position: absolute;
+      inset-block-start: 16px;
+      inset-inline-start: 11px;
+      inline-size: 24px;
+      block-size: 3px;
+      background: currentColor;
+      transform: translate(calc((1 - var(--step)) * 2px), calc(var(--step) * 7px)) skewX(-28deg);
+    }
+
+    .kj-eye i:nth-child(2) { --step: 1; }
+    .kj-eye i:nth-child(3) { --step: 2; }
+
+    .kj-drawer {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      inline-size: 100%;
+      block-size: 100%;
+      margin: 0;
+      padding-block: 12px 34px;
+      padding-inline: var(--space-3) 10px;
+      overflow: hidden auto;
+      border: 0;
+      background: none;
+      pointer-events: auto;
+      visibility: visible;
+      transition: display 500ms allow-discrete, overlay 500ms allow-discrete;
+    }
+
+    .kj-drawer:popover-open { display: flex; }
+
+    .kj-drawer > i {
+      position: fixed;
+      inset-block: 0;
+      display: block;
+      inline-size: 34%;
+      background: var(--ink);
+      translate: 0 101%;
+      transition: translate 340ms cubic-bezier(0.3, 0, 0.1, 1);
+    }
+
+    .kj-drawer > i:nth-child(1) {
+      inset-inline-start: 0;
+      transition-delay: 100ms;
+    }
+
+    .kj-drawer > i:nth-child(2) {
+      inset-inline-start: 33%;
+      transition-delay: 50ms;
+    }
+
+    .kj-drawer > i:nth-child(3) { inset-inline-start: 66%; }
+    .kj-drawer:popover-open > i { translate: 0 0; }
+
+    .kj-drawer-top {
+      position: relative;
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kj-drawer-top i { transition: transform 280ms cubic-bezier(0.3, 0, 0.1, 1), scale 200ms; }
+    .kj-drawer:popover-open .kj-drawer-top i { transform: translateY(7px) rotate(45deg); }
+    .kj-drawer:popover-open .kj-drawer-top i:nth-child(2) { scale: 0 1; }
+    .kj-drawer:popover-open .kj-drawer-top i:nth-child(3) { transform: translateY(7px) rotate(-45deg); }
+
+    .kj-drawer .kj-menu,
+    .kj-drawer .theme-switcher {
+      position: relative;
+      opacity: 0;
+      transition: opacity 120ms;
+    }
+
+    .kj-drawer:popover-open :is(.kj-menu, .theme-switcher) {
+      opacity: 1;
+      transition: opacity 220ms 200ms;
+    }
+
+    .kj-bar .kj-drawer .kj-menu {
+      flex: none;
+      order: 0;
+      margin-block: auto var(--space-3);
+    }
+
+    .kj-drawer .kj-menu ul { flex-direction: column; }
+    .kj-drawer .kj-menu li { margin-inline: 0; }
+
+    .kj-drawer .kj-menu a {
+      min-block-size: 64px;
+      margin-inline: -8px;
+      border-block-width: 6px;
+      font-size: 2.375rem;
+      line-height: 1.2;
+    }
+
+    .kj-drawer .theme-switcher { flex: none; }
+
+    :root:has(.kj-drawer:popover-open) { overflow: hidden; }
+
+    :root:has(.kj-drawer:popover-open) body {
+      visibility: hidden;
+      transition: visibility 0s 440ms;
+    }
+
+    @starting-style {
+      .kj-drawer:popover-open > i { translate: 0 101%; }
+      .kj-drawer:popover-open :is(.kj-menu, .theme-switcher) { opacity: 0; }
+
+      .kj-drawer:popover-open .kj-drawer-top i {
+        transform: translate(calc((1 - var(--step)) * 2px), calc(var(--step) * 7px)) skewX(-28deg);
+        scale: 1;
+      }
+    }
+  }
+}

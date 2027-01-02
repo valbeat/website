@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openMenu, pickTheme } from "./menu.ts";
 
 function readMetas(page: Page) {
   return page.evaluate(() =>
@@ -34,7 +35,7 @@ test.describe("theme-color meta tracking", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    await page.click('.theme-switcher [data-theme-value="light"]');
+    await pickTheme(page, "light");
 
     expect(
       (await readMetas(page)).map((m) => m.content),
@@ -46,7 +47,7 @@ test.describe("theme-color meta tracking", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    await page.click('.theme-switcher [data-theme-value="dark"]');
+    await pickTheme(page, "dark");
 
     expect(
       (await readMetas(page)).map((m) => m.content),
@@ -58,8 +59,8 @@ test.describe("theme-color meta tracking", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    await page.click('.theme-switcher [data-theme-value="dark"]');
-    await page.click('.theme-switcher [data-theme-value="system"]');
+    await pickTheme(page, "dark");
+    await pickTheme(page, "system");
 
     expect(await readMetas(page)).toEqual([
       { media: "(prefers-color-scheme: light)", content: "#f2f0ea" },
@@ -72,7 +73,7 @@ test.describe("theme-color meta tracking", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    await page.click('.theme-switcher [data-theme-value="dark"]');
+    await pickTheme(page, "dark");
     await page.emulateMedia({ colorScheme: "dark" });
 
     expect(
@@ -90,8 +91,8 @@ test.describe("theme-color meta tracking", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    await page.click('.theme-switcher [data-theme-value="dark"]');
-    await page.click('.theme-switcher [data-theme-value="system"]');
+    await pickTheme(page, "dark");
+    await pickTheme(page, "system");
     await page.emulateMedia({ colorScheme: "dark" });
 
     expect(await readMetas(page)).toEqual([
@@ -110,7 +111,7 @@ test.describe("theme-color meta tracking", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    await page.click('.theme-switcher [data-theme-value="dark"]');
+    await pickTheme(page, "dark");
     await page.reload();
     await page.waitForLoadState("networkidle");
 
@@ -145,7 +146,8 @@ test.describe("明暗と色", () => {
     test(`端末が ${os}、選択が ${choice ?? "Auto"}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: os, reducedMotion: "reduce" });
       await page.goto("/about/");
-      if (choice) await page.click(`.theme-switcher [data-theme-value="${choice}"]`);
+      if (choice) await pickTheme(page, choice);
+      await page.keyboard.press("Escape");
 
       const isLight = ground === light;
       await expect(page.locator("body")).toHaveCSS("background-color", ground);
@@ -212,6 +214,7 @@ test.describe("明暗を替える時の動き", () => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
+    await openMenu(page);
     const centers = [];
     for (const value of ["dark", "light"]) {
       const box = await page.locator(`.theme-switcher [data-theme-value="${value}"]`).boundingBox();

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { goTo, openMenu, pickTheme } from "./menu.ts";
 
 test.use({
   locale: "ja-JP",
@@ -78,7 +79,7 @@ test("the horse stays while moving between top and about", async ({ page }, test
     element.dataset.probe = "same";
   });
 
-  await page.getByRole("link", { name: "Profile", exact: true }).click();
+  await goTo(page, "Profile");
   await patient(page).toHaveURL(/\/about\/$/);
   await patient(page.getByRole("heading", { name: "受賞歴" })).toBeVisible();
   await page.waitForTimeout(400);
@@ -152,8 +153,8 @@ test("the still image stays when only software rendering is available", async ({
 
 test("the theme choice survives moving between pages", async ({ page }) => {
   await page.goto("/");
-  await page.click('.theme-switcher [data-theme-value="light"]');
-  await page.getByRole("link", { name: "Profile", exact: true }).click();
+  await pickTheme(page, "light");
+  await goTo(page, "Profile");
   await expect(page).toHaveURL(/\/about\/$/);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator('.theme-switcher [data-theme-value="light"]')).toHaveAttribute(
@@ -164,7 +165,7 @@ test("the theme choice survives moving between pages", async ({ page }) => {
     "rgb(242, 240, 234)",
   );
 
-  await page.click('.theme-switcher [data-theme-value="dark"]');
+  await pickTheme(page, "dark");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
@@ -188,6 +189,7 @@ test("the menu links every page and marks the current one", async ({ page }) => 
     ["/talks/", "Talks"],
   ]) {
     await page.goto(path);
+    await openMenu(page);
     const menu = page.getByRole("navigation", { name: "メニュー" });
     await expect(menu.getByRole("listitem")).toHaveText(["Home", "Profile", "Talks", "Posts"]);
     await expect(menu.locator('[aria-current="page"]')).toHaveText(current);
@@ -205,8 +207,10 @@ test("choosing the current page in the menu goes back to its top", async ({ page
     await page.goto(path);
     await page.evaluate(() => scrollTo(0, 600));
     const entries = await page.evaluate(() => history.length);
+    await openMenu(page);
     await page.getByRole("link", { name: current, exact: true }).evaluate((link: HTMLElement) => link.click());
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await expect(page.locator(".kj-drawer:popover-open")).toHaveCount(0);
     expect(new URL(page.url()).pathname).toBe(path);
     expect(await page.evaluate(() => history.length)).toBe(entries);
     await expect(page.locator('.kj-menu [aria-current="page"]')).toHaveText(current);
@@ -247,7 +251,7 @@ test.describe("reduced motion", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await expect(canvas(page)).toHaveCount(0);
-    await page.getByRole("link", { name: "Profile", exact: true }).click();
+    await goTo(page, "Profile");
     await expect(page).toHaveURL(/\/about\/$/);
     await expect(
       page.locator('[data-horse-stage] picture[data-view="side"].kj-on-dark img'),
@@ -261,8 +265,9 @@ test.describe("reduced motion", () => {
     await page.goto("/");
     const still = (theme: string) =>
       page.locator(`[data-horse-stage] picture[data-view="near"].kj-on-${theme} img`);
-    for (const [theme, other] of [["light", "dark"], ["dark", "light"]]) {
-      await page.locator(`.theme-switcher [data-theme-value="${theme}"]`).click();
+    for (const [theme, other] of [["light", "dark"], ["dark", "light"]] as const) {
+      await pickTheme(page, theme);
+      await page.keyboard.press("Escape");
       await expect(still(theme)).toBeVisible();
       await expect(still(other)).toBeHidden();
     }
@@ -296,7 +301,8 @@ test.describe("screen sizes", () => {
           `${path} が横にはみ出している`,
         ).toBe(true);
         await expect(page.locator("h1")).toBeInViewport({ ratio: 1 });
-        await expect(page.getByRole("navigation", { name: "メニュー" })).toBeInViewport({ ratio: 1 });
+        const menu = page.getByRole("navigation", { name: "メニュー" });
+        await expect(menu.or(page.getByRole("button", { name: "メニューを開く" }))).toBeInViewport({ ratio: 1 });
         if (path === "/about/") {
           await expect(page.getByRole("link", { name: "Facebook", exact: true })).toBeInViewport({
             ratio: 1,

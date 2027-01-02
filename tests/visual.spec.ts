@@ -78,6 +78,18 @@ for (const theme of themes) {
       });
     }
 
+    test("menu on a phone", async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== "mobile", "スマホの画面だけで確かめる");
+      await page.goto("/about/");
+      await page.evaluate(() => document.fonts.ready);
+      await page.getByRole("button", { name: "メニューを開く" }).click();
+      await expect(page.getByRole("button", { name: "メニューを閉じる" })).toBeVisible();
+
+      const baseName = `menu-${theme.name}`;
+      await page.screenshot({ path: `current-screenshots/${baseName}.png` });
+      await expect(page).toHaveScreenshot(`${baseName}.png`);
+    });
+
     test("404 page", async ({ page }, testInfo) => {
       await page.goto("/404.html");
       await page.waitForLoadState("networkidle");
