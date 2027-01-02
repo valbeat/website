@@ -105,7 +105,11 @@
       transition-delay: 50ms;
     }
 
-    .kj-drawer > i:nth-child(3) { inset-inline-start: 66%; }
+    .kj-drawer > i:nth-child(3) {
+      inset-inline: 66% 0;
+      inline-size: auto;
+    }
+
     .kj-drawer:popover-open > i { translate: 0 0; }
 
     .kj-drawer-top {
