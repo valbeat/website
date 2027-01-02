@@ -63,10 +63,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .kj-horse:not([data-dawn]) .kj-sky i { animation: 4.5s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
-  .kj-horse:not([data-dawn]) .kj-sky i:nth-child(1) { animation-name: dawn-haze; }
-  .kj-horse:not([data-dawn]) .kj-sky i:nth-child(3) { animation-name: dawn-low; }
-  .kj-horse:not([data-dawn]) .kj-sky i:nth-child(4) { animation-name: dawn-sun; }
+  .kj-horse:not([data-dawn]) .kj-sky i:nth-child(1) { animation: dawn-haze 4.5s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .kj-horse:not([data-dawn]) .kj-sky i:nth-child(3) { animation: dawn-low 4.5s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .kj-horse:not([data-dawn]) .kj-sky i:nth-child(4) { animation: dawn-sun 4.5s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
 }
 
 @keyframes dawn-haze {
