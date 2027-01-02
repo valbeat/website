@@ -26,6 +26,7 @@ const shapes = [
   data-horse-stage={live ? "" : undefined}
   transition:persist="horse"
 >
+  {live && <div class="kj-sky"><i></i><i></i><i></i><i></i></div>}
   {
     views.flatMap(({ view, dark, light }) =>
       [

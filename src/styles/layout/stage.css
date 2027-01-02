@@ -4,12 +4,84 @@
 }
 
 .kj-horse {
+  --sun: 56% 84% at 103% 18%;
+  --night: 56% 84% at 103% 30%;
+
   position: sticky;
   top: 0;
   height: 100svh;
   margin-bottom: -100svh;
   overflow: hidden;
   background: var(--ink);
+}
+
+.kj-sky i {
+  position: absolute;
+  inset: 0;
+  transform-origin: 103% 60%;
+}
+
+.kj-sky i:nth-child(1) {
+  background: radial-gradient(
+    40% 64% at 76% 52% in oklab,
+    color-mix(in oklab, var(--dawn-2) 75%, transparent),
+    color-mix(in oklab, var(--dawn-1) 80%, transparent) 55%,
+    transparent
+  );
+}
+
+.kj-sky i:nth-child(2) {
+  background: radial-gradient(
+    var(--night) in oklab,
+    var(--dawn-3) 4%,
+    var(--dawn-2) 40%,
+    color-mix(in oklab, var(--dawn-1) 80%, transparent) 78%,
+    transparent
+  );
+}
+
+.kj-sky i:nth-child(3) {
+  background: radial-gradient(
+    30% 46% at 104% 108% in oklab,
+    var(--dawn-4),
+    var(--dawn-3) 34%,
+    var(--dawn-2) 66%,
+    transparent
+  );
+}
+
+.kj-sky i:nth-child(4) {
+  background: radial-gradient(
+    var(--sun) in oklab,
+    var(--dawn-5) 8%,
+    var(--dawn-4) 30%,
+    var(--dawn-3) 48%,
+    var(--dawn-2) 66%,
+    color-mix(in oklab, var(--dawn-1) 80%, transparent) 84%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kj-horse:not([data-dawn]) .kj-sky i { animation: 4.5s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .kj-horse:not([data-dawn]) .kj-sky i:nth-child(1) { animation-name: dawn-haze; }
+  .kj-horse:not([data-dawn]) .kj-sky i:nth-child(3) { animation-name: dawn-low; }
+  .kj-horse:not([data-dawn]) .kj-sky i:nth-child(4) { animation-name: dawn-sun; }
+}
+
+@keyframes dawn-haze {
+  from { opacity: 0.35; }
+}
+
+@keyframes dawn-low {
+  from { opacity: 0; }
+}
+
+@keyframes dawn-sun {
+  from {
+    opacity: 0;
+    transform: translateY(62%) scale(0.7);
+  }
 }
 
 .kj-horse img,
@@ -50,6 +122,9 @@ html:not([data-theme-to])::view-transition-new(*) { animation: none !important; 
 
 @media (max-aspect-ratio: 1249/1000) {
   .kj-horse {
+    --sun: 96% 78% at 112% 4%;
+    --night: 96% 78% at 112% 20%;
+
     height: 56svh;
     margin-bottom: -56svh;
   }

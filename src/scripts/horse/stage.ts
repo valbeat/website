@@ -180,6 +180,9 @@ reducedMotion.addEventListener("change", () => {
   } else start();
 });
 
+document.addEventListener("astro:before-swap", () => {
+  document.querySelector("[data-horse-stage]")?.setAttribute("data-dawn", "done");
+});
 document.addEventListener("astro:after-swap", () => {
   turn();
   loadIcon();
